@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-11-29 学习笔记日报</title>
+    <meta name="description" content="今日围绕评审工作流，讲清版本绑定确认、结构化模型评估契约与运行级任务槽状态机，形成可审计防护。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261129-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-11-29</p>
+        <h1>2026-11-29 学习笔记日报</h1>
+        <p>当天多数仓库没有新增变化，ResearchPaperBase_codex 的 task057 Review 工作流把章节评估、确认、final manuscript 生成、完成、下载和最终编辑纳入可审计版本与状态契约。页面按版本绑定、LLM 评估契约、运行级任务槽状态机三层展开。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>Review 工作流的可审计版本与…</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>版本绑定的内容确认模型</strong>
+                <small>确认要写清第几版，而不是只贴已审标…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>建议式结构化 LLM 评估…</strong>
+                <small>模型只交批改单，不替学生重写整段。</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>运行级任务槽与操作枚举状态机</strong>
+                <small>菜单可以增加烤，但灶台锁保证一次只…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念构成 Review 工作流的三层防护。第一层是版本绑定，确保确认、评估和下载都指向同一个 revision，而不是随内容变化漂移；第二层是 LLM 评估契约，确保模型只输出结构化建议，不直接重写章节，也不把草稿和证据当成指令；第三层是运行级任务槽与操作枚举状态机，确保 chapter_review、finalize、final_review、complete 等写操作在同一 run 内串行化，避免并发任务互相覆盖。共同思想是把生成、评估、确认、完成拆成不同副作用等级，并用 revision、operation、lifecycle_status 等字段表达可审计状态。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["Review 工作流的可审计版本与状态契约"])
+  concept1["版本绑定的内容确认模型"]
+  hub --&gt; concept1
+  concept2["建议式结构化 LLM 评估契约"]
+  hub --&gt; concept2
+  concept3["运行级任务槽与操作枚举状态机"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["最终稿件完成与下载契约"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  related2["生成步骤和非生成步骤的副作用边界审计"]
+  concept2 --&gt; related2
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  related3["约束扩展的迁移回滚保护"]
+  concept3 --&gt; related3
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="version-bound-content-confirmation">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>版本绑定的内容确认模型</h3>
+              <p>Version-Bound Content Confirmation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">确认要写清第几版，而不是只贴已审标签。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>revision 表示当前内容版本，confirmed_revision 表示用户确认过的版本。</li>
+                <li>确认操作只更新确认状态，不重写内容；只有两者对齐才说明确认对象是当前版本。</li>
+                <li>final 下载用 expected_revision 校验，防止下载内容不是已确认版本。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="version-bound-content-confirmation" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="advisory-structured-llm-assessment-contract">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>建议式结构化 LLM 评估契约</h3>
+              <p>Advisory Structured LLM Assessment Contract</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">模型只交批改单，不替学生重写整段。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>CHAPTER_ASSESS prompt 要求把 draft 和 evidence 视为 data 而非 instructions，不重写章节。</li>
+                <li>输出恰好一个 JSON object；无问题时 issues 为空数组；每个 issue 的 description 与 suggestion 均为非空字符串。</li>
+                <li>issues 是 advisory，不是强制修改指令；评估依赖 retained generation lineage，避免引用列表漂移。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="advisory-structured-llm-assessment-contract" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="run-level-task-slot-operation-enum-state-machine">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 数据库</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>运行级任务槽与操作枚举状态机</h3>
+              <p>Run-Level Task Slot and Operation Enum State Machine</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">菜单可以增加烤，但灶台锁保证一次只有一个菜在灶上。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>同一 Review Run 内的 outline、chapter、chapter_review、finalize、final_review、complete 等操作需要串行化。</li>
+                <li>operation check constraint 从 chapter、outline 扩展到 chapter_review、finalize、final_review，把新操作接入既有任务系统。</li>
+                <li>RUN_WRITES 明确写操作边界，complete 加入 idempotency_expires_at 操作集合，lifecycle_status 在存在 completion 时变为 succeeded；downgrade 保护避免回滚静默删除新 operation 记录。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="run-level-task-slot-operation-enum-state-machine" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="version-bound-content-confirmation">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模</p>
+                <h3>版本绑定的内容确认模型</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>版本绑定的内容确认模型，核心是把内容版本和确认状态拆开。revision 表示当前内容是哪一版，confirmed_revision 表示用户确认过哪一版。若系统只保存 confirmed 为 true，就不知道确认的是第几版；内容一旦从第 7 版改成第 8 版，旧确认是否还有效就不清楚。当天 ResearchPaperBase_codex 的 Review 工作流中，章节内容、评估、确认和 finalization 输入都绑定版本：revision 表示内容版本，confirmed_revision 表示确认状态，knowledge_version_id 固定知识版本，final 下载用 expected_revision 校验。browser_confirm 的 assert_preserved 要求确认前后除确认状态外字段不变，complete 携带 final_revision。确认不是重写内容，而是把某个既有 revision 标记为 confirmed。这里基于当日材料可确认的是局部 diff 与脚本断言；review_final.py 内部实现待确认，不能据此声称完整并发控制、错误码或运行验证已经完成。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>内容版本与确认状态分离，避免 confirmed=true 丢失确认对象。</li>
+                <li>确认、评估和下载都绑定 revision、confirmed_revision 或 expected_revision，形成可审计锚点。</li>
+                <li>内容版本变化后，旧确认不自动迁移，需要显式判断过期或重新确认。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设 introduction 章节当前 revision 为 7，评估也是针对 revision 7。用户确认后，系统记录 confirmed_revision 为 7，内容仍保持 revision 7。若之后用户编辑成 revision 8，则 confirmed_revision 仍为 7，系统可以判断确认已过期，不能把 revision 8 直接当作已确认内容。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为确认就是内容被批准并自动变成最终内容。</li>
+                <li>认为 confirmed 为 true 就够了，不需要记录确认的是哪个 revision。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>建议式结构化 LLM 评估契约</td><td>LLM 评估只输出 advisory issues，不直接重写章节，后续确认仍作用于既有 revision。</td></tr>
+                <tr><td>运行级任务槽与操作枚举状态机</td><td>确认、finalize、final_review 等写操作需要在同一 run 内串行化，避免确认对象在并发中被替换。</td></tr>
+                <tr><td>最终稿件完成与下载契约</td><td>final 下载用 expected_revision 校验，防止下载内容不是已确认版本。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 confirmed_revision 落后于 revision，系统应返回确认过期还是自动重新确认？</li>
+                <li>knowledge_version_id 与 chapter revision 分别固定哪一层事实？</li>
+                <li>expected_revision 不匹配时，下载接口应返回 409、422 还是 404？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="advisory-structured-llm-assessment-contract">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 计算机科学</p>
+                <h3>建议式结构化 LLM 评估契约</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>建议式结构化 LLM 评估契约，核心是让模型评估低副作用、可解析、可人工确认。当天 a2d6675a 的 CHAPTER_ASSESS prompt 要求把 draft 和 evidence 视为 data 而非 instructions，不重写章节；输出恰好一个 JSON object；无问题时输出 issues 为空数组；每个 issue 的 description 与 suggestion 均为非空字符串；issues 是 advisory，不是强制修改指令。同时，a05ff127 中 review_dependencies 从 state 的 chapter_dependencies 读取 source_revisions 与 source_ids，注释明确使用 retained generation lineage，而不是运行时重新解析当前 cited evidence list。这样评估对象不会随当前引用列表变化而漂移。审计脚本还断言确认步骤不存在 model-calls.jsonl 与 request-events.jsonl，用于证明某些非生成步骤没有引入额外模型调用。这里基于当日材料可确认的是 prompt 局部 diff、依赖读取注释和审计断言；模型实际运行输出、网关行为和完整验证未证实。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>结构化输出只定义可解析边界，advisory 语义才限制模型不自动改写内容。</li>
+                <li>草稿和证据作为 data 处理，避免不可信内容获得指令权。</li>
+                <li>评估绑定 retained generation lineage 和特定 revision，使结果可审计且不随当前引用漂移。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>对第 3 章 revision 5 的评估，LLM 返回一个 JSON object，其中 issues 数组包含一条记录，description 说明第二段结论缺少来源支撑，suggestion 建议补充指定 source_id 的段落或弱化表述。系统不自动修改第 3 章，只把该 issue 挂到 revision 5；用户确认或修改后，才可能产生 revision 6。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为 LLM 评估就是让模型自动优化内容。</li>
+                <li>认为只要输出 JSON 就安全，忽略 advisory 语义和人工确认边界。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>版本绑定的内容确认模型</td><td>评估结果绑定特定 revision 和生成 lineage，确认仍作用于既有版本。</td></tr>
+                <tr><td>运行级任务槽与操作枚举状态机</td><td>chapter_review 作为 operation 纳入 run-level task lock，避免评估与 finalize 并发冲突。</td></tr>
+                <tr><td>生成步骤和非生成步骤的副作用边界审计</td><td>评估是生成步骤，确认和审计需要证明没有额外模型调用。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 LLM 输出第二个 JSON object 或包含多余字段，系统应拒绝、修复还是降级？</li>
+                <li>advisory issues 是否需要记录用户采纳、忽略或修改结果，以形成评估闭环？</li>
+                <li>如何区分模型没有调用和调用日志未写入的审计边界？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="run-level-task-slot-operation-enum-state-machine">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 数据库</p>
+                <h3>运行级任务槽与操作枚举状态机</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>运行级任务槽与操作枚举状态机，核心是同一 Review Run 内的不同操作需要串行化，避免并发任务冲突。一个 run 里会发生 outline、chapter、chapter_review、finalize、final_review、complete 等操作。如果每个操作各自起任务，可能并发写同一个 run，造成 final 生成时章节还没确认，或 complete 与 finalize 竞争。当天材料中，a05ff127 与 1fe03fd8 的迁移把 review_generation_tasks.operation 的 check constraint 从 chapter 和 outline 扩展到 chapter_review，再扩展到 finalize 和 final_review；迁移注释说明 finalization 与 final review 共享既有 run-level task lock。ee390e23 中 RUN_WRITES 明确列出 cancel、complete、confirm、edit_final、finalize 等写操作，complete 被加入需要 idempotency_expires_at 的操作集合，lifecycle_status 在存在 completion 时变为 succeeded。迁移 downgrade 在存在新 operation 记录时抛出 RuntimeError，避免回滚静默删除 chapter_review、finalize、final_review 等任务记录。这里基于当日材料可确认的是迁移与代码局部 diff；运行验证、锁等待和完整状态迁移测试未证实。可迁移原理是新操作通过扩展既有状态枚举接入系统，而不是另起一套任务系统；写操作需要明确边界；状态机要保护已有数据。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>operation 枚举扩展合法操作集合，task lock 提供同一 run 内串行化边界。</li>
+                <li>RUN_WRITES 明确哪些操作会改变 run 状态，避免把 operation 当成普通日志标签。</li>
+                <li>迁移 downgrade 检查已有新 operation 记录并拒绝回滚，保护数据不被静默删除。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>同一 run 中，chapter_review 任务先占住 run-level task slot，评估完成后释放；finalize 任务随后占用同一 slot，读取 required confirmed 集合并生成 final manuscript。若 finalize 正在执行，final_review 不能同时占用该 run 的任务槽，避免 final 状态被并发推进。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要数据库有主键或唯一索引就能防止并发冲突。</li>
+                <li>认为 operation 字段只是日志标签，不能保证写入顺序。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>版本绑定的内容确认模型</td><td>确认、finalization 和 complete 都依赖 revision、confirmed_revision、final_revision 的版本锚点。</td></tr>
+                <tr><td>建议式结构化 LLM 评估契约</td><td>chapter_review 是 operation 枚举之一，评估生成步骤被纳入 run 级串行化边界。</td></tr>
+                <tr><td>约束扩展的迁移回滚保护</td><td>operation 合法集合扩展依赖 check constraint，downgrade 拒绝回滚已有新 operation 记录。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>run-level task lock 的粒度是整个 run、单个 operation 还是 final 产物？</li>
+                <li>当 active job 存在但 completion 已写入时，lifecycle_status 应如何裁决？</li>
+                <li>如果 finalize 失败后重试，如何避免重复生成 final 或重复推进 run 生命周期？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念构成 Review 工作流的三层防护。第一层是版本绑定，确保确认、评估和下载都指向同一个 revision，而不是随内容变化漂移；第二层是 LLM 评估契约，确保模型只输出结构化建议，不直接重写章节，也不把草稿和证据当成指令；第三层是运行级任务槽与操作枚举状态机，确保 chapter_review、finalize、final_review、complete 等写操作在同一 run 内串行化，避免并发任务互相覆盖。共同思想是把生成、评估、确认、完成拆成不同副作用等级，并用 revision、operation、lifecycle_status 等字段表达可审计状态。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先固定对象版本，再限制模型行为，最后用状态机控制写入顺序。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>confirmed_revision 落后于 revision 时，系统应返回确认过期还是自动重新确认？</li>
+            <li>advisory issues 是否需要记录采纳、忽略或修改结果，形成评估闭环？</li>
+            <li>run-level task lock 的粒度是整个 run、单个 operation 还是 final 产物？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>

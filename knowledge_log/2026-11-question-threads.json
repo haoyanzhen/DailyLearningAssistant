@@ -3,6 +3,96 @@
   "year_month": "2026-11",
   "threads": [
     {
+      "id": "2026-11-29-llm-d699fe45bb",
+      "question": "如果 LLM 输出第二个 JSON object 或包含多余字段，系统应拒绝、修复还是降级？",
+      "source_date": "2026-11-29",
+      "source_concept": "建议式结构化 LLM 评估契约",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-llm-66fd244da6",
+      "question": "advisory issues 是否需要记录用户采纳、忽略或修改结果，以形成评估闭环？",
+      "source_date": "2026-11-29",
+      "source_concept": "建议式结构化 LLM 评估契约",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-llm-1991012f57",
+      "question": "如何区分模型没有调用和调用日志未写入的审计边界？",
+      "source_date": "2026-11-29",
+      "source_concept": "建议式结构化 LLM 评估契约",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-concept-d001bdfe67",
+      "question": "当 active job 存在但 completion 已写入时，lifecycle_status 应如何裁决？",
+      "source_date": "2026-11-29",
+      "source_concept": "运行级任务槽与操作枚举状态机",
+      "domain": "软件工程 / 计算机科学 / 数据库",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-concept-ccf348c7e1",
+      "question": "如果 confirmed_revision 落后于 revision，系统应返回确认过期还是自动重新确认？",
+      "source_date": "2026-11-29",
+      "source_concept": "版本绑定的内容确认模型",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-concept-c227ef917e",
+      "question": "expected_revision 不匹配时，下载接口应返回 409、422 还是 404？",
+      "source_date": "2026-11-29",
+      "source_concept": "版本绑定的内容确认模型",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-concept-76578efbc7",
+      "question": "如果 finalize 失败后重试，如何避免重复生成 final 或重复推进 run 生命周期？",
+      "source_date": "2026-11-29",
+      "source_concept": "运行级任务槽与操作枚举状态机",
+      "domain": "软件工程 / 计算机科学 / 数据库",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-concept-3ceef2b078",
+      "question": "run-level task lock 的粒度是整个 run、单个 operation 还是 final 产物？",
+      "source_date": "2026-11-29",
+      "source_concept": "运行级任务槽与操作枚举状态机",
+      "domain": "软件工程 / 计算机科学 / 数据库",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
+      "id": "2026-11-29-concept-384ac11140",
+      "question": "knowledge_version_id 与 chapter revision 分别固定哪一层事实？",
+      "source_date": "2026-11-29",
+      "source_concept": "版本绑定的内容确认模型",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-11-29T06:20:50.721942+08:00",
+      "updated_at": "2026-11-29T06:20:50.721942+08:00"
+    },
+    {
       "id": "2026-11-28-concept-fbf5617e08",
       "question": "当多个用户并发确认同一章节时，如何保证确认凭据和失效记录不互相覆盖？",
       "source_date": "2026-11-28",

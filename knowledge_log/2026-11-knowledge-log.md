@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-11/2026-11-29-learning-report.html">2026-11-29</a>
+      </td>
+      <td>版本绑定的内容确认模型</td>
+      <td>计算机科学 / 软件工程 / 数据建模</td>
+      <td>★★</td>
+      <td>版本绑定的内容确认模型把内容是什么版本和谁确认了哪个版本拆开，让确认可审计、可失效、可下载。</td>
+      <td>下一次可结合完整 review_final.py、确认表 DDL、并发确认测试和前端确认失效提示，确认 revision 与 confirmed_revision 的强制一致层、过期错误码和重新确认流程。</td>
+    </tr>
+    <tr>
+      <td>建议式结构化 LLM 评估契约</td>
+      <td>大语言模型 / 软件工程 / 计算机科学</td>
+      <td>★★★</td>
+      <td>建议式结构化 LLM 评估契约让模型只输出可解析、可人工确认的建议，而不是直接改写内容。</td>
+      <td>下一次可结合 CHAPTER_ASSESS 运行样例、JSON schema 校验失败路径、issue 处置状态字段和模型调用日志审计，确认 advisory issues 的采纳与忽略闭环以及副作用边界。</td>
+    </tr>
+    <tr>
+      <td>运行级任务槽与操作枚举状态机</td>
+      <td>软件工程 / 计算机科学 / 数据库</td>
+      <td>★★★★</td>
+      <td>运行级任务槽与操作枚举状态机用 operation 枚举和 run-level task lock 把同一 Review Run 内的写操作串行化，防止并发任务互相覆盖。</td>
+      <td>下一次可结合 review_generation_tasks 完整 DDL、task lock 获取与释放实现、finalize 失败重试测试和 lifecycle_status 状态迁移表，确认锁粒度、冲突错误码和幂等完成闭环。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-11/2026-11-28-learning-report.html">2026-11-28</a>
       </td>
       <td>证据引用一致性校验与生成内容证据锚定</td>
