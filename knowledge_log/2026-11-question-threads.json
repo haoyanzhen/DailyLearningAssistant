@@ -3,6 +3,96 @@
   "year_month": "2026-11",
   "threads": [
     {
+      "id": "2026-11-30-lineage-dda09ca8b6",
+      "question": "source_revisions 和 source_ids 在生成完成时由哪些字段计算并写入 chapter_dependencies？",
+      "source_date": "2026-11-30",
+      "source_concept": "生成 lineage 与引用证据分离",
+      "domain": "计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-lineage-9c53f214bf",
+      "question": "knowledge_version_id、chapter revision 和 source_revisions 分别固定哪一层事实，三层版本冲突时如何报错？",
+      "source_date": "2026-11-30",
+      "source_concept": "生成 lineage 与引用证据分离",
+      "domain": "计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-lineage-640538b16d",
+      "question": "当当前引用列表与 retained lineage 不一致时，系统应提示重新生成、重新评估还是只展示差异？",
+      "source_date": "2026-11-30",
+      "source_concept": "生成 lineage 与引用证据分离",
+      "domain": "计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-finalization-a6737cd560",
+      "question": "没有 snapshot_id 时，required_confirmed、task_count、page_errors 和章节 id 唯一性能证明到什么强度，哪些结论仍不能推出？",
+      "source_date": "2026-11-30",
+      "source_concept": "确认集合一致性用于 finalization 输入",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-finalization-65fc49b82c",
+      "question": "当 required chapters 配置从 6 个变成 7 个时，旧确认集合应自动失效、部分保留还是要求重新确认？",
+      "source_date": "2026-11-30",
+      "source_concept": "确认集合一致性用于 finalization 输入",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-finalization-643bd15b11",
+      "question": "多个用户并发确认同一章节时，如何避免确认记录互相覆盖并仍保持集合一致性？",
+      "source_date": "2026-11-30",
+      "source_concept": "确认集合一致性用于 finalization 输入",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-concept-c1f83f14f4",
+      "question": "advisory issues 被人工采纳、忽略或修改后，是否会触发新的模型生成，这些处置结果应记录哪些字段？",
+      "source_date": "2026-11-30",
+      "source_concept": "生成步骤与非生成步骤的副作用边界审计",
+      "domain": "软件工程 / 大语言模型 / 可观测性",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-concept-6465ab42e8",
+      "question": "模型下线、版本冲突、网络超时和权限拒绝应映射到哪个错误层，并如何避免确认或审计步骤触发重试生成？",
+      "source_date": "2026-11-30",
+      "source_concept": "生成步骤与非生成步骤的副作用边界审计",
+      "domain": "软件工程 / 大语言模型 / 可观测性",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
+      "id": "2026-11-30-concept-023c974b2a",
+      "question": "如何区分模型确实没有调用、调用日志未写入和审计脚本检查路径错误？",
+      "source_date": "2026-11-30",
+      "source_concept": "生成步骤与非生成步骤的副作用边界审计",
+      "domain": "软件工程 / 大语言模型 / 可观测性",
+      "status": "open",
+      "created_at": "2026-11-30T06:10:07.254194+08:00",
+      "updated_at": "2026-11-30T06:10:07.254194+08:00"
+    },
+    {
       "id": "2026-11-29-llm-d699fe45bb",
       "question": "如果 LLM 输出第二个 JSON object 或包含多余字段，系统应拒绝、修复还是降级？",
       "source_date": "2026-11-29",

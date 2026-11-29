@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-11-30 学习笔记日报</title>
+    <meta name="description" content="当天围绕可审计的生成与确认边界，复习来源版本固定、确认集合一致性和模型调用副作用审计。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261130-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-11-30</p>
+        <h1>2026-11-30 可审计生成与确认边界复习</h1>
+        <p>今天是无变更复习日，不新增工程事实，而是基于 2026-11-29 的候选线索，把版本确认、建议式评估和任务串行化继续向前、向后和横向延伸。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>可审计的生成与确认边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>生成 lineage 与引…</strong>
+                <small>评估要回到生成时真实使用的来源版本…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>确认集合一致性用于 fin…</strong>
+                <small>finalization 看的是“…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>生成步骤与非生成步骤的副作…</strong>
+                <small>评估可以调用模型，确认和审计不应新…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同围绕“可审计的生成与确认边界”展开。生成 lineage 与引用证据分离解决评估对象从哪里来的问题；确认集合一致性用于 finalization 输入解决单点确认如何变成集合状态的问题；生成步骤与非生成步骤的副作用边界审计解决哪些步骤会触发模型调用的问题。三者合起来形成一条复习主线：先固定单章节评估对象，再校验集合级确认状态，最后证明非生成步骤没有额外副作用。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["可审计的生成与确认边界"])
+  concept1["生成 lineage 与引用证据分离"]
+  hub --&gt; concept1
+  concept2["确认集合一致性用于 finalization 输入"]
+  hub --&gt; concept2
+  concept3["生成步骤与非生成步骤的副作用边界审计"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["可审计的生成与确认边界"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="generation-lineage-citation-evidence-separation">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据建模 / 大语言模型</span>
+                <span class="tag warm">★★</span>
+              </div>
+              <h3>生成 lineage 与引用证据分离</h3>
+              <p>Generation Lineage and Citation Evidence Separation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">评估要回到生成时真实使用的来源版本，而不是当前引用列表。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>评估章节应读取生成时保留的 source_revisions 与 source_ids，而不是当前引用列表。</li>
+                <li>生成 lineage 是历史锚点，当前引用列表是可变视图，混用会让评估对象漂移。</li>
+                <li>读取 retained lineage 属于数据读取，不应触发新的模型调用。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="generation-lineage-citation-evidence-separation" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="confirmation-set-consistency-finalization-input">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>确认集合一致性用于 finalization 输入</h3>
+              <p>Confirmation Set Consistency for Finalization Input</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">finalization 看的是“一组确认是否完整、唯一且同版本”，不是某个章节是否 confirmed。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>finalization 不只看某个章节 confirmed，而看 required chapters 确认集合是否完整、唯一且版本一致。</li>
+                <li>required_confirmed 数量完整只是条件之一，还需章节 id 唯一、run/version/introduction_revision 一致。</li>
+                <li>集合校验属于 finalization 前置审计，不应触发新的模型生成。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="confirmation-set-consistency-finalization-input" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="generation-side-effect-boundary-audit">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 大语言模型 / 可观测性</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>生成步骤与非生成步骤的副作用边界审计</h3>
+              <p>Generation vs Non-generation Side-effect Boundary Audit</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">评估可以调用模型，确认和审计不应新增模型调用。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>模型调用是有成本、有审计影响的副作用，生成或评估步骤可能产生模型调用记录。</li>
+                <li>确认、审计和状态迁移通常只应更新状态，不应新增模型调用。</li>
+                <li>空日志是有边界证据，不是绝对证明，还需考虑日志写入失败、采样丢失或审计脚本路径错误。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="generation-side-effect-boundary-audit" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="generation-lineage-citation-evidence-separation">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据建模 / 大语言模型</p>
+                <h3>生成 lineage 与引用证据分离</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念可以先从实验记录本理解。做实验时，如果只记录“我用了试剂 A”，但没记录“用的是第几批、哪个版本”，之后别人复现实验时可能拿到不同批次，结果就不可比。章节生成也一样：如果章节草稿是基于某几个来源版本生成的，那么后续评估这个草稿时，就应该回到生成时实际使用的那组来源版本，而不是临时去看“现在页面上引用了哪些资料”。2026-11-29 材料中，review_dependencies(state, chapter) 会从 state['chapter_dependencies'][chapter['id']] 读取 source_revisions 与 source_ids，注释明确使用 retained generation lineage，而不是当前 cited evidence list。这里的关键区别是：生成 lineage 是历史锚点，记录“生成时依赖了什么”；当前引用列表是可变视图，可能随编辑、版本更新或来源替换而变化。如果把两者混用，评估对象就会漂移：草稿还是旧的，证据却变成新的，模型评估时看到的就不再是同一组对象。这里基于当日材料可确认的是局部 diff 与注释；运行验证未证实，不能推出 404 分类、evidence body 摘要字段或多版本冲突错误码。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>生成 lineage 记录生成时依赖的来源版本，是评估对象的历史锚点。</li>
+                <li>当前引用列表是可变视图，可能随编辑、版本更新或来源替换变化。</li>
+                <li>评估必须绑定 retained lineage，才能保持草稿、证据和来源版本一致。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设章节 draft 基于 Source A v1 和 Source B v2 生成，chapter_dependencies 中记录 source_revisions 为 A:1 和 B:2，source_ids 也绑定这两个来源。之后编辑把当前引用列表改成 Source C v3。如果评估读取当前列表，模型会按 C v3 判断引用是否支持草稿，可能误判；如果读取 retained lineage，则仍按 A v1 和 B v2 评估，保持草稿、证据和来源版本一致。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为引用列表就是章节的实时证据，所以评估时重新读取当前引用列表即可。</li>
+                <li>把 source_ids 当成普通展示标签，而不是生成时版本锚点。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>确认集合一致性用于 finalization 输入</td><td>为 finalization 提供单章节基础，因为每个 required chapter 的确认和评估都必须先绑定生成时保留的来源版本。</td></tr>
+                <tr><td>生成步骤与非生成步骤的副作用边界审计</td><td>读取 chapter_dependencies 中的 source_revisions 与 source_ids 属于数据读取，不应触发新的模型调用。</td></tr>
+                <tr><td>可审计的生成与确认边界</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>source_revisions 和 source_ids 在生成完成时由哪些字段计算并写入 chapter_dependencies？</li>
+                <li>当当前引用列表与 retained lineage 不一致时，系统应提示重新生成、重新评估还是只展示差异？</li>
+                <li>knowledge_version_id、chapter revision 和 source_revisions 分别固定哪一层事实，三层版本冲突时如何报错？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="confirmation-set-consistency-finalization-input">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模</p>
+                <h3>确认集合一致性用于 finalization 输入</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念可以用毕业审核理解。毕业不是某门必修课通过就可以，而是一组必修课都通过，并且成绩单属于同一学期、同一培养方案、没有重复选课。finalization 也类似：它不是看某个章节是否 confirmed，而是看 required chapters 的确认集合是否完整、唯一且与 run/version/introduction_revision 一致。2026-11-29 的 audit 脚本校验 required_confirmed == 6、六个章节 id 唯一、run、version、introduction_revision、task_count、page_errors，以及 knowledge_version_id 相关字段满足断言。这说明 finalization 输入是一个集合状态：数量要完整，id 要唯一，版本要一致，错误计数也要可解释。单个章节 confirmed 只是局部正确；如果集合里出现重复章节、缺少章节、跨 run 确认或版本不一致，即使数量看起来对，也不能作为 finalization 输入。这里基于当日材料可确认的是审计脚本断言；运行结果待确认，不能推出 snapshot_id、cursor、分页漂移错误码、basis_hash 或自动重新确认逻辑。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>单个章节 confirmed 只是局部正确，finalization 需要集合级前置条件。</li>
+                <li>集合一致性至少包括数量完整、章节 id 唯一、run/version/introduction_revision 一致。</li>
+                <li>错误计数和版本字段要可解释，才能作为 finalization 输入。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设 required chapters 有 6 个。如果数据库里 6 条确认记录中有两条 chapter id 都是 ch_03，实际只有 5 个不同章节被确认；或者 6 条确认分属 run_1 和 run_2，说明不是同一轮生成。此时 required_confirmed 可能为 6，但 finalization 不应放行，因为集合并不完整或一致。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为 required_confirmed == 6 就足够。</li>
+                <li>只检查每个章节是否 confirmed，不检查章节 id 唯一性和 run/version 一致性。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>生成 lineage 与引用证据分离</td><td>建立在单章节 lineage 稳定之上，因为每个 required chapter 的确认必须绑定其生成时保留的来源版本。</td></tr>
+                <tr><td>生成步骤与非生成步骤的副作用边界审计</td><td>required chapters 的集合校验属于 finalization 前置审计，不应触发新的模型生成。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>没有 snapshot_id 时，required_confirmed、task_count、page_errors 和章节 id 唯一性能证明到什么强度，哪些结论仍不能推出？</li>
+                <li>当 required chapters 配置从 6 个变成 7 个时，旧确认集合应自动失效、部分保留还是要求重新确认？</li>
+                <li>多个用户并发确认同一章节时，如何避免确认记录互相覆盖并仍保持集合一致性？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="generation-side-effect-boundary-audit">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 大语言模型 / 可观测性</p>
+                <h3>生成步骤与非生成步骤的副作用边界审计</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念的核心是把模型调用看成一种有成本、有审计影响的副作用。生成或评估步骤可能调用模型，因为模型需要理解内容并输出建议；但确认、审计、状态迁移通常只应更新状态，不应偷偷再生成内容。2026-11-29 材料中，CHAPTER_ASSESS 相关 prompt 要求模型输出结构化 advisory issues，而不是直接重写章节；audit 脚本又断言不存在 model-calls.jsonl 与 request-events.jsonl，同时确认操作只更新 confirmed_revision 等状态。这相当于给哪些步骤会调用模型画一条可检查的边界：评估是生成步骤，可以产生模型调用记录；确认、审计和状态迁移是非生成步骤，不应新增模型调用记录。这里基于当日材料可确认的是 prompt 契约和审计脚本局部 diff；运行结果待确认，不能把日志不存在直接等同于绝对没有调用，因为还需要考虑日志写入失败、采样丢失或审计脚本路径错误。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>生成或评估步骤可以调用模型，因为模型需要理解内容并输出建议。</li>
+                <li>确认、审计和状态迁移是非生成步骤，应只更新状态，不偷偷再生成内容。</li>
+                <li>模型调用日志可作为边界证据，但需要区分日志缺失、写入失败和检查路径错误。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>用户点击确认某章节后，系统只应把 confirmed_revision 更新为当前章节版本。如果后台又调用模型重写章节或生成摘要，就会新增 model-calls 记录并可能产生新版本；审计脚本若发现 model-calls.jsonl 或 request-events.jsonl 出现，就应报告副作用边界被突破。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为审计脚本没发现 model-calls.jsonl 就绝对证明模型没有调用。</li>
+                <li>认为确认操作只是点按钮，所以不需要检查它是否触发后台模型调用。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>生成 lineage 与引用证据分离</td><td>校验读取 retained lineage 是数据读取和状态校验，不应触发新的模型调用。</td></tr>
+                <tr><td>确认集合一致性用于 finalization 输入</td><td>共享同一审计边界，因为 audit 脚本既校验 required_confirmed 等集合字段，也断言不存在 model-calls.jsonl 与 request-events.jsonl。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何区分模型确实没有调用、调用日志未写入和审计脚本检查路径错误？</li>
+                <li>advisory issues 被人工采纳、忽略或修改后，是否会触发新的模型生成，这些处置结果应记录哪些字段？</li>
+                <li>模型下线、版本冲突、网络超时和权限拒绝应映射到哪个错误层，并如何避免确认或审计步骤触发重试生成？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同围绕“可审计的生成与确认边界”展开。生成 lineage 与引用证据分离解决评估对象从哪里来的问题；确认集合一致性用于 finalization 输入解决单点确认如何变成集合状态的问题；生成步骤与非生成步骤的副作用边界审计解决哪些步骤会触发模型调用的问题。三者合起来形成一条复习主线：先固定单章节评估对象，再校验集合级确认状态，最后证明非生成步骤没有额外副作用。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先固定单章节评估对象，再校验集合级确认状态，最后证明非生成步骤没有额外副作用。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>source_revisions 和 source_ids 在生成完成时由哪些字段计算并写入 chapter_dependencies？</li>
+            <li>没有 snapshot_id 时，required_confirmed、task_count、page_errors 和章节 id 唯一性能证明到什么强度？</li>
+            <li>如何区分模型确实没有调用、调用日志未写入和审计脚本检查路径错误？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>

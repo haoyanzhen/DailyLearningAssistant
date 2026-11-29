@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-11/2026-11-30-learning-report.html">2026-11-30</a>
+      </td>
+      <td>生成 lineage 与引用证据分离</td>
+      <td>计算机科学 / 数据建模 / 大语言模型</td>
+      <td>★★</td>
+      <td>生成 lineage 与引用证据分离是把章节评估绑定到生成时保留的来源版本，而不是运行时可变的引用列表。</td>
+      <td>下一次可结合完整 review_dependencies 实现、evidence 表 DDL、引用版本不匹配错误码和前端引用差异展示，确认 lineage 字段完整性、版本冲突分类和失败路径。</td>
+    </tr>
+    <tr>
+      <td>确认集合一致性用于 finalization 输入</td>
+      <td>计算机科学 / 软件工程 / 数据建模</td>
+      <td>★★★</td>
+      <td>确认集合一致性用于 finalization 输入是把 finalization 的前置条件从单个章节确认升级为 required chapters 的完整、唯一且版本一致的集合状态。</td>
+      <td>下一次可结合 finalization 前置检查完整实现、确认表 DDL、并发确认测试和错误码映射，确认集合一致性由哪一层强制以及失败时如何提示重新确认。</td>
+    </tr>
+    <tr>
+      <td>生成步骤与非生成步骤的副作用边界审计</td>
+      <td>软件工程 / 大语言模型 / 可观测性</td>
+      <td>★★★★</td>
+      <td>生成步骤与非生成步骤的副作用边界审计是把模型调用限制在生成或评估步骤，并用日志断言证明确认和审计步骤没有引入额外生成。</td>
+      <td>下一次可结合模型调用日志写入实现、审计脚本运行结果、advisory issues 处置状态字段和失败重试策略，确认无调用证据强度、日志缺失边界和副作用闭环。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-11/2026-11-29-learning-report.html">2026-11-29</a>
       </td>
       <td>版本绑定的内容确认模型</td>
