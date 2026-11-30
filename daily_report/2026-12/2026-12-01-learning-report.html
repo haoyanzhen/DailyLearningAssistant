@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-01 学习笔记日报</title>
+    <meta name="description" content="当天围绕外部输入可信消费，讲解模型输出解析、重复请求指纹与故障证据归一化，形成从数据到请求再到事件归因的复习主线。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261201-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-01</p>
+        <h1>2026-12-01 学习笔记日报</h1>
+        <p>今天围绕外部输入不完全受控的场景，复习模型输出解析、请求幂等裁决和故障证据归因。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>外部输入的可信消费</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>结构化 LLM 输出的严格…</strong>
+                <small>模型输出不是天然可信数据，先解析…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>重复请求指纹与可重试/冲突…</strong>
+                <small>同一请求看稳定业务指纹，不同内容冲…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>多观测点故障证据归一化与抑…</strong>
+                <small>故障归因不只看最新告警，而要看时间…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同回答一个核心问题：当外部输入不完全受控时，系统如何避免把错误信息放大成错误状态。LLM 输出解析处理的是内容到结构的边界；重复请求指纹处理的是请求到动作的边界；多观测点故障归一化处理的是事件到结论的边界。LLM 输出解析失败或降级可能触发重试，需要指纹判断是重发还是冲突；重试、冲突和告警事件又会进入故障证据流，需要归一化避免误判；反过来，故障归因也能帮助判断 LLM 输出异常到底是模型契约问题、调用链路问题还是上游不可用。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["外部输入的可信消费"])
+  concept1["结构化 LLM 输出的严格解析与降级策略"]
+  hub --&gt; concept1
+  concept2["重复请求指纹与可重试/冲突语义分离"]
+  hub --&gt; concept2
+  concept3["多观测点故障证据归一化与抑制窗口"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["外部输入的可信消费"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="strict-llm-output-parsing">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>结构化 LLM 输出的严格解析与降级策略</h3>
+              <p>Strict LLM Output Parsing and Fallback Strategy</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">模型输出不是天然可信数据，先解析、再校验、后降级。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>先判断模型文本能否解析为合法 JSON，再校验是否符合约定 schema，最后判断结构差异是否影响业务语义。</li>
+                <li>空白、顺序、可安全忽略的多余字段等可修复问题可以修复后继续；字段缺失、类型错误、第二个 object 等契约违规应拒绝或降级。</li>
+                <li>内容不可信或可能误导后续动作时，应降级为人工处理或弱证据，避免把模型文本直接写入业务状态。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="strict-llm-output-parsing" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="duplicate-request-fingerprint">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>重复请求指纹与可重试/冲突语义分离</h3>
+              <p>Duplicate Request Fingerprint and Retry/Conflict Semantics</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">同一请求看稳定业务指纹，不同内容冲突看语义裁决。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>用业务 id、内容版本、关键业务字段等稳定字段计算指纹，排除时间戳、随机 id、客户端环境等易变字段。</li>
+                <li>网络超时重发、用户误触重复提交和任务重放若业务内容未变，应落到同一指纹；关键内容变化则形成不同指纹。</li>
+                <li>命中且一致返回原结果；不一致但业务允许覆盖进入人工确认；不一致且不允许覆盖判定为真实冲突。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="duplicate-request-fingerprint" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="multi-observation-fault-evidence-normalization">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">分布式系统 / 软件工程 / 可观测性 / 计算机科学</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>多观测点故障证据归一化与抑制窗口</h3>
+              <p>Multi-Point Fault Evidence Normalization and Suppression Window</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">故障归因不只看最新告警，而要看时间窗、证据强度和关键状态。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>把网关、服务、客户端、模型调用层等故障信号整理成带时间戳、来源层和强度标签的记录。</li>
+                <li>在时间窗内把原始错误映射到稳定故障类别，例如网络超时、权限拒绝、资源不存在、上游不可用、模型输出异常。</li>
+                <li>归因时结合来源层优先级、证据强度阈值和状态变化，保留首次证据、最强证据和关键状态，抑制重复弱告警。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="multi-observation-fault-evidence-normalization" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="strict-llm-output-parsing">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 计算机科学</p>
+                <h3>结构化 LLM 输出的严格解析与降级策略</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>可以把 LLM 输出理解成一种会说话的机器数据。即使 prompt 要求输出 JSON，模型仍可能输出第二个 JSON object、多余字段、字段缺失或字段类型漂移。系统不能直接把这段文本写进业务状态，而要先做三层判断：第一层看它是否能被解析成合法 JSON，第二层看它是否符合约定的 schema，第三层看结构差异是否影响业务语义。若只是空白、顺序、可安全忽略的多余字段等可修复问题，可以修复后继续；若是字段缺失、类型错误、出现第二个 object 等契约违规，应拒绝或降级；若内容本身不可信或可能误导后续动作，则必须降级为人工处理或弱证据。该策略来自历史 open 问题延展，具体解析器、错误码和降级路径待确认。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>模型文本进入系统前必须经过格式解析、schema 校验和业务语义判断，避免把未验证内容直接写入状态。</li>
+                <li>可修复问题与契约违规要分层处理：可安全修复的继续流转，影响契约的拒绝或降级。</li>
+                <li>当内容可信度不足时，系统应保留弱证据并转人工，而不是自动猜测或合并。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>论文评估系统中，模型被要求输出 advisory issues 的 JSON。某次输出包含第二个 JSON object 和多余字段。解析器先识别出第二个 object 属于结构漂移，不直接写入正式评估状态；随后把可解析的主体字段降级为待人工确认，并记录输出契约异常，等待人工选择采纳、忽略或修改。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要 prompt 里写请输出 JSON，模型输出就一定符合系统契约。</li>
+                <li>认为所有格式问题都应该自动修复，未经验证的修复可能把错误内容写入业务状态。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>重复请求指纹与可重试/冲突语义分离</td><td>LLM 输出解析失败、降级或重试可能产生新的请求或任务，系统需要用 fingerprint 区分同一请求重发和不同内容冲突，避免把解析失败后的重试误判为真实冲突。</td></tr>
+                <tr><td>多观测点故障证据归一化与抑制窗口</td><td>LLM 输出异常、模型调用失败、网关超时和服务端错误可能来自不同观测点，需要统一故障类别、来源层和证据强度，才能判断是模型输出契约问题、调用链路问题还是上游不可用。</td></tr>
+                <tr><td>外部输入的可信消费</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何为可修复格式问题定义自动修复规则，同时避免改变模型输出的业务语义？</li>
+                <li>如何设计错误码或状态字段，区分格式漂移、schema 违规和不可信内容？</li>
+                <li>advisory issues 的采纳、忽略或修改结果应记录哪些字段，才能形成评估闭环又不引入新的副作用？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="duplicate-request-fingerprint">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模</p>
+                <h3>重复请求指纹与可重试/冲突语义分离</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>重复请求指纹的核心是把同一个请求变成可比较的稳定标识。可以用业务 id、内容版本、关键业务字段等稳定字段计算哈希，而排除时间戳、随机 id、客户端环境等易变字段。这样，网络超时后的重发、用户误触的重复提交和任务重放，如果业务内容没有变化，就会落到同一指纹；如果关键内容变化，就会形成不同指纹。系统再根据去重表保留窗口判断是否还能找到原请求记录：命中且一致，返回原结果；不一致但业务允许覆盖，进入人工确认；不一致且业务不允许覆盖，判定为真实冲突。fingerprint 字段集合、去重窗口和错误码仍待确认。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>幂等裁决的前提是请求标识稳定，易变字段会污染同一请求判断。</li>
+                <li>去重窗口决定系统能否找到原请求记录，窗口过短可能误判新请求，过长会增加存储和审计负担。</li>
+                <li>可重试、需人工确认和真实冲突必须使用不同错误语义，避免把普通重发误处理成覆盖或冲突。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>一个修改请求因网络超时被客户端重发。第一次请求指纹由业务 id、内容版本和关键业务字段哈希组成，去重表保留窗口覆盖网络重试时限。第二次请求指纹一致，系统返回原处理结果；如果第二次内容字段变化且业务允许覆盖，系统不直接覆盖，而是返回需人工确认错误码，并记录冲突字段。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把时间戳、随机 id 或客户端环境信息放进 fingerprint，导致同一请求重发因为环境变化被误判为冲突。</li>
+                <li>认为去重窗口越长越安全，过长窗口会增加存储成本并保留过多旧状态，反而影响审计判断。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>结构化 LLM 输出的严格解析与降级策略</td><td>LLM 输出解析失败、降级或重试可能产生新的请求或任务，系统需要用 fingerprint 区分同一请求重发和不同内容冲突，避免把解析失败后的重试误判为真实冲突。</td></tr>
+                <tr><td>多观测点故障证据归一化与抑制窗口</td><td>去重表保留窗口、重试事件和冲突事件都会进入故障证据流，如果重复请求未被正确分类，可能污染故障归因或触发重复告警。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>哪些业务字段应进入 fingerprint，哪些易变字段应排除，才能避免普通重发被误判为内容冲突？</li>
+                <li>去重表保留窗口如何根据网络重试时限、审计周期和存储成本确定，清理时保留哪些最小审计字段？</li>
+                <li>当 fingerprint 不一致但业务允许覆盖时，如何设计人工确认字段和错误码来区分可重试、需确认和真实冲突？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="multi-observation-fault-evidence-normalization">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 分布式系统 / 软件工程 / 可观测性 / 计算机科学</p>
+                <h3>多观测点故障证据归一化与抑制窗口</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>多观测点故障证据归一化，是把来自网关、服务、客户端、模型调用层等不同位置的故障信号整理成可解释结论。每个事件可以看作带时间戳、来源层和强度标签的记录。系统先在时间窗内收集事件，再把原始错误映射到稳定故障类别，例如网络超时、权限拒绝、资源不存在、上游不可用、模型输出异常。归因时不能只看最新一条，而要结合来源层优先级、证据强度阈值和状态变化：强证据不应被弱证据覆盖，关键状态切换不应被重复告警压掉。告警抑制窗口也不是简单静音，而是保留首次证据、最强证据和关键状态，让后续审计和归因仍有依据。时间窗参数、来源层优先级、证据强度阈值和抑制策略仍待确认。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>多来源故障信号必须先归一化为稳定类别和证据强度，才能进行可解释归因。</li>
+                <li>最新事件不一定最重要，强证据和关键状态切换应优先于重复弱告警。</li>
+                <li>抑制窗口的目标不是丢失事件，而是保留首次、最强和关键状态，避免审计链断裂。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>一次任务执行中，网关记录超时，服务记录权限拒绝，客户端记录网络不可用。系统在 5 分钟时间窗内把事件映射到稳定故障类别，并按来源层优先级和证据强度排序：服务层的权限拒绝证据强于网关超时弱证据，因此最终归因为权限拒绝，同时保留首次网关超时、最强服务证据和客户端状态变化，抑制重复弱告警。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为最新告警一定最重要，最新事件可能只是弱证据，而关键状态变化可能只出现一次。</li>
+                <li>认为固定抑制窗口越短越安全，若没有保留首次、最强和关键状态，系统会丢失归因所需证据。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>重复请求指纹与可重试/冲突语义分离</td><td>去重窗口、重试事件和冲突事件都会进入故障证据流，抑制窗口也需要保留首次证据、最强证据和关键状态，两者共同决定哪些事件可被后续归因、审计和重试裁决使用。</td></tr>
+                <tr><td>结构化 LLM 输出的严格解析与降级策略</td><td>LLM 输出异常、模型调用失败、网关超时和服务端错误可能来自不同观测点，需要统一故障类别、来源层和证据强度，才能判断是模型输出契约问题、调用链路问题还是上游不可用。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何定义来源层优先级和证据强度阈值，使最终故障归因既可解释又可测试？</li>
+                <li>告警抑制窗口使用固定时长还是动态调整时，如何保证首次证据、最强证据和关键状态不被丢失？</li>
+                <li>如何设计稳定故障类别枚举，使网络超时、权限拒绝、资源不存在和上游不可用不因弱证据被错误合并？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同回答一个核心问题：当外部输入不完全受控时，系统如何避免把错误信息放大成错误状态。LLM 输出解析处理的是内容到结构的边界；重复请求指纹处理的是请求到动作的边界；多观测点故障归一化处理的是事件到结论的边界。LLM 输出解析失败或降级可能触发重试，需要指纹判断是重发还是冲突；重试、冲突和告警事件又会进入故障证据流，需要归一化避免误判；反过来，故障归因也能帮助判断 LLM 输出异常到底是模型契约问题、调用链路问题还是上游不可用。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">LLM 输出即使要求 JSON，也必须经过解析、校验和降级策略，不能把模型文本直接当作可信业务数据。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如何为可修复格式问题定义自动修复规则，同时避免改变模型输出的业务语义？</li>
+            <li>哪些业务字段应进入 fingerprint，哪些易变字段应排除，才能避免普通重发被误判为内容冲突？</li>
+            <li>如何定义来源层优先级和证据强度阈值，使最终故障归因既可解释又可测试？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
