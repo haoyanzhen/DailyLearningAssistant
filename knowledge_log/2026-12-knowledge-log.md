@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-02-learning-report.html">2026-12-02</a>
+      </td>
+      <td>生成输出的结构化契约拆分</td>
+      <td>大语言模型 / 软件工程 / 计算机科学</td>
+      <td>★★</td>
+      <td>结构化契约拆分是让模型输出从自然语言变成可校验字段，从而支撑后续解析、依赖记录和评估。</td>
+      <td>下一次可以围绕 expanded_brief 的 topic、scope、background 字段设计解析失败测试矩阵，比较拒绝、自动修复和人工降级三种路径。</td>
+    </tr>
+    <tr>
+      <td>版本绑定的内容读取与兼容回退</td>
+      <td>计算机科学 / 软件工程 / 数据建模</td>
+      <td>★★★</td>
+      <td>版本绑定的内容读取是让内容读取同时携带来源版本、知识版本和修订标识，并在旧数据缺字段时按冻结依据回退。</td>
+      <td>下一次可以比较 brief_source_id、knowledge_version_id 和 content_revision 三层版本，设计版本冲突时的错误码与回退日志。</td>
+    </tr>
+    <tr>
+      <td>上游变更触发的再确认阻塞</td>
+      <td>软件工程 / 计算机科学 / 数据建模 / 大语言模型</td>
+      <td>★★★★</td>
+      <td>上游变更触发的再确认阻塞是让确认绑定版本和上游状态，在 brief 变化或确认版本落后时阻止最终确认。</td>
+      <td>下一次可以设计确认状态机，用 brief_reconfirmation_required、confirmed_revision、revision 和 assessment_required 推演最终确认的阻塞与放行条件。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-01-learning-report.html">2026-12-01</a>
       </td>
       <td>结构化 LLM 输出的严格解析与降级策略</td>

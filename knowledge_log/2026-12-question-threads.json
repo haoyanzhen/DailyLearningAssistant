@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-02-concept-e93d6abc80",
+      "question": "knowledge_version_id、brief_source_id 和 content_revision 分别固定哪一层事实？",
+      "source_date": "2026-12-02",
+      "source_concept": "版本绑定的内容读取与兼容回退",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-d45e86a0e5",
+      "question": "当模型输出字段存在但语义不可信时，应在哪一层标记风险并阻断下游确认？",
+      "source_date": "2026-12-02",
+      "source_concept": "生成输出的结构化契约拆分",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-93e544cb9b",
+      "question": "兼容回退如何记录回退原因，以便审计区分正常读取和降级读取？",
+      "source_date": "2026-12-02",
+      "source_concept": "版本绑定的内容读取与兼容回退",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-7ff35e9fe1",
+      "question": "上游变更触发的再确认阻塞如何与独立评估记录的 assessment_required 状态共同裁决最终完成？",
+      "source_date": "2026-12-02",
+      "source_concept": "上游变更触发的再确认阻塞",
+      "domain": "软件工程 / 计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-433e09307d",
+      "question": "当多个 chapter 同时要求 brief 再确认时，blocker 应合并显示还是逐章显示？",
+      "source_date": "2026-12-02",
+      "source_concept": "上游变更触发的再确认阻塞",
+      "domain": "软件工程 / 计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-19a01b8e1b",
+      "question": "结构化契约如何与前一天的拒绝、自动修复和人工降级策略组合使用？",
+      "source_date": "2026-12-02",
+      "source_concept": "生成输出的结构化契约拆分",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-1041730302",
+      "question": "当 brief_version 缺失且 initial task 也不存在时，是否应返回 404 还是降级为只读草稿？",
+      "source_date": "2026-12-02",
+      "source_concept": "版本绑定的内容读取与兼容回退",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-07ba162bd9",
+      "question": "如果 expanded_brief.scope 为空，系统应拒绝生成、自动补齐还是要求用户补充？",
+      "source_date": "2026-12-02",
+      "source_concept": "生成输出的结构化契约拆分",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
+      "id": "2026-12-02-concept-05c15eba81",
+      "question": "confirmed_revision 落后于 revision 时，系统应返回确认过期还是自动重新确认？",
+      "source_date": "2026-12-02",
+      "source_concept": "上游变更触发的再确认阻塞",
+      "domain": "软件工程 / 计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-02T06:15:03.829708+08:00",
+      "updated_at": "2026-12-02T06:15:03.829708+08:00"
+    },
+    {
       "id": "2026-12-01-llm-fe2f06afc1",
       "question": "如何设计错误码或状态字段，区分格式漂移、schema 违规和不可信内容？",
       "source_date": "2026-12-01",

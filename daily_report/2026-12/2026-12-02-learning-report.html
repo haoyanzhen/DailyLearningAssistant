@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-02 学习笔记日报</title>
+    <meta name="description" content="今天围绕三个提交，梳理生成输出契约、版本绑定读取与再确认阻塞，形成从模型输出到最终确认的可追溯链路。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261202-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-02</p>
+        <h1>2026-12-02 学习笔记日报</h1>
+        <p>从 expanded_brief 的结构化字段出发，经过版本绑定读取，最终落到再确认阻塞，理解生成内容如何变成可追溯、可校验、可确认的对象。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>从生成契约到最终确认的可追溯链路</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>生成输出的结构化契约拆分</strong>
+                <small>先给模型输出划字段，再谈解析、评估…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>版本绑定的内容读取与兼容回退</strong>
+                <small>读内容先读版本，旧数据缺版本就查冻…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>上游变更触发的再确认阻塞</strong>
+                <small>上游一变，旧确认过期；版本落后，最…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念构成一条从模型输出到系统确认的链路：expanded_brief 把模型输出拆成 topic、scope、background 等可校验字段；brief_view 等读取视图把这些内容绑定到 brief_source_id、knowledge_version_id 和 content_revision；confirmed_sources 再根据 brief_reconfirmation_required 和 confirmed_revision 与 revision 是否一致，决定是否阻塞最终确认。这条链路的关键不是单个字段，而是让内容、版本、依赖和确认状态彼此可追溯。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["从生成契约到最终确认的可追溯链路"])
+  concept1["生成输出的结构化契约拆分"]
+  hub --&gt; concept1
+  concept2["版本绑定的内容读取与兼容回退"]
+  hub --&gt; concept2
+  concept3["上游变更触发的再确认阻塞"]
+  hub --&gt; concept3
+  related1["多来源输入的依赖谱系记录"]
+  concept1 --&gt; related1
+  related2["独立评估记录与 revision-bound review"]
+  concept1 --&gt; related2
+  concept2 --&gt; related1
+  related3["内容摘要作为修订标识"]
+  concept2 --&gt; related3
+  related4["编辑前影响预览与保护范围表达"]
+  concept3 --&gt; related4
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3,related4 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="structured-output-contract-splitting">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>生成输出的结构化契约拆分</h3>
+              <p>Structured Output Contract Splitting</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">先给模型输出划字段，再谈解析、评估和降级。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>把原本混在 prompt 文本中的要求，变成 expanded_brief 的明确字段。</li>
+                <li>字段边界让生成结果可校验、可记录依赖、可被后续评估引用。</li>
+                <li>它先于解析发生，为格式漂移和 schema 违规提供定位锚点。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="structured-output-contract-splitting" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="version-bound-content-reading-and-compatible-fallback">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>版本绑定的内容读取与兼容回退</h3>
+              <p>Version-Bound Content Reading and Compatible Fallback</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">读内容先读版本，旧数据缺版本就查冻结依据。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>读取视图不只返回正文，还固定 revision、knowledge_version_id 和 content_revision。</li>
+                <li>旧数据缺少 brief_version 时，回退到 initial task 中冻结的 knowledge_version_id 和 owner_id。</li>
+                <li>找不到 initial task 时返回 PERMISSION_RESOURCE_UNAVAILABLE 404，避免把未知来源当当前内容。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="version-bound-content-reading-and-compatible-fallback" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="upstream-change-reconfirmation-blocking">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 数据建模 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>上游变更触发的再确认阻塞</h3>
+              <p>Upstream Change Reconfirmation Blocking</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">上游一变，旧确认过期；版本落后，最终确认必须停。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>confirmed_sources 会检查 outline 或任一 chapter 的 brief_reconfirmation_required。</li>
+                <li>满足条件时加入 BRIEF_RECONFIRMATION_REQUIRED，阻止最终来源确认。</li>
+                <li>outline 不存在或 confirmed_revision 不等于 revision 时，加入 OUTLINE_NOT_CONFIRMED。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="upstream-change-reconfirmation-blocking" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="structured-output-contract-splitting">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 计算机科学</p>
+                <h3>生成输出的结构化契约拆分</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>可以把大模型想象成会写很多自然语言的学生。过去系统只把要求写进 abstract_prompt，模型返回的仍可能是一段自由文本，系统很难判断它是否写了 scope，也很难让后续评估引用某一句。071ad465 提交中的变化是，把 OUTLINE prompt 中原本混在 abstract_prompt 里的 scope 和 background 要求，调整为让模型在 expanded_brief 中发展研究主题、限定范围并解释学术背景，并新增 ExpandedBrief 的 topic、scope、background 字段，Outline 也新增 expanded_brief。局部 diff 显示这些字段被加入 proposal 结构，使生成结果有明确字段边界。它不是简单地给 prompt 加一句指令，而是把模型输出变成可校验、可记录依赖、可被后续评估引用的契约。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>自然语言要求容易漂移，结构化字段提供稳定校验边界。</li>
+                <li>topic、scope、background 分别承载主题、范围和背景，便于逐项检查。</li>
+                <li>字段化输出可被 source_ids、source_revisions 等依赖记录引用，也能让 review_issues 针对具体字段生成。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>系统生成论文 outline 时，如果 expanded_brief.scope 为空或明显超出主题，可以只标记该字段不可信，而不是把整段 outline 文本当作不可用。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为 prompt 里写了要求就等于有契约；没有结构化字段，系统只能靠文本猜测。</li>
+                <li>以为模型换一种说法也不影响校验；实际上字段缺失或语义漂移会让依赖记录和评估失去稳定锚点。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>多来源输入的依赖谱系记录</td><td>expanded_brief 拆成 topic、scope、background 后，才能作为可校验字段被 source_ids 和 source_revisions 引用。</td></tr>
+                <tr><td>独立评估记录与 revision-bound review</td><td>结构化字段让 review_issues 和 risk_codes 可以针对具体字段而不是整段自由文本生成。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 expanded_brief.scope 为空，系统应拒绝生成、自动补齐还是要求用户补充？</li>
+                <li>结构化契约如何与拒绝、自动修复和人工降级策略组合使用？</li>
+                <li>当模型输出字段存在但语义不可信时，应在哪一层标记风险并阻断下游确认？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="version-bound-content-reading-and-compatible-fallback">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模</p>
+                <h3>版本绑定的内容读取与兼容回退</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>读取一段内容时，最危险的不是看不到文字，而是不知道这段文字来自哪个版本。071ad465 提交中的 brief_view 不只是返回 topic、scope、requirements，还把 revision 设置为 brief_source_id，并把 knowledge_version_id 优先取 state.get('brief_version')；如果旧数据缺少 brief_version，就回退到 initial task 中冻结的 knowledge_version_id 和 owner_id。同时 trace 记录 actor_id、source_action、content_revision，找不到 initial task 时返回 PERMISSION_RESOURCE_UNAVAILABLE 404。局部 diff 展示了读取视图如何绑定版本和回退依据。它的原理像图书馆借书：不能只看书名，还要看馆藏编号、版本和借阅记录；旧书缺馆藏编号时，查最早采购记录，而不是随便编一个。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>正文必须与来源版本绑定，才能区分同一 brief 的旧版本、新版本和回退结果。</li>
+                <li>knowledge_version_id 优先取当前 brief_version，缺失时回退到 initial task 冻结值。</li>
+                <li>trace 记录读取者和操作来源，使审计能区分正常读取与兼容回退。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>用户打开某个 Review Run 的 brief 时，系统返回 topic 和 scope，同时 revision 是 brief_source_id；若旧 Run 没有 brief_version，则回退到 initial task 冻结版本。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为读取最新内容就足够；实际上生成、确认和审计都需要知道当前内容基于哪个版本。</li>
+                <li>以为旧数据缺字段时可以随意补默认值；实际上应按冻结依据回退，找不到依据时应明确资源不可用。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>多来源输入的依赖谱系记录</td><td>读取视图提供 brief_source_id、knowledge_version_id 和 content_revision，依赖谱系记录说明生成输入来自哪些 source 与 revision。</td></tr>
+                <tr><td>内容摘要作为修订标识</td><td>brief_source_id 可以进入 content_digest 的 basis，使预览摘要能反映 brief 历史变化。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 brief_version 缺失且 initial task 也不存在时，是否应返回 404 还是降级为只读草稿？</li>
+                <li>knowledge_version_id、brief_source_id 和 content_revision 分别固定哪一层事实？</li>
+                <li>兼容回退如何记录回退原因，以便审计区分正常读取和降级读取？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="upstream-change-reconfirmation-blocking">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 数据建模 / 大语言模型</p>
+                <h3>上游变更触发的再确认阻塞</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>确认不是点一下按钮就永远有效，而是绑定版本和上游状态。9fd26bdb 与 6c3ccd72 提交中的 confirmed_sources 会检查 outline.brief_reconfirmation_required 或任一 chapter 的 brief_reconfirmation_required，满足时加入 BRIEF_RECONFIRMATION_REQUIRED；如果 outline 不存在，或 outline.confirmed_revision 不等于 outline.revision，则加入 OUTLINE_NOT_CONFIRMED，阻止最终来源确认。局部 diff 展示了这些 blocker 的加入逻辑，但 run_view 中 brief_reconfirmation_ 字段投影被截断，完整展示方式待确认。它的原理像合同签署：上游价格条款变了，下游签署必须重新确认；如果签署页还停留在旧版本，系统不应允许盖章。这个概念比前两个更难，因为它不是单看一个字段，而是把 brief 是否变化、outline 是否存在、确认版本是否落后、章节是否要求再确认组合成最终完成前的裁决。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>确认状态必须绑定 revision 和上游依赖，不能是静态布尔值。</li>
+                <li>brief_reconfirmation_required 表示上游 brief 变化后下游需要重新确认。</li>
+                <li>confirmed_revision 与 revision 不一致表示确认版本落后，应生成 OUTLINE_NOT_CONFIRMED 阻塞。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>用户修改 brief 后，outline 或 chapter 被标记 brief_reconfirmation_required；如果 outline 的 confirmed_revision 是 r3，但当前 revision 是 r5，则加入 OUTLINE_NOT_CONFIRMED，最终确认被阻塞。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为 confirmed 是一个静态布尔值；实际上确认会因上游变化或版本落后而过期。</li>
+                <li>以为只要最终点过确认就能完成；实际上需要检查 brief、outline、chapter 和 revision 的组合状态。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>编辑前影响预览与保护范围表达</td><td>brief_impact 先说明 brief 编辑会改变什么、保留哪些历史证据，再确认阻塞再阻止未重新确认的下游内容。</td></tr>
+                <tr><td>版本绑定的内容读取与兼容回退</td><td>confirmed_revision 与 revision 的比较依赖版本绑定读取提供的版本字段。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当多个 chapter 同时要求 brief 再确认时，blocker 应合并显示还是逐章显示？</li>
+                <li>confirmed_revision 落后于 revision 时，系统应返回确认过期还是自动重新确认？</li>
+                <li>上游变更触发的再确认阻塞如何与独立评估记录的 assessment_required 状态共同裁决最终完成？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念构成一条从模型输出到系统确认的链路：expanded_brief 把模型输出拆成 topic、scope、background 等可校验字段；brief_view 等读取视图把这些内容绑定到 brief_source_id、knowledge_version_id 和 content_revision；confirmed_sources 再根据 brief_reconfirmation_required 和 confirmed_revision 与 revision 是否一致，决定是否阻塞最终确认。这条链路的关键不是单个字段，而是让内容、版本、依赖和确认状态彼此可追溯。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">确认不是静态布尔值，而是绑定版本和上游状态；上游一变，旧确认就应过期。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果 expanded_brief.scope 为空，系统应拒绝生成、自动补齐还是要求用户补充？</li>
+            <li>knowledge_version_id、brief_source_id 和 content_revision 分别固定哪一层事实？</li>
+            <li>confirmed_revision 落后于 revision 时，系统应返回确认过期还是自动重新确认？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
