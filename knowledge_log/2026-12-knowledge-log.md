@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-03-learning-report.html">2026-12-03</a>
+      </td>
+      <td>多来源输入的依赖谱系记录</td>
+      <td>计算机科学 / 软件工程 / 数据建模 / 大语言模型</td>
+      <td>★★</td>
+      <td>依赖谱系记录是给生成结果附上输入来源和版本的可追溯清单。</td>
+      <td>下一次可以围绕 source_revisions 与 chapter_dependencies 的合并边界，设计三层版本冲突时的报错和回退日志。</td>
+    </tr>
+    <tr>
+      <td>内容摘要作为修订标识</td>
+      <td>计算机科学 / 软件工程 / 数据建模</td>
+      <td>★★★</td>
+      <td>内容摘要作为修订标识，是用一组关键字段生成可比较的状态指纹。</td>
+      <td>下一次可以设计 basis_hash 最小字段矩阵，比较缺少 sources、缺少 final、缺少 brief_revision 时审计和重新确认分别会受到什么影响。</td>
+    </tr>
+    <tr>
+      <td>独立评估记录与 revision-bound review</td>
+      <td>软件工程 / 计算机科学 / 数据建模 / 大语言模型</td>
+      <td>★★★★</td>
+      <td>revision-bound review 是把评估结果变成带编号、历史和输入依赖的可审计记录。</td>
+      <td>下一次可以设计评估闭环字段，比较采纳、忽略、修改三种处置是否触发生成，并推演 assessment_required、confirmed_revision 与 revision 的状态边界。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-02-learning-report.html">2026-12-02</a>
       </td>
       <td>生成输出的结构化契约拆分</td>

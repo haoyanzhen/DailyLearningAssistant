@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-03-revision-bound-review-e7e1a51c9f",
+      "question": "当模型输出字段存在但语义不可信时，risk_codes 应在哪一层标记风险并阻断下游确认？",
+      "source_date": "2026-12-03",
+      "source_concept": "独立评估记录与 revision-bound review",
+      "domain": "软件工程 / 计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-revision-bound-review-c01e5d06ba",
+      "question": "评估记录是否会触发新的模型生成，还是只作为历史证据，由后续操作决定是否重新生成？",
+      "source_date": "2026-12-03",
+      "source_concept": "独立评估记录与 revision-bound review",
+      "domain": "软件工程 / 计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-revision-bound-review-3a7afd4f97",
+      "question": "advisory issues 被人工采纳、忽略或修改后，应记录哪些字段才能形成评估闭环，同时不引入新的副作用？",
+      "source_date": "2026-12-03",
+      "source_concept": "独立评估记录与 revision-bound review",
+      "domain": "软件工程 / 计算机科学 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-concept-caaa9aa6cf",
+      "question": "如果 evidence body 很长，是否应该用摘要字段辅助比较，而不是逐项全文比较？",
+      "source_date": "2026-12-03",
+      "source_concept": "内容摘要作为修订标识",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-concept-c95b6f5cae",
+      "question": "当 knowledge_version_id、chapter revision 和 source_revisions 三层版本不一致时，应如何定义错误码和回退行为？",
+      "source_date": "2026-12-03",
+      "source_concept": "多来源输入的依赖谱系记录",
+      "domain": "计算机科学 / 软件工程 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-concept-b80cfa0c7c",
+      "question": "basis_hash 的最小字段集合应包含哪些字段，才能同时支持审计和重新确认？",
+      "source_date": "2026-12-03",
+      "source_concept": "内容摘要作为修订标识",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-concept-2da210f9b8",
+      "question": "source_revisions 在生成完成时由哪些字段计算并写入 chapter_dependencies？",
+      "source_date": "2026-12-03",
+      "source_concept": "多来源输入的依赖谱系记录",
+      "domain": "计算机科学 / 软件工程 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-concept-22471d12d7",
+      "question": "content_digest 在计算前是否需要对字段排序、规范化空白和统一时间戳格式，以避免无意义变化？",
+      "source_date": "2026-12-03",
+      "source_concept": "内容摘要作为修订标识",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
+      "id": "2026-12-03-concept-0903d7b561",
+      "question": "依赖谱系是否需要区分直接输入、间接输入和可选输入，以避免把无关来源也标记为必须保留？",
+      "source_date": "2026-12-03",
+      "source_concept": "多来源输入的依赖谱系记录",
+      "domain": "计算机科学 / 软件工程 / 数据建模 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-03T06:12:37.040529+08:00",
+      "updated_at": "2026-12-03T06:12:37.040529+08:00"
+    },
+    {
       "id": "2026-12-02-concept-e93d6abc80",
       "question": "knowledge_version_id、brief_source_id 和 content_revision 分别固定哪一层事实？",
       "source_date": "2026-12-02",

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-03 学习笔记日报</title>
+    <meta name="description" content="当天围绕依赖谱系、内容摘要与独立评估记录，讲清生成结果如何记录输入版本、比较状态变化并绑定可审计评估。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261203-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-03</p>
+        <h1>2026-12-03 学习笔记日报</h1>
+        <p>无变更复习日继续从 2026-12-02 的候选中选择尚未讲透的机制，围绕 ResearchPaperBase_codex 的局部 diff 证据，讲清生成结果如何记录输入、比较状态并留下可审计评估。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>无变更复习日：生成结果的输入谱系…</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>多来源输入的依赖谱系记录</strong>
+                <small>生成结果不只是一段文本，而是一张可…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>内容摘要作为修订标识</strong>
+                <small>内容摘要像状态指纹，用关键字段判断…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>独立评估记录与 revis…</strong>
+                <small>评估不是漂浮在内容上的临时分数，而…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同服务于一个目标：让 LLM 生成和评估过程从“看起来完成了”变成“可以说明为什么完成”。依赖谱系记录保存 source_ids、source_revisions、outline_dependencies 和可选 chapter_deps，回答当前结果基于哪些来源与版本；内容摘要作为修订标识用 content_digest(basis) 把 sources、final 和 brief_revision 等字段压缩成可比较标识，回答当前预览或内容状态是否发生变化；独立评估记录与 revision-bound review 用 assessment_id、history、support_summary、risk_codes 和 outline_review_dependencies 把评估结果绑定到 outline revision 与输入依赖，回答这次评估是否仍然适用于当前内容。它们之间的关系是递进的：没有依赖谱系，摘要就缺少稳定的输入字段；没有摘要比较，评估记录就难以判断是否过期；没有评估记录，依赖谱系只能说明输入，却不能说明质量判断。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["无变更复习日：生成结果的输入谱系、状态摘要与可审计评估"])
+  concept1["多来源输入的依赖谱系记录"]
+  hub --&gt; concept1
+  concept2["内容摘要作为修订标识"]
+  hub --&gt; concept2
+  concept3["独立评估记录与 revision-bound review"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["无变更复习日：生成结果的输入谱系、状态摘要与可审计评估"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="multi-source-dependency-lineage">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模 / 大语言模型</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>多来源输入的依赖谱系记录</h3>
+              <p>Multi-Source Dependency Lineage</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">生成结果不只是一段文本，而是一张可追溯的输入清单。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>生成 outline 或评估结果时，除了保存正文，还要保存 expanded_brief_dependencies、outline_dependencies 等输入依赖。</li>
+                <li>outline_input_dependencies 会构造 lineages，包含 saved brief 的 source_ids 与 source_revisions、outline_dependencies，并可追加 chapter_deps。</li>
+                <li>依赖谱系让系统能回答生成结果基于哪些 source、哪些 revision、哪些 chapter 依赖，从而支持审计和再确认。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="multi-source-dependency-lineage" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="content-digest-revision-identifier">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>内容摘要作为修订标识</h3>
+              <p>Content Digest as Revision Identifier</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">内容摘要像状态指纹，用关键字段判断当前预览是否还是原来那个状态。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>preview_revision 使用 content_digest(basis) 生成预览修订，basis 至少包含 sources 与 final。</li>
+                <li>当 state 中存在 brief_history 时，basis 还会加入 brief_revision，其值来自 brief_source_id。</li>
+                <li>内容摘要不是全文哈希，而是选择能代表当前预览基于什么的关键字段，使状态变化可比较、可解释。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="content-digest-revision-identifier" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="independent-assessment-revision-bound-review">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 数据建模 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>独立评估记录与 revision-bound review</h3>
+              <p>Independent Assessment Record and Revision-Bound Review</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">评估不是漂浮在内容上的临时分数，而是绑定版本和输入依赖的可审计记录。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>append_outline_review 用 strict 对齐方式把 outline 的 chapters 与 proposal 的 chapters 一一对应，避免章节数量或顺序不一致时静默错位。</li>
+                <li>评估会更新 support_summary 与 risk_codes，生成 assessment_id，更新 review_issues，把 assessment_required 置为 False，并追加 outline_assessment_record 到 history。</li>
+                <li>deps 被写入 outline_review_dependencies[identity]，使评估记录绑定到 outline revision 与输入依赖，旧评估不能直接证明新版本。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="independent-assessment-revision-bound-review" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="multi-source-dependency-lineage">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模 / 大语言模型</p>
+                <h3>多来源输入的依赖谱系记录</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念关注的是：当系统生成一份 outline 或评估结果时，除了保存正文，还要保存“它是由哪些输入、哪些版本生成的”。在 ResearchPaperBase_codex 的局部 diff 证据中，outline 生成落库时会保存 expanded_brief_dependencies 与 outline_dependencies；outline_input_dependencies 会构造 lineages，其中第一项是 saved brief 的 source_ids 与 source_revisions，第二项是 outline_dependencies，还可以追加 chapter_deps。这样，一个生成结果就不只是一段文本，而是一张可追溯的输入清单。对高中基础读者来说，可以把它理解成“作业引用来源”，但比脚注更严格：不仅写引用了哪本书，还要写引用的是第几版、哪一章、哪一次修订。为什么重要？因为 LLM 输出可能看起来合理，但如果输入版本已经变化，旧输出就可能过期。依赖谱系让系统能够回答：这个 outline 是基于 brief 的哪个版本、哪些 source、哪些 chapter 依赖产生的。这里基于当日材料可确认的是 lineages 的字段组合和保存位置；完整 revisions 合并算法在 diff 中被截断，因此不能声称所有版本合并细节已经实现。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>生成结果需要同时保存正文和输入谱系，才能回答“由哪些输入、哪些版本生成”。</li>
+                <li>lineages 把 saved brief 的 source_ids/source_revisions、outline_dependencies 和可选 chapter_deps 组合成可追溯清单。</li>
+                <li>source_ids 回答来自哪里，source_revisions 回答来自哪个版本；两者结合才能判断结果是否仍基于有效输入。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设生成 outline 时，brief 来自 source A 的 revision 3，outline_dependencies 来自 source B 的 revision 7，某个 chapter body 来自 source C 的 revision 2。系统保存 lineages 后，如果 source A 更新到 revision 4，系统就能知道旧 outline 是基于 revision 3 生成的，不能直接当作 revision 4 下的有效结果。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为保存来源名称就够了，不需要保存版本。</li>
+                <li>认为依赖谱系只是给人看的日志，不能参与后续比较和状态判断。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内容摘要作为修订标识</td><td>多来源输入的依赖谱系记录为内容摘要作为修订标识提供字段来源，因为 source_ids 和 source_revisions 可以进入摘要的 basis。</td></tr>
+                <tr><td>独立评估记录与 revision-bound review</td><td>多来源输入的依赖谱系记录让独立评估记录与 revision-bound review 能够说明评估针对的是哪一组 brief、outline 和 chapter 输入。</td></tr>
+                <tr><td>无变更复习日：生成结果的输入谱系、状态摘要与可审计评估</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>source_revisions 在生成完成时由哪些字段计算并写入 chapter_dependencies？</li>
+                <li>当 knowledge_version_id、chapter revision 和 source_revisions 三层版本不一致时，应如何定义错误码和回退行为？</li>
+                <li>依赖谱系是否需要区分直接输入、间接输入和可选输入，以避免把无关来源也标记为必须保留？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="content-digest-revision-identifier">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模</p>
+                <h3>内容摘要作为修订标识</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念关注的是：如何把一组关键字段压缩成一个可比较的标识，用来判断当前状态是否变化。在 ResearchPaperBase_codex 的局部 diff 证据中，preview_revision 使用 content_digest(basis) 生成预览修订；basis 包含 sources 与 final；当 state 中存在 brief_history 时，还会加入 brief_revision，其值来自 brief_source_id。这说明摘要不是简单地把全文做哈希，而是选择一组能代表“当前预览基于什么”的字段。对高中基础读者来说，可以把摘要理解成“状态指纹”。指纹不需要包含整个人，只需要包含足够区分状态的关键信息。比如判断一份预览是否过期，不一定需要逐字比较所有长文本，而是比较 sources 是否变化、final 是否变化、brief_revision 是否变化。如果这些字段没变，摘要就不变；如果某个关键字段变了，摘要就变，系统就可以提示需要重新生成或重新评估。这里基于当日材料可确认的是 basis 的字段选择逻辑：sources、final，以及 brief_history 存在时的 brief_revision。content_digest 的具体算法没有完整展示，因此不能声称具体哈希函数、排序规则或性能结论。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>摘要用于比较状态，而不是复制全文；它选择能代表当前预览依据的关键字段。</li>
+                <li>basis 至少覆盖 sources 与 final，并在 brief_history 存在时纳入 brief_revision，使摘要与预览绑定一致。</li>
+                <li>关键字段不变则摘要稳定，关键字段变化则摘要变化，从而触发重新生成或重新评估的判断。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设 preview 的 basis 包含 sources 为 A revision 3 和 B revision 7，final 为当前 outline 预览，brief_revision 为 brief_source_id X。当 sources 和 final 不变时，content_digest(basis) 保持不变；当 brief_source_id 从 X 变成 Y 时，basis 变化，摘要也变化，系统就可以知道预览已经绑定了新的 brief 历史。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为摘要就是全文哈希，字段越多越好。</li>
+                <li>认为字段过少只会影响可读性，实际上可能漏掉关键输入，导致状态变化无法被识别。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>多来源输入的依赖谱系记录</td><td>内容摘要作为修订标识依赖多来源输入的依赖谱系记录，因为 source_ids 和 source_revisions 是摘要 basis 中可比较的重要输入。</td></tr>
+                <tr><td>独立评估记录与 revision-bound review</td><td>内容摘要作为修订标识帮助独立评估记录与 revision-bound review 判断某次评估是否仍对应当前内容状态。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>basis_hash 的最小字段集合应包含哪些字段，才能同时支持审计和重新确认？</li>
+                <li>如果 evidence body 很长，是否应该用摘要字段辅助比较，而不是逐项全文比较？</li>
+                <li>content_digest 在计算前是否需要对字段排序、规范化空白和统一时间戳格式，以避免无意义变化？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="independent-assessment-revision-bound-review">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 数据建模 / 大语言模型</p>
+                <h3>独立评估记录与 revision-bound review</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念关注的是：评估如何从临时判断变成可审计记录。在 ResearchPaperBase_codex 的局部 diff 证据中，append_outline_review 使用 zip 的 strict 对齐方式，把 outline 的 chapters 与 proposal 的 chapters 一一对应；如果章节数量或顺序不一致，就不会静默错位。随后，它更新 support_summary 与 risk_codes，生成 assessment_id，更新 review_issues，把 assessment_required 置为 False，并把 outline_assessment_record 追加到 history。同时，deps 被写入 outline_review_dependencies[identity]，使评估记录绑定到 outline revision 与输入依赖。对高中基础读者来说，可以把评估记录理解成“体检报告”，而不是口头评价。口头说“这份 outline 还行”很难复查；体检报告会有编号、检查时间、检查项目、异常项和样本来源。revision-bound review 的关键在于：评估不是漂浮在内容之上的临时分数，而是绑定到具体版本和输入依赖的记录。将来内容变了，系统可以知道旧评估只适用于旧版本，不能直接拿来证明新版本没有问题。这里基于当日材料可确认的是评估记录的结构、history 追加方式、risk_codes 与 review_issues 更新，以及 deps 绑定方式；后续 confirmed_revision 处理被截断，因此不能声称完整确认状态机已经实现。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>评估要可审计，就需要编号、历史、风险码、问题列表和输入依赖，而不是临时分数或评语。</li>
+                <li>strict 对齐保证 outline 与 proposal 的 chapters 一一对应，避免章节错位导致评估错误。</li>
+                <li>评估记录绑定 outline revision 与 deps，使旧评估在内容变化后能被识别为历史证据，而不是当前结论。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设 outline 有 3 个 chapter，proposal 也有 3 个 chapter，append_outline_review 严格对齐后，发现第 2 章 support_summary 不足，risk_codes 增加 unsupported_claim，review_issues 记录“第 2 章缺少来源支持”。系统生成 assessment_id A123，并把 deps 写入 outline_review_dependencies，记录这次评估基于 brief revision 3、outline revision 9 和 chapter revision 5。之后 brief 更新到 revision 4 时，A123 仍保留在 history 中，但不应被直接用于证明 revision 4 下的 outline 已通过评估。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为评估只是模型给出的一个分数或一段评语。</li>
+                <li>认为只要保存 review_issues 就够了，但如果 issues 没有绑定 revision 和 deps，它们就可能被错误地应用到新版本。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>多来源输入的依赖谱系记录</td><td>独立评估记录与 revision-bound review 依赖多来源输入的依赖谱系记录，因为 deps 需要说明评估针对哪些 source_ids 和 source_revisions。</td></tr>
+                <tr><td>内容摘要作为修订标识</td><td>独立评估记录与 revision-bound review 可以借助内容摘要作为修订标识，判断当前内容状态是否仍与某次评估记录一致。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>advisory issues 被人工采纳、忽略或修改后，应记录哪些字段才能形成评估闭环，同时不引入新的副作用？</li>
+                <li>当模型输出字段存在但语义不可信时，risk_codes 应在哪一层标记风险并阻断下游确认？</li>
+                <li>评估记录是否会触发新的模型生成，还是只作为历史证据，由后续操作决定是否重新生成？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同服务于一个目标：让 LLM 生成和评估过程从“看起来完成了”变成“可以说明为什么完成”。依赖谱系记录保存 source_ids、source_revisions、outline_dependencies 和可选 chapter_deps，回答当前结果基于哪些来源与版本；内容摘要作为修订标识用 content_digest(basis) 把 sources、final 和 brief_revision 等字段压缩成可比较标识，回答当前预览或内容状态是否发生变化；独立评估记录与 revision-bound review 用 assessment_id、history、support_summary、risk_codes 和 outline_review_dependencies 把评估结果绑定到 outline revision 与输入依赖，回答这次评估是否仍然适用于当前内容。它们之间的关系是递进的：没有依赖谱系，摘要就缺少稳定的输入字段；没有摘要比较，评估记录就难以判断是否过期；没有评估记录，依赖谱系只能说明输入，却不能说明质量判断。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">让 LLM 生成和评估从“看起来完成了”变成“可以说明为什么完成”。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>source_revisions 在生成完成时由哪些字段计算并写入 chapter_dependencies？</li>
+            <li>basis_hash 的最小字段集合应包含哪些字段，才能同时支持审计和重新确认？</li>
+            <li>advisory issues 被人工采纳、忽略或修改后，应记录哪些字段才能形成评估闭环，同时不引入新的副作用？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
