@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-04 学习笔记日报</title>
+    <meta name="description" content="当天围绕审查工作流，讲清引用编号如何映射证据、证据包边界如何校验、高副作用操作如何被入口和数据库约束保护。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261204-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-04</p>
+        <h1>引用识别、证据包边界与高副作用操作保护</h1>
+        <p>今天从正文引用编号如何落到具体证据资产讲起，再进入当前评估允许的证据包边界，最后看最终稿再生成、拒绝和预览等高副作用操作如何被多层约束保护。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>Review 工作流中的引用边界与…</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>引用编号与正文引用 tok…</strong>
+                <small>编号只是索引，资产 kind/id…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>审查证据包边界校验</strong>
+                <small>证据存在不等于允许引用，当前证据包…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>高副作用操作的入口与数据库…</strong>
+                <small>会改状态的操作，入口、权限和数据库…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念构成一条从引用识别到操作保护的链路：引用编号与正文引用 token 的映射解决正文中的 [1]、[2] 如何对应到具体证据资产；审查证据包边界校验解决这些资产是否属于当前评估上下文；高副作用操作的入口与数据库约束边界解决最终稿再生成、拒绝、预览等操作是否被权限、可写集合和 schema 共同保护。版本化证据一致性校验、历史章节快照选择与确认状态读写分离、最终稿与源大纲章节标题绑定是这条链路的相邻支撑。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["Review 工作流中的引用边界与操作保护"])
+  concept1["引用编号与正文引用 token 的映射"]
+  hub --&gt; concept1
+  concept2["审查证据包边界校验"]
+  hub --&gt; concept2
+  concept3["高副作用操作的入口与数据库约束边界"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  related1["版本化证据一致性校验"]
+  concept1 --&gt; related1
+  concept2 --&gt; related1
+  related2["最终稿与源大纲章节标题绑定"]
+  concept2 --&gt; related2
+  concept3 --&gt; concept2
+  concept3 --&gt; related2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="citation-number-token-mapping">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>引用编号与正文引用 token 的映射</h3>
+              <p>Citation Number to Token Mapping</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">编号只是索引，资产 kind/id 才是引用对象。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>正文中的 [1]、[2] 不是最终引用对象，真正稳定的是 asset_kind 和 asset_id。</li>
+                <li>系统先用 refs 把证据列表编号映射到具体资产，再用 citation_layout 提取正文引用 token。</li>
+                <li>映射形成 cited 集合后，才能判断某条证据是否被正文引用，以及哪些证据可能遗漏。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="citation-number-token-mapping" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="assessment-evidence-boundary-check">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 数据建模 / 大语言模型</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>审查证据包边界校验</h3>
+              <p>Assessment Evidence Boundary Check</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">证据存在不等于允许引用，当前证据包才是边界。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>当前评估上下文 evidence_context 是硬边界，不是证据存在即可引用。</li>
+                <li>outline_support_ids 必须位于 citation_ids，遗漏证据的 origin_evidence_id 必须位于 evidence_ids。</li>
+                <li>边界校验防止跨项目、跨任务、跨版本引用污染当前审查或生成结论。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="assessment-evidence-boundary-check" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="high-side-effect-operation-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据库 / 计算机科学 / 安全</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>高副作用操作的入口与数据库约束边界</h3>
+              <p>High Side-Effect Operation Boundary</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">会改状态的操作，入口、权限和数据库约束要一起守门。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>高副作用操作不能只靠一个函数或按钮存在，需要应用层、访问入口和数据库约束共同保护。</li>
+                <li>RUN_WRITES 明确 generate_components、reject_final 等可写入口，访问条件扩展到 preview_final_action。</li>
+                <li>数据库 check constraint 和迁移 downgrade 保护防止旧 schema 删除仍被数据依赖的操作类型。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="high-side-effect-operation-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="citation-number-token-mapping">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模</p>
+                <h3>引用编号与正文引用 token 的映射</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念解决正文里的引用编号到底指向哪一条证据。论文或研究报告中，正文常写成 [1]、[2]、[3]，证据列表也常按 1、2、3 排列，但系统真正要校验的不是数字本身，而是数字背后的资产类型和资产 id。当天材料中，record_chapter_omissions 会把章节证据按 1 开始编号为 refs，再用 citation_layout(chapter['content']['content']) 提取正文中的引用 token，最后构造 cited = {(refs[n]['asset_kind'], refs[n]['asset_id']) ...}。这个机制把正文引用编号、证据列表编号和资产 kind/id 关联起来。可以把它理解成先建立一本对照表：正文里的 [3] 先查 refs[3]，再确认它到底是论文、数据、图还是其他资产，而不是只相信 3 这个数字。有了这层映射，系统才能继续判断某条证据是否被正文引用，哪些证据可能遗漏。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>展示层编号不稳定，资产 kind/id 才是稳定引用对象。</li>
+                <li>refs 是证据列表编号到资产身份的对照表。</li>
+                <li>citation_layout 提取正文 token 后，与 refs 对齐形成 cited 集合。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>某章节证据列表有 3 条：第 1 条是论文 A，第 2 条是数据表 B，第 3 条是图 C。正文出现 [1] 和 [3]，系统把 refs[1] 映射为 paper/A，把 refs[3] 映射为 figure/C，数据表 B 就成为遗漏证据候选。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为正文出现 [1] 就一定代表引用了证据列表第 1 项。</li>
+                <li>认为只要编号存在就可以直接判断引用，忽略证据列表顺序变化、编号重复或正文格式异常。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>审查证据包边界校验</td><td>只有先把正文引用 token 映射为具体资产 id，才能检查这些资产是否位于当前 evidence_context 允许的引用域内。</td></tr>
+                <tr><td>版本化证据一致性校验</td><td>只有映射出 asset_kind 和 asset_id 后，系统才能继续比较 project_id、knowledge_version_id 和 content_digest 等字段。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果正文引用编号重复出现或出现跳号，系统应该直接报错、忽略异常编号还是自动修正后记录警告？</li>
+                <li>如果同一条证据在章节证据列表中出现多次，cited 集合应该只保留一次，还是同时保留引用次数用于统计？</li>
+                <li>如果 citation_layout 无法解析非标准引用格式，系统应该拒绝保存、降级为人工确认，还是保留原始 token 并标记待解析？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="assessment-evidence-boundary-check">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 数据建模 / 大语言模型</p>
+                <h3>审查证据包边界校验</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念解决的是：即使一条证据在系统里存在，当前审查或生成流程也不一定允许引用它。当天材料中，outline/outline_review 分支要求 outline_support_ids 必须位于 proposal['evidence_context']['citation_ids']，否则抛出 ValueError('Outline support is outside the assessment evidence')；record_chapter_omissions 还要求 omitted_evidence.origin_evidence_id 位于 proposal['evidence_context']['evidence_ids']。这里的底层原理是：当前评估上下文是一个硬边界。系统不是问这条证据是否存在，而是问这条证据是否属于本次评估允许使用的证据包。可以类比考试：阅读理解题只能引用试卷给定材料，即使你课外读过相关书，也不能把它当作本题的评分依据。这个边界对人工审查和模型生成都重要，因为它能防止跨项目、跨任务、跨版本引用污染当前结论。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>evidence_context 定义本次评估允许使用的引用域。</li>
+                <li>审查意见、大纲支持和遗漏证据都必须落在当前引用域内。</li>
+                <li>包外对象即使存在，也不能进入当前审查结论或生成输入。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>当前评估的 evidence_context.citation_ids 是 E1 和 E2。审查建议给出 outline_support_ids 为 E2 和 E5。E5 在系统中可能存在，但不在当前 citation_ids 中，因此系统应拒绝该大纲支持，并提示 Outline support is outside the assessment evidence。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要 evidence id 在数据库中存在，就可以被当前审查引用。</li>
+                <li>认为边界校验只是防错，实际上它也是生成和审查结论可信度的输入边界。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>版本化证据一致性校验</td><td>本概念检查对象是否属于当前证据包，版本化证据一致性校验检查对象是否与注册证据在项目、知识版本和内容摘要上一致。</td></tr>
+                <tr><td>最终稿与源大纲章节标题绑定</td><td>大纲支持如果来自当前证据包，最终稿绑定源大纲和章节标题时才有可信输入边界。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 evidence_context 缺少 citation_ids 或 evidence_ids 时，系统应该默认拒绝、降级为空包，还是要求人工补充后再继续？</li>
+                <li>如果审查建议引用了包外对象，系统应该整体拒绝、过滤掉越界引用，还是记录风险后允许人工确认？</li>
+                <li>当同一评估跨多个知识版本时，evidence_context 应该如何拆分，才能避免把不同版本的证据混入当前引用域？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="high-side-effect-operation-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据库 / 计算机科学 / 安全</p>
+                <h3>高副作用操作的入口与数据库约束边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念解决的是：当系统不只是读取数据，而是要真正改变最终稿状态时，如何防止误操作、越权操作和数据库结构不一致。当天材料中，a477adb9 新增 Alembic 迁移 0032_review_final_components.py，把 review_generation_tasks.operation 的 check constraint 扩展为包含 final_components；downgrade() 会先执行 LOCK TABLE review_generation_tasks IN ACCESS EXCLUSIVE MODE，如果表中已经存在 operation='final_components' 的记录，就抛出 RuntimeError('Downgrade refused: final component records exist')。同时，review.py 中 RUN_WRITES 增加 generate_components 和 reject_final，task_view 将 final_components 映射为 Review.RegenerateFinalComponents，项目访问条件也从 preview_outline 扩展为包含 preview_final_action。这里可以合并两个同源候选：可写操作集合与副作用入口边界、数据库操作约束与迁移保护。它们的共同原理是：高副作用操作不能只靠一个函数或一个按钮存在，而要同时被应用层可写集合、访问入口和数据库合法值约束保护。最终稿再生成、拒绝、预览会改变任务、产物或用户状态，因此需要比读取操作更严格的边界。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>高副作用操作会改变任务、产物或用户状态，需要比读取更严格的边界。</li>
+                <li>应用层 RUN_WRITES 和访问条件决定操作入口是否允许。</li>
+                <li>数据库 check constraint 与迁移保护保证合法值和回退安全。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>用户点击重新生成最终稿组件。系统先检查当前项目是否允许 preview_final_action，再确认 generate_components 属于 RUN_WRITES 可写操作，然后把任务写入 review_generation_tasks，operation 为 final_components。如果之后有人尝试数据库 downgrade，而表中已有 final_components 记录，downgrade 会拒绝执行，避免旧 schema 删除仍被数据依赖的操作类型。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为新增一个操作只要在代码里加一个处理函数即可。</li>
+                <li>认为数据库约束只是数据完整性问题，实际上它也是操作边界和回退保护的一部分。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>审查证据包边界校验</td><td>证据包边界限制生成或审查输入是否允许，高副作用操作边界限制生成、拒绝和预览动作能否安全执行。</td></tr>
+                <tr><td>最终稿与源大纲章节标题绑定</td><td>只有高副作用入口被保护，最终稿保存 source_outline_title、source_chapter_titles 和 source_outline_confirmation 等源谱系字段时才更可信。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 operation 合法值扩展后，旧客户端仍提交未知 operation 时，系统应该拒绝、映射为只读任务，还是记录审计事件后降级处理？</li>
+                <li>downgrade 拒绝后，系统应该提供哪些人工导出、清理或临时兼容路径，才能安全回退到旧版本？</li>
+                <li>当 RUN_WRITES 与数据库 check constraint 不一致时，应该以哪一层为准，并通过什么日志或告警提醒开发者修复？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念构成一条从引用识别到操作保护的链路：引用编号与正文引用 token 的映射解决正文中的 [1]、[2] 如何对应到具体证据资产；审查证据包边界校验解决这些资产是否属于当前评估上下文；高副作用操作的入口与数据库约束边界解决最终稿再生成、拒绝、预览等操作是否被权限、可写集合和 schema 共同保护。版本化证据一致性校验、历史章节快照选择与确认状态读写分离、最终稿与源大纲章节标题绑定是这条链路的相邻支撑。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">引用要先能解析，再要能允许，最后操作要能安全执行。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果正文引用编号重复、跳号或无法解析，系统应报错、忽略还是降级人工确认？</li>
+            <li>当审查建议引用包外对象时，系统应整体拒绝、过滤越界引用还是记录风险后人工确认？</li>
+            <li>当 RUN_WRITES 与数据库 check constraint 不一致时，应以哪一层为准，并通过什么日志或告警提醒修复？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
