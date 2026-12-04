@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-05 学习笔记日报</title>
+    <meta name="description" content="当天没有提交、差异或机制变化，日报围绕证据门槛、仓库状态与历史边界三个概念，保持学习记录可靠不夸大。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261205-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-05</p>
+        <h1>2026-12-05 学习笔记日报</h1>
+        <p>今天没有可确认的提交、差异或机制变化，因此不提炼具体算法，只围绕证据门槛、状态变化与历史边界整理学习记录。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>证据不足日的知识生产边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>概念候选的证据门槛</strong>
+                <small>没有当天证据，就不把旧知识包装成当…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>仓库状态变化与提交内容变化…</strong>
+                <small>门牌变了，不等于屋里发生了改动。</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>历史问题与当日证据的边界判断</strong>
+                <small>旧地图上的路标，不能写成今天新发现…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">这三个概念形成一条从证据到判断的链条。先确定没有提交、差异或机制变化时不能生成概念候选；再区分仓库状态变化与提交内容变化，说明 ref 指针变化只是待确认线索；最后处理历史 open 问题，避免把旧学习线索误写成当天新增知识。它们共同服务于一个目标：在证据不足的日子里，保持学习记录可靠、可复核、不夸大。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["证据不足日的知识生产边界"])
+  concept1["概念候选的证据门槛"]
+  hub --&gt; concept1
+  concept2["仓库状态变化与提交内容变化的区分"]
+  hub --&gt; concept2
+  concept3["历史问题与当日证据的边界判断"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["证据不足日的知识生产边界"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="concept-candidate-evidence-threshold">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 知识管理 / 计算机科学</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>概念候选的证据门槛</h3>
+              <p>Evidence Threshold for Concept Candidates</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">没有当天证据，就不把旧知识包装成当天概念。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>先检查当天是否有可确认证据，再决定是否生成概念候选。</li>
+                <li>仓库存在、文件存在或主题熟悉，不足以支撑当天概念。</li>
+                <li>无候选不是失败，而是保护学习记录可靠性的正常结论。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="concept-candidate-evidence-threshold" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="repo-state-vs-commit-content">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 版本控制 / 计算机科学</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>仓库状态变化与提交内容变化的区分</h3>
+              <p>Repository State vs Commit Content</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">门牌变了，不等于屋里发生了改动。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>ref 指针变化说明分支、标签或引用指向可能变化。</li>
+                <li>未采集提交内容时，不能确认代码、文档或机制改了什么。</li>
+                <li>状态线索和机制证据要分开记录，避免把指针移动误认为知识变化。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="repo-state-vs-commit-content" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="history-vs-daily-evidence">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 知识管理 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>历史问题与当日证据的边界判断</h3>
+              <p>Historical Issues vs Daily Evidence</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">旧地图上的路标，不能写成今天新发现的路。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>旧问题可以作为历史学习线索，但不能伪装成当天新增工作。</li>
+                <li>没有当天证据时，不能建立稳定关联。</li>
+                <li>主题相似、仓库名相关或问题未关闭，不足以证明当天回应了旧问题。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="history-vs-daily-evidence" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="concept-candidate-evidence-threshold">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 知识管理 / 计算机科学</p>
+                <h3>概念候选的证据门槛</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>概念候选的证据门槛，像给知识生产设置一个入口检查。当天材料里，多数仓库写明无新增变化，也没有提交、差异或机制变化证据。此时如果硬要讲一个概念，就会把猜测、仓库名或旧知识当成当天事实。更稳妥的做法是：先问有没有可确认的证据，再决定能不能提炼。这里基于当日材料可确认的是：当天没有实际提交内容支撑具体原理，所以概念清单和候选摘要都记录为未发现明确概念候选。这个门槛不是降低标准，而是保护学习记录的可靠性。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>知识候选需要可复核的当天证据，而不是名称、主题或旧知识。</li>
+                <li>无提交、无差异、无机制变化时，应停止提炼并记录状态。</li>
+                <li>证据门槛让学习记录保持可追溯，避免把猜测写成事实。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>某个仓库当天没有提交，但旧代码里有一个排序算法。学习记录只能写无新增变化，不能写今天学习了该排序算法的优化，因为缺少当天提交或差异依据。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>只要仓库存在、文件存在或主题听起来熟悉，就可以提炼概念。</li>
+                <li>把无候选当成失败，为了完成任务而编造知识点。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>仓库状态变化与提交内容变化的区分</td><td>先有证据门槛，才能判断 ref 变化是否足以进入候选。</td></tr>
+                <tr><td>历史问题与当日证据的边界判断</td><td>证据门槛同样适用于旧问题是否能与当天材料关联。</td></tr>
+                <tr><td>证据不足日的知识生产边界</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何为不同仓库设计最小证据清单，使概念候选可复核？</li>
+                <li>当只有配置变化但没有差异时，应该记录为线索还是候选？</li>
+                <li>怎样区分无候选和采集不足导致的假无候选？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="repo-state-vs-commit-content">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 版本控制 / 计算机科学</p>
+                <h3>仓库状态变化与提交内容变化的区分</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>仓库状态变化像门牌或指针，提交内容变化像屋里实际发生的改动。远端 ref 指针变化说明某个分支、标签或引用指向可能变了，但它本身不说明代码、文档或机制改了什么。当天 crowdedfield_solving 仅出现远端 ref 指针变化，并且未采集提交内容，因此这里基于当日材料可确认的是：它只是待确认的仓库状态线索，不是已确认提交事实，也没有差异、实现细节或机制变化证据。学习时要把状态线索和机制证据分开，避免把指针移动误认为知识变化。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>版本控制对象中，ref 是状态证据，提交内容才是机制证据。</li>
+                <li>只有采集到提交、差异或实现细节，才能确认知识变化。</li>
+                <li>待确认状态线索可以记录，但不能直接升级为概念候选。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>远端 main 从 abc123 变成 def456，但当天没有采集差异。记录应写 main 指针变化待确认，而不是 main 引入了某个算法优化或性能改进。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为 ref 变化就等于代码或知识变化。</li>
+                <li>未采集提交内容时，根据仓库名、旧问题或监控状态猜测具体机制。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>概念候选的证据门槛</td><td>ref 变化只有满足证据门槛才能进入概念候选。</td></tr>
+                <tr><td>历史问题与当日证据的边界判断</td><td>待确认 ref 变化不足以回应旧问题，为历史边界判断提供材料。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>在只有远端 ref 变化时，应该采集哪些最小提交信息才能确认知识变化？</li>
+                <li>如何设计 ref 变化监控，使状态线索和提交内容线索分开存储？</li>
+                <li>当 ref 变化跨多个提交时，如何判断哪些提交才值得提炼概念？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="history-vs-daily-evidence">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 知识管理 / 大语言模型</p>
+                <h3>历史问题与当日证据的边界判断</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>历史问题像旧地图上的路标，当天材料像今天拍下的照片。如果照片里没有新路，就不能把旧路标说成今天新发现。当天材料列出最近 7 天 open 问题，但没有新提交、新机制、新数据模型或新算法证据，因此不能建立稳定关联。这里基于当日材料可确认的是：旧问题仍可作为历史学习线索，但不能与当天无提交内容的仓库状态强行关联，也不能把旧问题伪装成当天新增工作、当天新概念或当天已确认事实。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>历史关联需要当天证据 token，而不是主题相似或名称相关。</li>
+                <li>open 问题数量不决定当天必须回应。</li>
+                <li>日报应表达历史线索存在但当天未确认，避免误导读者。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>旧问题涉及版本绑定内容读取，当天某个仓库无新增变化，即使仓库名看起来相关，也只能记录无当天证据可关联，不能说今天回应了该问题。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>只要主题相似、仓库名相关或旧问题未关闭，就可以与当天材料建立稳定关联。</li>
+                <li>认为 open 问题越多，当天越应该强行回应。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>概念候选的证据门槛</td><td>历史关联也需要当天证据。</td></tr>
+                <tr><td>仓库状态变化与提交内容变化的区分</td><td>待确认 ref 变化不足以回应旧问题。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何为旧问题设计当天证据匹配的评分规则，避免主题相似导致的误关联？</li>
+                <li>当旧问题与当天仓库名称相关但没有差异时，应该输出什么状态？</li>
+                <li>怎样在日报中表达历史线索存在但当天未确认而不误导读者？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">这三个概念形成一条从证据到判断的链条。先确定没有提交、差异或机制变化时不能生成概念候选；再区分仓库状态变化与提交内容变化，说明 ref 指针变化只是待确认线索；最后处理历史 open 问题，避免把旧学习线索误写成当天新增知识。它们共同服务于一个目标：在证据不足的日子里，保持学习记录可靠、可复核、不夸大。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">没有提交、差异或机制变化时，不生成概念候选，只记录仓库状态。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如何为不同仓库设计最小证据清单，使概念候选可复核？</li>
+            <li>在只有远端 ref 变化时，应该采集哪些最小提交信息才能确认知识变化？</li>
+            <li>如何为旧问题设计当天证据匹配的评分规则，避免主题相似导致的误关联？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
