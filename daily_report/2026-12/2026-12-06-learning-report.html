@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-06 学习笔记日报</title>
+    <meta name="description" content="今日围绕资料资产化，讲清格式受控枚举、不可变修订与版本绑定、分析谱系与允许性检查三道治理边界。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261206-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-06</p>
+        <h1>2026-12-06 资料资产化治理学习笔记</h1>
+        <p>当天围绕 ResearchPaperBase_codex 的资料资产化线索，把格式入口、历史对象和分析治理串成一条可检查的知识链。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>资料资产化：从格式入口到分析治理</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>静态资料格式注册、MIME…</strong>
+                <small>新增格式不是改一个字符串，而是登记…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>不可变修订对象与版本 pi…</strong>
+                <small>历史对象像不能涂改的存档，版本像夹…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>资料分析谱系与确认允许性检查</strong>
+                <small>先允许进入，再验证绑定一致，是分析…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念构成一条从入口到治理的知识链。第一步，content_format 作为受控枚举，决定资料如何命名、如何传输、如何准备文本，并与 OpenAPI 契约同步扩展。第二步，资料进入修订对象后，通过数据库触发器保持不可变，并通过版本 pin 指向具体修订或资产，使内容从当前文件变成可引用的历史对象。第三步，分析作业不能只读取候选内容，还必须校验已确认基础、状态、模型选择、配置修订和允许性，防止跨版本、跨来源或越权分析。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["资料资产化：从格式入口到分析治理"])
+  concept1["静态资料格式注册、MIME 映射与下载响应分派"]
+  hub --&gt; concept1
+  concept2["不可变修订对象与版本 pin 绑定"]
+  hub --&gt; concept2
+  concept3["资料分析谱系与确认允许性检查"]
+  hub --&gt; concept3
+  related1["OpenAPI 契约扩展的方向性检查"]
+  concept1 --&gt; related1
+  related2["HTML/HTM 静态资料接入"]
+  concept1 --&gt; related2
+  related3["资料分析输入基础"]
+  concept1 --&gt; related3
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  related4["上传容量约束与命令幂等键"]
+  concept2 --&gt; related4
+  concept3 --&gt; concept2
+  related5["确认阶段允许性检查"]
+  concept3 --&gt; related5
+  related6["类型化成员目标"]
+  concept3 --&gt; related6
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3,related4,related5,related6 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="static-material-format-registration-mime-download-dispatch">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 数据建模 / API 设计</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>静态资料格式注册、MIME 映射与下载响应分派</h3>
+              <p>Static Material Format Registration, MIME Mapping, and Download Response Dispatch</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">新增格式不是改一个字符串，而是登记处一次更新，下载、传输和文本准备都跟着走。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>content_format 不只是文件后缀，而是受控枚举。</li>
+                <li>它同时决定下载文件名、MIME 类型和文本准备函数。</li>
+                <li>新增格式需要同步更新注册表、OpenAPI 契约、测试和覆盖。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="static-material-format-registration-mime-download-dispatch" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="immutable-revision-object-version-pin-binding">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据建模 / 版本控制 / 数据库</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>不可变修订对象与版本 pin 绑定</h3>
+              <p>Immutable Revision Objects and Version Pin Binding</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">历史对象像不能涂改的存档，版本像夹在特定页上的书签。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>资料修订对象写入后不能悄悄更新，不可变性下沉到数据库触发器。</li>
+                <li>知识版本通过 pin 指向具体修订或资产，而不是当前最新文件。</li>
+                <li>重导时复用历史 asset_id，保持旧版本、旧引用和旧谱系不断裂。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="immutable-revision-object-version-pin-binding" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="material-analysis-lineage-confirmation-allowance-check">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据建模 / 状态机 / 大语言模型（待确认）</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>资料分析谱系与确认允许性检查</h3>
+              <p>Material Analysis Lineage and Confirmation Allowance Checks</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">先允许进入，再验证绑定一致，是分析作业的双重门。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>分析作业不能只读取候选内容，还必须校验已确认基础。</li>
+                <li>analysis_allowed 由状态、项目、主体和候选共同决定，不是简单布尔值。</li>
+                <li>confirmed_basis、model_selection 和 config_revision 用于谱系一致性校验。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="material-analysis-lineage-confirmation-allowance-check" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="static-material-format-registration-mime-download-dispatch">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 数据建模 / API 设计</p>
+                <h3>静态资料格式注册、MIME 映射与下载响应分派</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念把资料格式从文件名后缀提升为系统里的受控枚举。当天 ResearchPaperBase_codex 的 faa7c985、b89089dd 等提交显示，content_format 会决定三件事：下载时生成 material-{document}.{content_format} 文件名，返回对应 MIME 类型，例如 diff 中 STATIC_TEXT_MATERIAL_TYPES 增加 rst: text/x-rst，以及调用 prepare_material_text(raw, pin['content_format']) 做文本准备。因为 content_format 还出现在 OpenAPI 契约中，b89089dd 等提交涉及 contract-directional.py 检查枚举从 txt/md 扩展到包含 rst，所以新增格式不是改一个字符串，而是同步更新注册表、接口文档、测试和覆盖。这里基于当日材料可确认的是 RST 的枚举、MIME 和文本准备分派；HTML/HTM 只有提交标题和文件路径线索，内部实现未展示，只能作为待确认扩展。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>格式从字符串变成受控枚举，使系统边界可枚举、可映射、可检查。</li>
+                <li>下载响应由 content_format 分派文件名、MIME 类型和文本准备函数。</li>
+                <li>OpenAPI 契约中的枚举扩展需要方向性检查，避免旧客户端和接口文档不一致。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>用户上传一个 RST 资料，系统把 content_format 记为 rst；下载时生成 material-123.rst，响应头使用 text/x-rst，文本准备阶段调用 prepare_material_text(raw, 'rst')。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为 content_format 只是文件后缀或普通字符串。</li>
+                <li>只改数据库字段，而不改契约、测试和映射函数，导致接口边界不一致。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>OpenAPI 契约扩展的方向性检查</td><td>content_format 是 API 契约中的枚举字段，枚举扩展必须检查旧值、新值和文档范围。</td></tr>
+                <tr><td>HTML/HTM 静态资料接入</td><td>HTML/HTM 理论上需要同一套格式注册、MIME 映射和文本准备机制，但当天内部实现未展示，属于待确认关系。</td></tr>
+                <tr><td>资料分析输入基础</td><td>不同格式的文本准备函数会影响候选内容如何进入分析作业。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果新增一种格式，怎样设计格式注册表，使文件名、MIME、文本准备、OpenAPI 枚举和测试一次通过？</li>
+                <li>当旧客户端只认识 txt 和 md 时，content_format 枚举扩展应该如何保持方向兼容？</li>
+                <li>HTML/HTM 接入时，哪些解析、净化或下载响应步骤需要额外验证，才能从待确认变成已确认机制？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="immutable-revision-object-version-pin-binding">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据建模 / 版本控制 / 数据库</p>
+                <h3>不可变修订对象与版本 pin 绑定</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念讲资料进入系统后如何变成可引用的历史对象。当天 60659584 提交显示 knowledge_material_revisions 表创建 immutable_update 触发器，并在更新前执行 rpb_no_artifact_update()，意思是资料修订对象一旦写入，就不能被悄悄更新。3f2e1a94 提交则显示开始创建 knowledge_version_material_pins，active_materials 会关联 material_revisions、version_material_pins 和 heads，说明知识版本不是指向当前最新文件，而是通过 pin 指向某个具体修订或资产。重导时，代码使用 UUID(reimport['asset_id']) 恢复历史资产身份，否则使用 uuid5(project_id, 'material:' + str(candidate_id)) 生成稳定 ID，这样旧版本、旧引用和旧谱系不会因重新导入而断裂。这里基于当日材料可确认的是不可变触发器、pin 表开始创建和重导身份复用；历史回源具体路径仍是待确认线索。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>不可变触发器在更新前阻止资料修订对象被修改，防止绕过应用层改动历史。</li>
+                <li>版本 pin 把知识版本绑定到具体修订或资产，使内容成为可引用的历史对象。</li>
+                <li>重导身份复用通过稳定 asset_id 或 uuid5 规则，避免重新导入造成谱系断裂。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>论文 v1 引用了资料修订 A；后来系统重导同一份资料时复用 reimport['asset_id']，v1 的 version_material_pins 仍指向修订 A。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为不可变只是应用层自觉。</li>
+                <li>认为版本指向最新内容即可，而不是指向具体修订或资产。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>静态资料格式注册、MIME 映射与下载响应分派</td><td>格式决定内容如何进入修订对象，而修订对象保存的是某个格式下的稳定内容。</td></tr>
+                <tr><td>资料分析谱系与确认允许性检查</td><td>分析作业要绑定已确认基础，而已确认基础最终依赖版本 pin 指向的具体修订或资产。</td></tr>
+                <tr><td>上传容量约束与命令幂等键</td><td>它们共同限制高副作用写入：内容不能过大，命令不能重复生效，历史修订不能被更新。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果必须撤回一个错误修订，系统是在原对象上打撤回标记，还是新增一个撤回修订？</li>
+                <li>版本 pin 指向修订和指向资产两种模式分别适合什么场景？</li>
+                <li>重导复用历史 asset_id 时，如何防止伪造历史身份或覆盖已有谱系？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="material-analysis-lineage-confirmation-allowance-check">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据建模 / 状态机 / 大语言模型（待确认）</p>
+                <h3>资料分析谱系与确认允许性检查</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念讲分析作业如何被约束在正确版本、正确来源和正确权限内。当天 636c0a41 提交显示 analysis_lineage.py 对 material 候选使用 confirmed_basis(run, candidate)，并校验 job['state']、candidate_id、model_selection、config_revision、material_audit、processing_basis 与输入类型是否一致。ingestion_confirmation.py 在处理 valid_materials 时增加 analysis_allowed(run, candidate, state, project, actor)，说明确认不是简单布尔值，而是状态、项目、主体和候选共同决定的允许性检查。若分析作业调用模型，那么 model_selection 和 config_revision 就成为模型调用治理字段；但当天材料没有明确说明这是大语言模型，所以这里基于当日材料可确认的是谱系字段和允许性检查，LLM 关联仍标注待确认。这个概念把能不能分析和分析基于什么拆成两道门：先允许进入，再验证绑定一致。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>允许性检查先判断候选能否进入分析，避免越权或状态漂移。</li>
+                <li>谱系校验再确认候选、版本、模型选择、配置修订和审计基础一致。</li>
+                <li>model_selection 和 config_revision 是治理字段，但是否属于 LLM 调用当天材料未明确，只能作为弱线索。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>一个分析作业 state 为 running，候选 material id 为 m1，confirmed_basis 指向版本 v2 的修订 A，model_selection 为 ms1，config_revision 为 cr1；如果状态、候选、配置或允许性不一致，作业应被阻塞。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为分析作业只要读取候选内容即可。</li>
+                <li>把 model_selection、config_revision 自动等同于大语言模型调用。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>不可变修订对象与版本 pin 绑定</td><td>confirmed_basis 要能追溯到具体修订，而不可变修订保证追溯对象稳定。</td></tr>
+                <tr><td>确认阶段允许性检查</td><td>analysis_allowed 决定候选是否可以进入分析，analysis_lineage 再验证进入后的绑定是否一致。</td></tr>
+                <tr><td>类型化成员目标</td><td>成员目标从论文 ID 扩展为 (kind, id) 后，分析谱系也要区分 paper 和 material 候选。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>confirmed_basis 的最小字段集合应该包含哪些版本、修订、审计和配置信息？</li>
+                <li>当 model_selection 或 config_revision 变化时，已有分析作业应该阻塞、重跑还是标记过期？</li>
+                <li>analysis_allowed 与 confirmed_basis 如何组合成状态机，避免候选在状态漂移后仍被分析？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念构成一条从入口到治理的知识链。第一步，content_format 作为受控枚举，决定资料如何命名、如何传输、如何准备文本，并与 OpenAPI 契约同步扩展。第二步，资料进入修订对象后，通过数据库触发器保持不可变，并通过版本 pin 指向具体修订或资产，使内容从当前文件变成可引用的历史对象。第三步，分析作业不能只读取候选内容，还必须校验已确认基础、状态、模型选择、配置修订和允许性，防止跨版本、跨来源或越权分析。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">content_format 不只是文件后缀，而是连接 MIME、文件名、文本准备和 OpenAPI 契约的受控枚举。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果新增一种格式，怎样设计格式注册表，使文件名、MIME、文本准备、OpenAPI 枚举和测试一次通过？</li>
+            <li>版本 pin 指向修订和指向资产两种模式分别适合什么场景？</li>
+            <li>analysis_allowed 与 confirmed_basis 如何组合成状态机，避免候选在状态漂移后仍被分析？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>

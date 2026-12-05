@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-06-learning-report.html">2026-12-06</a>
+      </td>
+      <td>静态资料格式注册、MIME 映射与下载响应分派</td>
+      <td>计算机科学 / 软件工程 / 数据建模 / API 设计</td>
+      <td>★★</td>
+      <td>格式注册是把资料格式变成可枚举、可映射、可检查的系统边界。</td>
+      <td>下一次可以围绕 HTML/HTM 设计格式接入检查表，逐项确认枚举、MIME、文本准备、契约方向和测试覆盖。</td>
+    </tr>
+    <tr>
+      <td>不可变修订对象与版本 pin 绑定</td>
+      <td>计算机科学 / 数据建模 / 版本控制 / 数据库</td>
+      <td>★★★</td>
+      <td>不可变修订加版本 pin，让资料从可变文件变成可引用、可追溯的历史对象。</td>
+      <td>下一次可以设计版本 pin 冲突矩阵，比较普通上传、重导、撤回和待确认历史回源在 revision、pin 和 heads 上的状态变化。</td>
+    </tr>
+    <tr>
+      <td>资料分析谱系与确认允许性检查</td>
+      <td>软件工程 / 数据建模 / 状态机 / 大语言模型（待确认）</td>
+      <td>★★★★</td>
+      <td>分析谱系和允许性检查，是防止分析作业用错版本、错来源或错配置的双重护栏。</td>
+      <td>下一次可以设计分析进入状态机，用 analysis_allowed、confirmed_basis、job.state、model_selection 和 config_revision 推演允许、阻塞和重跑条件。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-05-learning-report.html">2026-12-05</a>
       </td>
       <td>概念候选的证据门槛</td>
