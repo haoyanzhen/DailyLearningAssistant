@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-07 学习笔记日报</title>
+    <meta name="description" content="今日围绕资料重导与写入治理，讲解状态前置校验、命令级幂等键与稳定资产身份复用，形成防止误重导、重复副作用和身份断裂的三层防线。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261207-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-07</p>
+        <h1>资料重导与写入治理的三层防线</h1>
+        <p>今天是无变更复习日，页面围绕资料重导与写入治理整理三个相邻概念。它们分别解决状态是否允许推进、命令是否重复执行、资产身份是否稳定。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>资料重导与写入治理的三层防线</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>阶段推进前的状态一致性前置…</strong>
+                <small>上传成功不等于状态允许推进。</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>命令级幂等键与重复副作用防护</strong>
+                <small>同一命令只应产生一次有效副作用。</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>稳定资产身份复用与确定性标…</strong>
+                <small>重导可以换内容，不能随便换身份。</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同构成资料重导与写入治理的三层防线。第一层是状态一致性前置校验，把阶段推进变成有前置条件的状态机动作，防止普通上传被误当重导。第二层是命令级幂等键，把重复提交、网络重试和脚本重跑产生的重复副作用限制在数据库唯一约束内。第三层是稳定资产身份复用与确定性标识符生成，让重导后的资料仍能被旧引用、旧谱系和旧版本识别，避免身份断裂。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["资料重导与写入治理的三层防线"])
+  concept1["阶段推进前的状态一致性前置校验"]
+  hub --&gt; concept1
+  concept2["命令级幂等键与重复副作用防护"]
+  hub --&gt; concept2
+  concept3["稳定资产身份复用与确定性标识符生成"]
+  hub --&gt; concept3
+  concept1 --&gt; concept3
+  concept1 --&gt; concept2
+  related1["资料重导与写入治理的三层防线"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept3
+  concept2 --&gt; concept1
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="stage-state-consistency-precheck">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据建模 / 状态机</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>阶段推进前的状态一致性前置校验</h3>
+              <p>Stage State Consistency Precheck</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">上传成功不等于状态允许推进。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>检查 confirmed_reimport 与 pin.reimport 是否一致，而不是只看文件是否上传成功。</li>
+                <li>状态不一致时阻止进入重导或后续阶段，避免普通上传被误当重导。</li>
+                <li>把是否允许推进变成可检查条件，降低对开发者记忆流程的依赖。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="stage-state-consistency-precheck" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="command-level-idempotency-key">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据库 / 软件工程</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>命令级幂等键与重复副作用防护</h3>
+              <p>Command-Level Idempotency Key</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">同一命令只应产生一次有效副作用。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>以 (actor_id, project_id, command_key) 唯一约束表达同一命令只产生一次有效记录。</li>
+                <li>数据库唯一约束把重复副作用挡在硬边界，避免只依赖应用层判断。</li>
+                <li>幂等键关注副作用是否重复，而不是请求内容是否相同。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="command-level-idempotency-key" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="stable-asset-identity-reuse">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据建模 / 版本控制</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>稳定资产身份复用与确定性标识符生成</h3>
+              <p>Stable Asset Identity Reuse</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">重导可以换内容，不能随便换身份。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>重导时优先读取历史 asset_id，保证旧引用、旧笔记、旧谱系仍可识别。</li>
+                <li>无历史身份时用 uuid5(project_id, "material:" + candidate_id) 生成稳定标识。</li>
+                <li>确定性标识让同一 project_id 和 candidate_id 多次生成同一 ID，避免身份断裂。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="stable-asset-identity-reuse" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="stage-state-consistency-precheck">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据建模 / 状态机</p>
+                <h3>阶段推进前的状态一致性前置校验</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>阶段推进前的状态一致性前置校验，可以理解为进入下一关之前先检查门票和当前状态是否匹配。ResearchPaperBase_codex 提交 3f2e1a94 的 stage_material_inputs 会检查 upload 中的 confirmed_reimport 是否等于 pin 中的 reimport。如果两者不一致，就不让资料进入重导或后续阶段。这个机制的重点不是文件有没有传上来，而是当前状态是否允许推进。普通上传和重导的副作用不同：重导可能恢复历史身份、影响旧谱系；如果状态没有确认，普通上传被误当重导，就会污染历史关系。前置校验把是否允许推进变成可检查条件，而不是依赖开发者记住流程。它关注 pin 中的状态字段如何作为阶段闸门，而不是 pin 指向修订本身。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>阶段推进是状态机动作，前置条件必须可检查，而不是依赖人工记忆。</li>
+                <li>普通上传和重导的副作用不同，重导可能恢复历史身份、影响旧谱系。</li>
+                <li>pin 中的 reimport 状态字段作为阶段闸门，防止错误状态进入后续流程。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>某项目里，pin 记录 reimport=true，表示该资料应走重导；但 upload 记录 confirmed_reimport=false，说明当前上传并未确认重导。stage_material_inputs 发现两者不一致，就阻止进入重导阶段，提示先确认状态。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>文件已经上传成功，就可以继续处理。</li>
+                <li>状态不一致时继续推进，会让后续流程基于错误前提工作。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>稳定资产身份复用与确定性标识符生成</td><td>为稳定资产身份复用提供状态闸门，只有确认当前记录确实是重导状态，才允许恢复历史 asset_id。</td></tr>
+                <tr><td>命令级幂等键与重复副作用防护</td><td>都属于副作用防护，但前者防止错误状态进入下一阶段，后者防止同一命令重复产生写入。</td></tr>
+                <tr><td>资料重导与写入治理的三层防线</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 confirmed_reimport 与 pin.reimport 不一致时，系统应返回需人工确认、可重试还是真实冲突？</li>
+                <li>如果校验通过后、写入前 pin 状态又被并发修改，应如何避免状态漂移？</li>
+                <li>如何设计状态一致性校验的日志字段，以便审计谁在什么时候因状态不一致被阻止？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="command-level-idempotency-key">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据库 / 软件工程</p>
+                <h3>命令级幂等键与重复副作用防护</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>命令级幂等键像订单号：同一主体、同一项目、同一命令只应产生一次有效记录。ResearchPaperBase_codex 提交 60659584 中，(actor_id, project_id, command_key) 唯一约束表达这个规则。用户可能重复点击、网络重试、脚本重跑，都会让同一命令多次到达系统。如果只靠应用层判断是否处理过，可能因进程重启、缓存丢失、并发写入而失败。数据库唯一约束把同一命令只产生一次有效记录写成硬边界：第二次写入同一键时会被拒绝。这里的关键不是请求是否相同，而是副作用是否重复。命令级幂等键偏命令粒度，和请求指纹、内容摘要不同：指纹可比较业务字段是否变化，幂等键更直接防止重复执行。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>重复点击、网络重试、脚本重跑都会让同一命令多次到达系统。</li>
+                <li>应用层判断可能因进程重启、缓存丢失、并发写入而失败，需要数据库硬边界。</li>
+                <li>命令级幂等键偏命令粒度，直接防止同一命令重复执行，而不是比较业务内容是否变化。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>某用户在同一项目里提交补充材料命令，command_key 是 stable-supplement-001。第一次写入成功；网络超时后客户端自动重试，第二次携带相同 actor_id、project_id、command_key，数据库唯一约束阻止第二条有效记录生成。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>幂等只是前端禁用按钮。</li>
+                <li>前端禁用只能改善体验，不能保证后端安全，真正防护应落在命令级唯一约束或等价机制上。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>稳定资产身份复用与确定性标识符生成</td><td>都服务于可追溯性：前者保证同一命令只留下一次有效记录，后者保证重导后的资料仍指向同一身份。</td></tr>
+                <tr><td>阶段推进前的状态一致性前置校验</td><td>共同构成写入前的双重检查，一个检查状态是否匹配，一个检查命令是否已经执行过。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>command_key 应由哪些字段组成，哪些易变字段应排除，才能避免普通重发被误判为真实冲突？</li>
+                <li>当同一 command_key 对应的业务内容发生变化时，系统应拒绝、覆盖还是要求人工确认？</li>
+                <li>幂等记录需要保留多久，清理后应保留哪些最小审计字段以支持回溯？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="stable-asset-identity-reuse">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据建模 / 版本控制</p>
+                <h3>稳定资产身份复用与确定性标识符生成</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>资产身份像人的身份证号：对象可以被重新处理、重新上传，但身份不能随便变，否则旧引用、旧笔记、旧谱系都会找不到它。ResearchPaperBase_codex 提交 3f2e1a94 中，重导时优先读取历史 asset_id；如果历史身份缺失，则用 uuid5(project_id, "material:" + candidate_id) 生成稳定标识。这里有两个层次：第一，历史身份优先复用，保证重导后的资料仍被旧引用识别；第二，无历史身份时，不使用随机 ID，而使用确定性生成，使同一 project_id 和 candidate_id 多次生成同一 ID。uuid5 在这里不是重点讲哈希算法，而是体现命名空间加稳定输入生成稳定输出的思想：把 project_id 和 material:candidate_id 作为输入，得到可重复的标识。这样重导不会造成身份断裂。风险是：如果直接信任外部传入的历史 asset_id，可能被伪造或覆盖已有谱系；因此需要与状态一致性校验、权限和谱系检查配合。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>资产身份像身份证号，重新处理或上传不应改变业务身份。</li>
+                <li>历史身份优先复用，保证重导后的资料仍被旧引用、旧版本和旧谱系识别。</li>
+                <li>无历史身份时使用命名空间加稳定输入生成稳定输出，而不是随机 ID。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>项目 P1 中有一篇资料 candidate_id=mat-001。第一次重导没有历史 asset_id，系统用 uuid5(P1, "material:mat-001") 生成 ID X；第二次重导即使文件重新上传，只要输入不变，仍生成 ID X，旧引用继续有效。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>重新上传就该生成新 ID，这样更干净。</li>
+                <li>如果重导只是内容更新，而业务上仍是同一资料，新 ID 会切断旧引用、旧版本和旧谱系。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>阶段推进前的状态一致性前置校验</td><td>历史 asset_id 的复用必须建立在当前状态被确认一致之后，否则可能把普通上传误当重导。</td></tr>
+                <tr><td>命令级幂等键与重复副作用防护</td><td>共同服务可追溯性：幂等键保证同一命令只留下一次有效记录，稳定身份保证重导后的资料仍指向同一资产。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何防止外部输入伪造历史 asset_id 或覆盖已有谱系？</li>
+                <li>当历史 asset_id 与 uuid5 生成的确定性 ID 不一致时，系统应优先复用历史身份还是拒绝并告警？</li>
+                <li>uuid5 的命名空间如何选择，才能避免不同项目或不同资产类型之间的标识冲突？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同构成资料重导与写入治理的三层防线。第一层是状态一致性前置校验，把阶段推进变成有前置条件的状态机动作，防止普通上传被误当重导。第二层是命令级幂等键，把重复提交、网络重试和脚本重跑产生的重复副作用限制在数据库唯一约束内。第三层是稳定资产身份复用与确定性标识符生成，让重导后的资料仍能被旧引用、旧谱系和旧版本识别，避免身份断裂。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">重导不是重新上传，而是先校验状态、再防重复、最后复用身份。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>当 confirmed_reimport 与 pin.reimport 不一致时，系统应返回需人工确认、可重试还是真实冲突？</li>
+            <li>当同一 command_key 对应的业务内容发生变化时，系统应拒绝、覆盖还是要求人工确认？</li>
+            <li>当历史 asset_id 与 uuid5 生成的确定性 ID 不一致时，系统应优先复用历史身份还是拒绝并告警？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
