@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-08 学习笔记日报</title>
+    <meta name="description" content="今日为无变更复习日，围绕写入容量边界、异构资产复合身份与重复来源审计边界三个概念展开，强调复习定位与证据待确认。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261208-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-08</p>
+        <h1>给数据流动加边界：写入、身份与审计</h1>
+        <p>以无变更复习日的证据边界为前提，从写入容量、异构资产身份和重复来源审计三个层面理解如何给数据流动加边界。第三个概念的具体实现仍待确认。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>给数据流动加边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>大对象持久化与数据库容量约束</strong>
+                <small>尺寸框先于登机流程，容量约束先于后…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>类型化标识符统一异构资产集合</strong>
+                <small>只报柜号会开错楼，身份要带类型。</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>重复来源去重记录与保留审计…</strong>
+                <small>不复印整本书，也要留下能解释历史的…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">这三个概念可以串成一条数据治理链：大对象进入系统前，先由数据库容量约束挡住过大的二进制内容；进入多资产集合操作时，用 (kind, id) 区分不同类型但可能同号的资产；当重复上传或重复来源出现时，再考虑去重记录保留多久、清理后留下哪些最小审计字段。它们分别回答“多大能进”“进来的是哪一类对象”“重复过后还能怎样解释”，其中第三个概念只能标为待确认，不能据此宣称项目已经实现完整去重算法、保留窗口或清理策略。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["给数据流动加边界"])
+  concept1["大对象持久化与数据库容量约束"]
+  hub --&gt; concept1
+  concept2["类型化标识符统一异构资产集合"]
+  hub --&gt; concept2
+  concept3["重复来源去重记录与保留审计边界（待确认）"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["给数据流动加边界"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="large-object-persistence-db-capacity">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据库 / 软件工程</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>大对象持久化与数据库容量约束</h3>
+              <p>Large Object Persistence and Database Capacity Constraints</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">尺寸框先于登机流程，容量约束先于后续处理。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>大对象持久化可用 LargeBinary 保存图片、压缩包、文本附件等二进制内容。</li>
+                <li>历史局部 diff 中 construction_txt_supplements 的 content 带有 octet_length(content) &lt;= 52428800 限制，即不超过 50 MiB。</li>
+                <li>容量约束把对象大小边界下沉到数据库层，避免只依赖应用层记得检查。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="large-object-persistence-db-capacity" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="typed-identifier-heterogeneous-assets">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据建模 / 软件工程</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>类型化标识符统一异构资产集合</h3>
+              <p>Typed Identifiers for Heterogeneous Asset Sets</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">只报柜号会开错楼，身份要带类型。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>类型化标识符把对象类型和对象编号合在一起，例如用 (kind, id) 表示一个资产。</li>
+                <li>历史 diff 中 association_removal.py 将成员目标从单一论文 ID 扩展为 (kind, id)，scope == all 支持 all、paper、material。</li>
+                <li>manifest 由 papers 调整为 assets，说明集合操作从单一论文扩展到多类资产，而不只是改名。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="typed-identifier-heterogeneous-assets" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="duplicate-source-audit-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据库 / 软件工程</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>重复来源去重记录与保留审计边界（待确认）</h3>
+              <p>Duplicate-Source Deduplication Records and Audit Retention Boundary (To Be Confirmed)</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">不复印整本书，也要留下能解释历史的借阅登记。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>重复来源去重记录关注相同或相似输入是否被重复纳入系统，以及重复记录保留多久、清理后还能否解释历史。</li>
+                <li>它不同于命令级幂等键：前者关注重复上传或重复来源是否留下记录，后者关注同一命令不要产生两次有效副作用。</li>
+                <li>历史材料只确认存在提交标题“重复来源记录”和 0035_duplicate_uploads.py 路径线索，具体表结构、去重键、保留窗口和清理后最小审计字段均未展示。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="duplicate-source-audit-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="large-object-persistence-db-capacity">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据库 / 软件工程</p>
+                <h3>大对象持久化与数据库容量约束</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>大对象持久化，简单说就是把图片、压缩包、文本附件这类可能很大的二进制内容存进数据库。数据库里可以用 LargeBinary 这样的列类型保存二进制大对象。问题在于，如果什么大小的内容都允许写入，系统后续的解析、传输、备份和展示都可能被超大对象拖慢。容量约束就是在数据库层加一条硬性检查：历史局部 diff 中 construction_txt_supplements 的 content 使用 LargeBinary，并带有 octet_length(content) &lt;= 52428800 的限制，也就是内容长度不能超过 50 MiB。它的底层理念是：不要只靠应用层“记得检查”，而要让数据库在写入时直接拒绝越界对象，这样超大二进制对象就无法悄悄进入后续流程。这里基于当日材料可确认的是历史局部 diff 线索，不是 2026-12-08 新增的运行验证。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>大对象一旦进入系统，会持续影响解析、传输、备份和展示等后续环节。</li>
+                <li>应用层检查可能遗漏、被绕过或与数据库规则不一致，因此需要写入层的硬边界。</li>
+                <li>数据库 check constraint 能在写入时直接拒绝越界对象，形成比应用层提示更靠前的保护。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设用户要上传一个 60 MiB 的 construction_txt_supplement 二进制内容。应用前端即使提示“文件过大”，也可能被绕过；数据库端的 octet_length(content) &lt;= 52428800 会在写入时拒绝它，避免这个超大对象进入解析、索引或后续业务流程。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为应用层做过大小判断就足够了。</li>
+                <li>把数据库容量约束当成业务筛选条件，或反向宣称今天已经验证了完整的监控与告警机制。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>类型化标识符统一异构资产集合</td><td>容量约束最终要作用在具体对象上，多类资产需要靠类型和标识符定位到底限制的是哪一类对象。</td></tr>
+                <tr><td>重复来源去重记录与保留审计边界（待确认）</td><td>两者都发生在数据进入系统的边界附近：一个限制对象大小，一个考虑重复来源记录如何保留和回溯。</td></tr>
+                <tr><td>给数据流动加边界</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当应用层的 RUN_WRITES 判断与数据库 check constraint 不一致时，应该以哪一层为准，并通过什么日志或告警提醒开发者修复？</li>
+                <li>50 MiB 这样的容量边界是否应对所有 LargeBinary 资产统一使用，还是应按资产类型设计不同阈值？</li>
+                <li>数据库拒绝超大对象后，应如何向用户解释原因，同时只保留不敏感的审计信息？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="typed-identifier-heterogeneous-assets">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据建模 / 软件工程</p>
+                <h3>类型化标识符统一异构资产集合</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>类型化标识符，是把“对象类型”和“对象编号”合在一起使用，例如用 (kind, id) 表示一个资产。这样做的好处是，同一套集合操作可以同时处理 paper、material 等多类资产，又不会把不同类型但编号相同的对象混在一起。历史 diff 中 association_removal.py 将成员目标从单一论文 ID 扩展为 (kind, id)，scope == all 支持 all、paper、material，manifest 由 papers 调整为 assets。它的底层理念是复合身份：单看 id=7 可能既是某篇论文，又是某份资料；加上 kind 后，(paper, 7) 和 (material, 7) 才是两个不同对象。这样，关联移除、清单生成等集合操作就不需要为每类资产复制一套逻辑，同时能减少跨类型误匹配。这里基于当日材料可确认的是历史局部 diff 实现线索，不是今天新增变化。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>单独使用 id 会产生跨类型歧义，因为不同类型可能共享同一个编号。</li>
+                <li>kind 必须参与身份判断和集合操作匹配，而不能只作为展示标签。</li>
+                <li>manifest 从 papers 调整为 assets 表达的是集合范围扩大，统一操作需要复合身份来避免误配。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>如果系统里论文 7 和资料 7 同时存在，只传 id=7 的移除请求就可能指向错误对象；改成传入 (paper, 7) 或 (material, 7)，集合操作就能先按类型再按编号定位，避免跨类型误删或误匹配。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为把 manifest 从 papers 改名为 assets 只是换个名字。</li>
+                <li>以为 kind 只是展示标签，不参与身份判断和集合操作匹配。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>大对象持久化与数据库容量约束</td><td>容量约束和存储操作最终要定位到具体资产类型与标识符，复合身份能帮助区分不同对象。</td></tr>
+                <tr><td>重复来源去重记录与保留审计边界（待确认）</td><td>去重记录若引用资产，也需要 (kind, id) 这样的复合身份，避免把不同类型同号对象误判为同一资产。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当外部输入携带伪造的 kind 或 id 时，多资产集合操作应如何校验类型与标识符来源，防止指向错误对象？</li>
+                <li>scope 为 all、paper、material 时，集合操作的语义边界应如何定义，才能避免 all 把不该处理的资产也纳入？</li>
+                <li>如果同一资产类型内部出现 ID 冲突，或跨类型存在同号对象，应设计怎样的错误码和审计记录来帮助排查？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="duplicate-source-audit-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据库 / 软件工程</p>
+                <h3>重复来源去重记录与保留审计边界（待确认）</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>重复来源去重记录，关注的是相同或相似的输入是否被重复纳入系统，以及这些重复记录要保留多久、清理后还能不能解释历史。它和命令级幂等键不同：命令级幂等键关注同一命令不要产生两次有效副作用；重复来源记录更关注重复上传或重复来源本身是否留下记录，以及记录清理后是否还有最小审计信息。历史材料只确认存在提交标题“重复来源记录”和 0035_duplicate_uploads.py 路径线索，具体表结构、去重键、保留窗口和清理后最小审计字段都没有展示。因此这里只能讲原理边界：去重记录既不一定要保存完整敏感内容，也不能清得一干二净导致无法回溯；比较合理的方向是保留不敏感的最小审计字段，例如来源摘要、首次或最近出现时间、处置状态、关联资产类型与标识符等，但这些字段是否在项目中实现仍待确认。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>去重记录的价值在于解释重复输入是否发生、如何处理以及清理后能否回溯。</li>
+                <li>保留窗口不能只按固定天数决定，还要受网络重试时限、审计周期和存储成本共同影响。</li>
+                <li>最小审计字段应避免保存完整敏感内容，同时保留足以解释历史重复与重试判定的线索。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>原理上可以设想：同一份资料被多次上传，系统不一定需要保留每次上传的完整内容，但可能需要记录它曾以什么来源摘要出现、首次和最近出现时间、当前处置状态，以及关联到 (kind, id) 的具体资产。这样清理后仍能解释“为什么当时认为它是重复来源”。具体是否这样实现，当前材料没有展示，不能宣称已验证。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>看到“重复来源记录”标题或 duplicate_uploads 路径，就以为项目已经实现了完整去重算法、保留窗口和清理策略。</li>
+                <li>把命令级幂等键和来源级去重记录混为一谈。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>大对象持久化与数据库容量约束</td><td>两者都涉及数据写入系统前后的边界：容量约束限制对象大小，去重记录限制重复来源并支持回溯审计。</td></tr>
+                <tr><td>类型化标识符统一异构资产集合</td><td>去重记录若要引用具体资产，就需要 (kind, id) 复合身份，避免不同类型同号对象被误判为同一来源。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>去重表保留窗口如何根据网络重试时限、审计周期和存储成本共同确定，而不是只按一个固定天数拍脑袋决定？</li>
+                <li>清理后应保留哪些最小审计字段，才能在不保存完整敏感内容的前提下解释历史重复和重试判定？</li>
+                <li>重复来源记录与命令级幂等键应如何分工，既避免重复副作用，又不把不同来源的正常输入误判成同一次命令？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">这三个概念可以串成一条数据治理链：大对象进入系统前，先由数据库容量约束挡住过大的二进制内容；进入多资产集合操作时，用 (kind, id) 区分不同类型但可能同号的资产；当重复上传或重复来源出现时，再考虑去重记录保留多久、清理后留下哪些最小审计字段。它们分别回答“多大能进”“进来的是哪一类对象”“重复过后还能怎样解释”，其中第三个概念只能标为待确认，不能据此宣称项目已经实现完整去重算法、保留窗口或清理策略。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">给数据流动加边界：写入时限制大小，集合操作中区分身份，重复发生后保留可解释历史的最小审计线索。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>应用层检查与数据库容量约束不一致时，应以哪一层为准，并通过什么日志或告警提醒开发者修复？</li>
+            <li>当集合操作接收 (kind, id) 时，如何校验类型与标识符来源，并定义 scope 为 all、paper、material 时的语义边界？</li>
+            <li>在证据待确认的前提下，如何设计重复来源记录的保留窗口与最小审计字段，并划清它与命令级幂等键的分工？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
