@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-09-concept-d1f1c40b44",
+      "question": "notebook_spans 与 pdf_page_map_digest 分别适合校验哪一类资料的回源一致性？",
+      "source_date": "2026-12-09",
+      "source_concept": "原始文本保留与版本绑定回源",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-b290356138",
+      "question": "content_digest(locations) 的最小字段集合需要包含哪些位置信息，才能避免同一文本不同页映射被误判？",
+      "source_date": "2026-12-09",
+      "source_concept": "原始文本保留与版本绑定回源",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-a07e407c00",
+      "question": "节点数、深度和 token 数分别适合限制哪类异常结构，三者之间应该优先检查哪一个？",
+      "source_date": "2026-12-09",
+      "source_concept": "结构化文本的有界解析与结构预算",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-86a8c1877c",
+      "question": "当 retrieval_confirmation 从无到有再被撤销时，候选清理是否应该可逆？",
+      "source_date": "2026-12-09",
+      "source_concept": "运行状态清理与检索确认解耦",
+      "domain": "软件工程 / 状态机",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-586d4985dc",
+      "question": "如果候选同时存在 processing 和 cleanup_pending，清理顺序应该先等待 processing 还是直接清空？",
+      "source_date": "2026-12-09",
+      "source_concept": "运行状态清理与检索确认解耦",
+      "domain": "软件工程 / 状态机",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-5474ba95c9",
+      "question": "为什么 JSON 深度上限是 256，而 YAML 深度上限是 128，不同格式为什么需要不同预算？",
+      "source_date": "2026-12-09",
+      "source_concept": "结构化文本的有界解析与结构预算",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-40d79a40f8",
+      "question": "如果 token 预算只限制 JSON，TOML 的 100_000 结构 token 如何避免被大量简单 key 耗尽？",
+      "source_date": "2026-12-09",
+      "source_concept": "结构化文本的有界解析与结构预算",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-328d9dec8d",
+      "question": "当 start_offset 和 end_offset 指向旧修订但当前修订已变化时，系统应该返回 410、404 还是带旧版本内容？",
+      "source_date": "2026-12-09",
+      "source_concept": "原始文本保留与版本绑定回源",
+      "domain": "计算机科学 / 软件工程 / 数据建模",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
+      "id": "2026-12-09-concept-0eb6010d17",
+      "question": "cleaned_candidate_count 应记录清理前数量还是实际删除数量，审计时如何区分？",
+      "source_date": "2026-12-09",
+      "source_concept": "运行状态清理与检索确认解耦",
+      "domain": "软件工程 / 状态机",
+      "status": "open",
+      "created_at": "2026-12-09T06:22:11.130388+08:00",
+      "updated_at": "2026-12-09T06:22:11.130388+08:00"
+    },
+    {
       "id": "2026-12-08-concept-ee690a2052",
       "question": "重复来源记录与命令级幂等键应如何分工，既避免重复副作用，又不把不同来源的正常输入误判成同一次命令？",
       "source_date": "2026-12-08",
