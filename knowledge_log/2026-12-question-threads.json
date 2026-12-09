@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-10-concept-e67a983bc4",
+      "question": "为什么 Python 源文件在当日材料中被映射为 application/octet-stream，而不是 text/plain 或 text/x-python？",
+      "source_date": "2026-12-10",
+      "source_concept": "媒体类型与传输语义",
+      "domain": "计算机科学 / 软件工程 / API 设计",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-e1da62f844",
+      "question": "OpenAPI、coverage 和前端 accept 不同步时，会分别影响哪一类用户或自动化测试？",
+      "source_date": "2026-12-10",
+      "source_concept": "媒体类型与传输语义",
+      "domain": "计算机科学 / 软件工程 / API 设计",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-d0b511b5d1",
+      "question": "JSON 字符串中的反斜杠转义如何影响括号深度计数？",
+      "source_date": "2026-12-10",
+      "source_concept": "字符串/转义/括号扫描与事件流结构校验",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-ac75ba7c87",
+      "question": "如果下游缺少 citation_ids 或 evidence_ids，系统应该默认拒绝、降级为空包，还是要求人工补充后再继续？",
+      "source_date": "2026-12-10",
+      "source_concept": "内部构建字段与读取边界",
+      "domain": "软件工程 / 数据建模 / API 安全",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-8daad9bcf4",
+      "question": "在 TOML _SOURCE_TOKEN 完整正则待确认的情况下，如何设计最小测试来验证其扫描边界？",
+      "source_date": "2026-12-10",
+      "source_concept": "字符串/转义/括号扫描与事件流结构校验",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-8d496dd968",
+      "question": "哪些内部字段可以默认隐藏，哪些字段在审计模式下必须显式暴露？",
+      "source_date": "2026-12-10",
+      "source_concept": "内部构建字段与读取边界",
+      "domain": "软件工程 / 数据建模 / API 安全",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-8a04ca926c",
+      "question": "YAML alias 指向未完成 anchor 时，应该报解析错误、结构错误还是预算错误？",
+      "source_date": "2026-12-10",
+      "source_concept": "字符串/转义/括号扫描与事件流结构校验",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-393e9fb020",
+      "question": "如果旧客户端只认识 txt 和 md，content_format 枚举扩展时如何保持方向兼容？",
+      "source_date": "2026-12-10",
+      "source_concept": "媒体类型与传输语义",
+      "domain": "计算机科学 / 软件工程 / API 设计",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
+      "id": "2026-12-10-concept-003281ecf0",
+      "question": "include_pdf_map_digest=True 这类显式暴露参数是否应记录审计日志，以便区分普通读取和回源校验读取？",
+      "source_date": "2026-12-10",
+      "source_concept": "内部构建字段与读取边界",
+      "domain": "软件工程 / 数据建模 / API 安全",
+      "status": "open",
+      "created_at": "2026-12-10T06:15:25.414966+08:00",
+      "updated_at": "2026-12-10T06:15:25.414966+08:00"
+    },
+    {
       "id": "2026-12-09-concept-d1f1c40b44",
       "question": "notebook_spans 与 pdf_page_map_digest 分别适合校验哪一类资料的回源一致性？",
       "source_date": "2026-12-09",

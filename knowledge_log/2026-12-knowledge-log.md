@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-10-learning-report.html">2026-12-10</a>
+      </td>
+      <td>媒体类型与传输语义</td>
+      <td>计算机科学 / 软件工程 / API 设计</td>
+      <td>★★</td>
+      <td>媒体类型是资料进入系统时的运输标签，决定它按文本、二进制还是不透明源文件处理。</td>
+      <td>下一次可以设计新增格式的媒体类型接入检查表，比较 text/plain、text/x-python、application/octet-stream 在下载响应、上传入口、OpenAPI 枚举和旧客户端兼容中的差异。</td>
+    </tr>
+    <tr>
+      <td>内部构建字段与读取边界</td>
+      <td>软件工程 / 数据建模 / API 安全</td>
+      <td>★★★</td>
+      <td>内部构建字段与读取边界是把用于构建和校验的字段默认挡在普通读取结果外，只有显式参数才暴露。</td>
+      <td>下一次可以设计 material() 读取字段矩阵，比较默认读取、审计读取、回源校验读取在 analysis_lineage、notebook_spans、pdf_page_map_digest 上的可见性和错误路径。</td>
+    </tr>
+    <tr>
+      <td>字符串/转义/括号扫描与事件流结构校验</td>
+      <td>计算机科学 / 软件工程</td>
+      <td>★★★★</td>
+      <td>字符串/转义/括号扫描与事件流结构校验是在构造完整对象前，用状态机维护文本结构和事件状态，以早期识别异常。</td>
+      <td>下一次可以设计 JSON/YAML 扫描状态对照表，比较字符串内外、转义字符、括号深度、anchor 未完成、alias 展开节点计数等状态下的错误码和拒绝路径。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-09-learning-report.html">2026-12-09</a>
       </td>
       <td>结构化文本的有界解析与结构预算</td>

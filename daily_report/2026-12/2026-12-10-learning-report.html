@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-10 学习笔记日报</title>
+    <meta name="description" content="今日围绕媒体类型、内部字段边界与结构化扫描，梳理资料进入系统的路径、读取暴露边界和异常结构早期识别。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261210-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-10</p>
+        <h1>2026-12-10 学习笔记日报</h1>
+        <p>今天不写成新提交日，而是基于 2026-12-09 的有效局部 diff 候选做复习深化，梳理资料进入系统后的路径、字段暴露和结构校验。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>资料进入系统后的边界链条</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>媒体类型与传输语义</strong>
+                <small>媒体类型先决定资料走哪条路径，再决…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>内部构建字段与读取边界</strong>
+                <small>普通读取看菜单，内部字段像后厨记录…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>字符串/转义/括号扫描与事…</strong>
+                <small>先判断字符串内外和转义状态，再判断…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同构成资料进入系统后的边界链条：媒体类型先决定资料按文本、二进制还是不透明源文件处理；内部构建字段与读取边界决定普通读取结果默认不暴露哪些构建、回源和谱系字段；字符串/转义/括号扫描与事件流结构校验则在文本路径中维护字符串、转义、括号或事件状态，让异常结构在构造完整对象前被识别。它们与前一天工作不是替代关系，而是补强关系：版本绑定回源需要 spans 和 page map digest 等字段，今天讲这些字段默认不应进入普通读取；结构化文本预算需要深度、节点和 token，今天讲这些度量如何由扫描器和事件流维护；运行状态清理强调显式触发条件，今天内部字段边界也强调显式参数才暴露。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["资料进入系统后的边界链条"])
+  concept1["媒体类型与传输语义"]
+  hub --&gt; concept1
+  concept2["内部构建字段与读取边界"]
+  hub --&gt; concept2
+  concept3["字符串/转义/括号扫描与事件流结构校验"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["静态资料格式注册、MIME 映射与下载响应分派"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  related2["格式拒绝策略"]
+  concept2 --&gt; related2
+  concept3 --&gt; concept2
+  related3["结构化文本的有界解析与结构预算"]
+  concept3 --&gt; related3
+  concept3 --&gt; related2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="media-type-transfer-semantics">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / API 设计</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>媒体类型与传输语义</h3>
+              <p>Media Type and Transfer Semantics</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">媒体类型先决定资料走哪条路径，再决定后续解码、下载和契约如何变化。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>媒体类型决定资料进入文本路径或不透明源文件路径。</li>
+                <li>text/ 类型下载时可追加 charset=utf-8，Python 源文件映射为 application/octet-stream 时更偏向原样传输。</li>
+                <li>上传入口、OpenAPI 枚举和 coverage 契约需要随类型变化同步。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="media-type-transfer-semantics" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="internal-build-fields-read-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据建模 / API 安全</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>内部构建字段与读取边界</h3>
+              <p>Internal Build Fields and Read Boundaries</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">普通读取看菜单，内部字段像后厨记录，只有显式打开才出示。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>material() 默认过滤 analysis_lineage 和 notebook_spans。</li>
+                <li>pdf_page_map_digest 默认也被过滤，只有 include_pdf_map_digest=True 时才暴露。</li>
+                <li>默认最小暴露能避免下游把内部状态误当成业务事实，也能减少内部字段泄漏。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="internal-build-fields-read-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="string-escape-bracket-scan-event-stream">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>字符串/转义/括号扫描与事件流结构校验</h3>
+              <p>String/Escapes/Bracket Scanning and Event-Stream Structural Validation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">先判断字符串内外和转义状态，再判断括号与事件是否安全。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>JSON 使用 _STRUCTURAL_OR_ESCAPE 匹配引号、反斜杠和括号，并用 next_unescaped 跳过转义字符。</li>
+                <li>YAML 使用 yaml.parse 事件流维护 anchors、collections、expanded_nodes，并要求 alias 指向已完成 anchor。</li>
+                <li>TOML 存在 _SOURCE_TOKEN 扫描线索，但完整正则内容待确认。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="string-escape-bracket-scan-event-stream" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="media-type-transfer-semantics">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / API 设计</p>
+                <h3>媒体类型与传输语义</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>媒体类型可以理解为资料的运输标签。系统收到资料后，不会只看文件名，还要看这个标签决定它按文本、二进制还是不透明源文件处理。这里基于当日材料可确认的是：2026-12-09 的 ResearchPaperBase_codex 局部 diff 中，knowledge_files.py 仅对 text/ 媒体类型追加 charset=utf-8，说明普通文本下载时会明确字符集；material_identity.py 把 Python 源文件映射为 application/octet-stream，说明它更偏向作为不透明源文件下载，而不是按普通文本直接展示；前端 accept 增加 .py，OpenAPI 与 coverage 契约同步变化，说明上传入口和外部契约也要跟着类型变化。对高中基础读者来说，可以把 text/ 想象成信件，拆开后可以按字符集阅读；application/octet-stream 想象成密封零件包，系统先保证原样传输，不急着把它当普通文本解析。媒体类型因此不只是 Content-Type 字符串，而是后续解码、校验、下载和兼容性的入口。当日材料未展示部分前端和契约字段，因此具体枚举变化不作为已确认事实。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>媒体类型是资料进入系统时的路径标签，先于文件名和展示样式决定后续处理。</li>
+                <li>text/ 类型通常进入文本路径，下载响应可追加 charset=utf-8；application/octet-stream 更偏向不透明源文件路径，优先保证原样传输。</li>
+                <li>类型变化会联动上传入口、OpenAPI 枚举、coverage 契约和旧客户端兼容，因此它是系统边界字段。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设系统同时接收 a.txt 和 b.py。a.txt 若被识别为 text/plain，下载响应可追加 charset=utf-8，浏览器可能直接显示；b.py 若被映射为 application/octet-stream，下载响应更像二进制文件，浏览器倾向于下载而不是直接渲染，前端 accept 也要允许 .py，OpenAPI 枚举和 coverage 需要同步更新。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为 MIME 只是浏览器显示样式，忽略它会影响下载响应、上传入口、OpenAPI 枚举和旧客户端兼容。</li>
+                <li>认为 .py 一定是 text/plain；当日材料中 .py 被映射为 application/octet-stream 时，系统选择的是更保守的传输路径。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内部构建字段与读取边界</td><td>媒体类型决定内容能否进入下游，内部字段边界决定读取结果默认暴露哪些字段，二者共同定义系统入口。</td></tr>
+                <tr><td>字符串/转义/括号扫描与事件流结构校验</td><td>媒体类型决定资料进入文本路径或不透明源文件路径，因此会影响后续编码探测、二进制过滤和格式校验。</td></tr>
+                <tr><td>静态资料格式注册、MIME 映射与下载响应分派</td><td>媒体类型是格式注册表中的关键分派字段，今天把它作为连接类型识别、下载响应和契约同步的线索。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果旧客户端只认识 txt 和 md，content_format 枚举扩展时如何保持方向兼容？</li>
+                <li>为什么 Python 源文件在当日材料中被映射为 application/octet-stream，而不是 text/plain 或 text/x-python？</li>
+                <li>OpenAPI、coverage 和前端 accept 不同步时，会分别影响哪一类用户或自动化测试？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="internal-build-fields-read-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据建模 / API 安全</p>
+                <h3>内部构建字段与读取边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>系统内部为了构建、校验和回源，会记录很多字段，比如 analysis_lineage、notebook_spans、pdf_page_map_digest。这些字段对内部一致性很有用，但不一定适合默认返回给普通读取者。这里基于当日材料可确认的是：2026-12-09 的 ResearchPaperBase_codex 局部 diff 中，knowledge_evidence.py 的 material() 默认过滤 analysis_lineage 和 notebook_spans；pdf_page_map_digest 默认也被过滤，只有 include_pdf_map_digest=True 时才暴露。这个设计的核心是默认最小暴露：普通读取只拿到必要内容，内部构建字段只有在显式参数打开时才进入结果。对高中基础读者来说，可以把普通读取想象成顾客点菜，菜单上只展示菜品；后厨备料单、火候记录、废弃草稿虽然存在，但不直接给顾客，只有审计员或厨师长核对时才出示。这样能避免下游把内部状态误当成业务事实，也能减少内部字段泄漏。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>内部构建字段服务于构建、校验和回源，不等同于普通读取结果中的业务事实。</li>
+                <li>默认最小暴露让普通读取保持简洁，降低下游误用内部状态和字段泄漏的风险。</li>
+                <li>显式参数打开内部字段时，应同时控制使用边界，例如审计、回源校验或一致性核对。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>普通调用 material() 返回资料证据摘要，默认不包含 notebook_spans 和 analysis_lineage；当需要校验 PDF 原页回源一致性时，显式传入 include_pdf_map_digest=True，结果才包含 pdf_page_map_digest。这样普通读取保持简洁，回源校验保留必要能力。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为字段只要存在就应该返回，方便调试。</li>
+                <li>认为内部字段永远不能暴露；实际上有些字段对回源、审计和一致性校验必要，关键是默认隐藏、显式打开并控制边界。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>媒体类型与传输语义</td><td>媒体类型决定内容能否进入下游，内部字段边界决定读取结果默认暴露哪些字段。</td></tr>
+                <tr><td>字符串/转义/括号扫描与事件流结构校验</td><td>notebook_spans、pdf_page_map_digest 等字段既用于位置和回源校验，也属于需要控制暴露边界的内部字段，因此与结构规模度量和区间计算有关。</td></tr>
+                <tr><td>格式拒绝策略</td><td>内部字段边界与格式拒绝策略都属于系统边界控制，前者控制字段可见性，后者控制异常格式是否进入下游。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>哪些内部字段可以默认隐藏，哪些字段在审计模式下必须显式暴露？</li>
+                <li>如果下游缺少 citation_ids 或 evidence_ids，系统应该默认拒绝、降级为空包，还是要求人工补充后再继续？</li>
+                <li>include_pdf_map_digest=True 这类显式暴露参数是否应记录审计日志，以便区分普通读取和回源校验读取？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="string-escape-bracket-scan-event-stream">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程</p>
+                <h3>字符串/转义/括号扫描与事件流结构校验</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>结构化文本不能一上来就构造完整对象，因为异常结构可能在构造过程中消耗大量资源或导致误判。扫描器会先维护字符串、转义、括号或事件状态。这里基于当日材料可确认的是：2026-12-09 的 ResearchPaperBase_codex 局部 diff 中，JSON 使用 _STRUCTURAL_OR_ESCAPE 匹配引号、反斜杠和括号，并用 next_unescaped 跳过转义字符；YAML 使用 yaml.parse 事件流维护 anchors、collections、expanded_nodes，并要求 alias 指向已完成 anchor；TOML 存在 _SOURCE_TOKEN 扫描线索，但完整正则内容待确认。对高中基础读者来说，可以把它想象成拆礼物：先判断当前是在包装纸内还是包装纸外，字符串里的括号只是图案，不是结构；反斜杠后面的字符是转义，不能按普通字符处理。YAML 事件流则像拆礼盒时记录每一步：开始集合、结束集合、遇到 anchor、遇到 alias，只有 alias 指向已经完成的 anchor 才安全。当日材料未完全展示 YAML alias 展开节点计数的完整逻辑，因此这里只把它作为事件流状态线索。这样系统可以在结构异常早期识别边界，而不是等对象构造失败后再报错。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>结构化文本校验不能先构造完整对象，必须在构造前维护字符串、转义、括号或事件状态。</li>
+                <li>JSON 扫描要区分字符串内外和转义字符，字符串内的括号不应计入外层结构深度。</li>
+                <li>YAML 事件流通过 anchors、collections、expanded_nodes 等状态判断 alias 是否指向已完成 anchor，从而早期识别结构异常。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>JSON 文本包含一个键值，值是一个字符串，字符串里含有右括号。扫描器看到引号进入字符串状态，字符串内的右括号不应关闭外层对象；如果字符串里出现反斜杠加引号，next_unescaped 会跳过转义字符，避免把转义引号误认为字符串结束。YAML 中如果 alias 指向一个尚未完成的 anchor，事件流状态会显示 anchor 未结束，系统可据此识别结构异常。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为正则一次匹配整个 JSON 或 YAML 就能完成校验。</li>
+                <li>认为字符串里的括号也要计入深度；实际解析必须区分字符串内外和转义字符。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内部构建字段与读取边界</td><td>扫描产生的位置区间和节点计数可能成为内部构建字段，因此与内部构建字段和读取边界有关。</td></tr>
+                <tr><td>结构化文本的有界解析与结构预算</td><td>扫描器维护的深度、节点、token 和区间状态，是结构预算和区间/锚点跨度计算的基础。</td></tr>
+                <tr><td>格式拒绝策略</td><td>扫描或事件流识别出无内容、伪装分隔表、递归或结构错误后，系统才能映射到不同错误码和拒绝路径。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>JSON 字符串中的反斜杠转义如何影响括号深度计数？</li>
+                <li>YAML alias 指向未完成 anchor 时，应该报解析错误、结构错误还是预算错误？</li>
+                <li>在 TOML _SOURCE_TOKEN 完整正则待确认的情况下，如何设计最小测试来验证其扫描边界？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同构成资料进入系统后的边界链条：媒体类型先决定资料按文本、二进制还是不透明源文件处理；内部构建字段与读取边界决定普通读取结果默认不暴露哪些构建、回源和谱系字段；字符串/转义/括号扫描与事件流结构校验则在文本路径中维护字符串、转义、括号或事件状态，让异常结构在构造完整对象前被识别。它们与前一天工作不是替代关系，而是补强关系：版本绑定回源需要 spans 和 page map digest 等字段，今天讲这些字段默认不应进入普通读取；结构化文本预算需要深度、节点和 token，今天讲这些度量如何由扫描器和事件流维护；运行状态清理强调显式触发条件，今天内部字段边界也强调显式参数才暴露。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">媒体类型不是展示标签，而是资料进入系统时的路径标签，决定文本解码、下载响应和上传契约。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果旧客户端只认识 txt 和 md，content_format 枚举扩展时如何保持方向兼容？</li>
+            <li>include_pdf_map_digest=True 这类显式暴露参数是否应记录审计日志，以便区分普通读取和回源校验读取？</li>
+            <li>YAML alias 指向未完成 anchor 时，应该报解析错误、结构错误还是预算错误？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
