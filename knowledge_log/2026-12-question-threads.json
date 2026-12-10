@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-11-concept-f43f2758b0",
+      "question": "release_unused_materials 释放未使用资料时，如何证明被释放对象不属于 retained_file_stamps 或 sealed manifest？",
+      "source_date": "2026-12-11",
+      "source_concept": "不可变发布事实与可回收工件退役分离",
+      "domain": "软件工程 / 数据建模 / 版本控制 / 数据库",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-concept-9a9492eb7d",
+      "question": "can_append 中 source_config 相关条件被截断，完整条件应如何覆盖来源不可用、配置过期和用户撤销三种情况？",
+      "source_date": "2026-12-11",
+      "source_concept": "来源配额计算与状态门控",
+      "domain": "计算机科学 / 软件工程 / 资源预算",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-concept-7c7dd52135",
+      "question": "pg_trigger_depth() <= 1 这个条件如何防止维护脚本或级联操作误触发退役保护？",
+      "source_date": "2026-12-11",
+      "source_concept": "不可变发布事实与可回收工件退役分离",
+      "domain": "软件工程 / 数据建模 / 版本控制 / 数据库",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-concept-75f56f6b7d",
+      "question": "unprotected_since 与 retired_at 两个时间字段分别表示什么状态，为什么需要区分开始不可保护和已退役？",
+      "source_date": "2026-12-11",
+      "source_concept": "不可变发布事实与可回收工件退役分离",
+      "domain": "软件工程 / 数据建模 / 版本控制 / 数据库",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-concept-381207ca7d",
+      "question": "如果 input_revisions 更新后 result_limit_per_source 变小，已经追加的结果是否应保留、回滚还是标记为超出新预算？",
+      "source_date": "2026-12-11",
+      "source_concept": "来源配额计算与状态门控",
+      "domain": "计算机科学 / 软件工程 / 资源预算",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-concept-2c7e12548c",
+      "question": "当 source_results 中同一 source_key 的 count 超过 limit 时，系统应记录为数据异常、自动截断还是阻止后续追加？",
+      "source_date": "2026-12-11",
+      "source_concept": "来源配额计算与状态门控",
+      "domain": "计算机科学 / 软件工程 / 资源预算",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-api-b4fed3d618",
+      "question": "如果 CKAN 响应中 count 与 packages 数量不一致，系统应该拒绝整页、截断处理还是记录诊断线索？",
+      "source_date": "2026-12-11",
+      "source_concept": "外部目录 API 的结构化响应校验与目录/资源边界",
+      "domain": "计算机科学 / API 设计 / 数据建模 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-api-a4c9f0a005",
+      "question": "为什么 private 为 true 的 package 需要在目录线索阶段被排除，而不是等到下载资源时再判断？",
+      "source_date": "2026-12-11",
+      "source_concept": "外部目录 API 的结构化响应校验与目录/资源边界",
+      "domain": "计算机科学 / API 设计 / 数据建模 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
+      "id": "2026-12-11-api-251a33c57e",
+      "question": "MIME_SUFFIXES 排除 application/octet-stream 后，遇到未知后缀或泛型二进制类型时，应如何设计后续确认路径？",
+      "source_date": "2026-12-11",
+      "source_concept": "外部目录 API 的结构化响应校验与目录/资源边界",
+      "domain": "计算机科学 / API 设计 / 数据建模 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-11T06:25:49.326131+08:00",
+      "updated_at": "2026-12-11T06:25:49.326131+08:00"
+    },
+    {
       "id": "2026-12-10-concept-e67a983bc4",
       "question": "为什么 Python 源文件在当日材料中被映射为 application/octet-stream，而不是 text/plain 或 text/x-python？",
       "source_date": "2026-12-10",

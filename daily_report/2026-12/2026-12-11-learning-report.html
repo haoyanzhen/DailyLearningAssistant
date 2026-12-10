@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-11 学习笔记日报</title>
+    <meta name="description" content="当天围绕目录线索校验、来源配额门控与发布事实保留，梳理从外部检索入口到版本退役出口的边界链。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261211-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-11</p>
+        <h1>从目录线索到发布事实的边界链</h1>
+        <p>当天材料围绕 ResearchPaperBase_codex 的提交线索，把外部目录校验、追加检索配额和版本退役保护串成一条边界链。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>外部目录线索到可发布证据的边界链</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>外部目录 API 的结构化…</strong>
+                <small>目录卡片不是书，线索要过校验和入库…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>来源配额计算与状态门控</strong>
+                <small>配额管还能加多少，状态管现在能不能…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>不可变发布事实与可回收工件…</strong>
+                <small>发布事实像展品档案要保留，未使用工…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念构成一条从入口到出口的边界链。入口端，外部目录 API 只返回线索，系统通过 success、result、count、packages、resources、private 等结构校验确认线索可信，并通过 baseline_match_preview 与 ingestion_preview 将未确认线索标记为 skipped。中段，追加检索在来源绑定键、配额上限、非负截断和运行状态门控共同约束下进行。出口端，发布事实与可回收工件被明确分离，manifest、ready_proof、retained_file_stamps 等发布事实需要保留和约束，未使用资料可以释放，数据库触发器进一步保护退役状态。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["外部目录线索到可发布证据的边界链"])
+  concept1["外部目录 API 的结构化响应校验与目录/资源边界"]
+  hub --&gt; concept1
+  concept2["来源配额计算与状态门控"]
+  hub --&gt; concept2
+  concept3["不可变发布事实与可回收工件退役分离"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["外部目录线索到可发布证据的边界链"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="external-catalog-api-validation-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / API 设计 / 数据建模 / 软件工程</span>
+                <span class="tag warm">★★</span>
+              </div>
+              <h3>外部目录 API 的结构化响应校验与目录/资源边界</h3>
+              <p>External Catalog API Validation and Resource Boundary</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">目录卡片不是书，线索要过校验和入库确认。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>目录 API 返回的是资料线索，不是已下载、解析、可入库的资产。</li>
+                <li>success 为真之外，还要校验 result、count、packages、resources、private 等结构边界。</li>
+                <li>未进入入库确认的 retrieved_materials 只能被标记为 skipped，不能直接当作可发布资产。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="external-catalog-api-validation-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="source-quota-calculation-status-gating">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 资源预算</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>来源配额计算与状态门控</h3>
+              <p>Source Quota Calculation and Status Gating</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">配额管还能加多少，状态管现在能不能加。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>source_key 由 source 和 config_id 拼接，防止不同来源或配置混算。</li>
+                <li>remaining_budget 用 max(0, limit - used) 计算，超配统一收敛为 0。</li>
+                <li>can_append 同时受配额和运行状态门控，状态不允许时即使有配额也不能追加。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="source-quota-calculation-status-gating" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="immutable-publication-facts-reclaimable-artifact-retirement">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据建模 / 版本控制 / 数据库</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>不可变发布事实与可回收工件退役分离</h3>
+              <p>Immutable Publication Facts and Reclaimable Artifact Retirement</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">发布事实像展品档案要保留，未使用工件像空纸箱可回收。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>manifest、ready_proof、retained_file_stamps 等发布事实需要保留，解释版本为什么成立。</li>
+                <li>未使用资料可以在持久化阶段释放，不等于删除发布事实。</li>
+                <li>knowledge_version_retention、knowledge_retired_files 和触发器保护退役状态，阻止已退役知识重新变为可读。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="immutable-publication-facts-reclaimable-artifact-retirement" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="external-catalog-api-validation-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / API 设计 / 数据建模 / 软件工程</p>
+                <h3>外部目录 API 的结构化响应校验与目录/资源边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这里基于当日材料可确认的是 material_retrieval.py 的 docstring 与 catalog_page 局部 diff。该模块明确只搜索公共 CKAN catalogs，不下载资源本身，因此它返回的是资料线索，而不是已经取得、解析、可入库的资产。为了让这些线索进入系统时仍然可信，catalog_page 会检查 success 是否为真、result 是否为 dict、count 是否为非负整数、packages 是否为 list、数量是否不超过 min(limit, total)、每个 package 是否为 dict、resources 是否为 list，以及 private 不能为真。常量 PAGE_SIZE、MAX_PACKAGES、MAX_DIAGNOSTIC_LEADS 也说明系统对页大小、包数量、诊断线索数量有边界。另一方面，baseline_match_preview.py 将 retrieved_materials 作为基线范围不匹配条件之一，ingestion_preview.py 将 retrieved_materials 加入 skipped，并给出“资料检索线索未进入入库确认”的原因。这里的关键不是把外部数据清洗得漂亮，而是把“目录线索”和“可入库资产”分开：线索可以先被记录，但不能直接越过入库确认。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>先确认外部响应结构合法，再允许线索进入后续链路。</li>
+                <li>把目录条目视为线索，把入库确认视为资产边界。</li>
+                <li>用常量上限和 skipped 状态防止未确认线索被误当成可发布资产。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设 CKAN 返回 success 为真，但某个 package 的 resources 不是 list，或 private 为真。系统不应把该 package 当作正常线索继续处理，而应拒绝该结构或记录诊断线索；即使 packages 结构合法，ingestion_preview 也会把 retrieved_materials 放入 skipped，原因是“资料检索线索未进入入库确认”。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为目录检索结果就是可下载资源。</li>
+                <li>以为 success 为真就可以继续入库，忽略 packages、resources、count、private 等字段异常。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>来源配额计算与状态门控</td><td>结构化校验为来源配额提供可信输入，避免坏线索被计入预算。</td></tr>
+                <tr><td>不可变发布事实与可回收工件退役分离</td><td>入口限制目录线索，出口保留发布事实，避免未确认线索变成可发布资产。</td></tr>
+                <tr><td>外部目录线索到可发布证据的边界链</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 CKAN 响应中 count 与 packages 数量不一致，系统应该拒绝整页、截断处理还是记录诊断线索？</li>
+                <li>为什么 private 为 true 的 package 需要在目录线索阶段被排除，而不是等到下载资源时再判断？</li>
+                <li>MIME_SUFFIXES 排除 application/octet-stream 后，遇到未知后缀或泛型二进制类型时，应如何设计后续确认路径？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="source-quota-calculation-status-gating">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 资源预算</p>
+                <h3>来源配额计算与状态门控</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这里基于当日材料可确认的是 construction_append.py 的局部 diff。source_key 由 source 和 config_id 用冒号拼接，形成来源绑定键，防止不同来源或不同配置的结果被混算。remaining_budget 使用 Counter 统计 source_results 中每个 source_key 的 count，再根据 input_snapshot 中的 result_limit_per_source 计算剩余配额，公式为 max(0, limit - used)。这个 max(0) 不只是防止负数，而是把“超配”统一收敛为“不能再追加”。can_append 的可见条件包括 run status 为 waiting_user、phase 为 screening、input_snapshot 的 mode 为 retrieval，后续 source_config 相关条件在当天 diff 中被截断，因此这里不展开完整条件。这个机制的核心是双重约束：配额解决还能追加多少，状态门控解决当前是否允许追加。预算应基于最新有效快照计算，这里重点讲解资源预算和状态门控这一可迁移原理。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>用来源绑定键把预算统计到具体来源和配置。</li>
+                <li>用非负截断把超配收敛为停止追加。</li>
+                <li>用运行状态门控把追加限制在允许阶段和模式下。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设某 run 对 source A 的 config 1 限制 3 条，source_results 中该 source_key 已用 2 条，则剩余配额为 1。如果 run status 不是 waiting_user 或 phase 不是 screening，即使还有配额，can_append 也不允许继续。如果已用 5 条，remaining 计算为 max(0, 3 - 5)，结果为 0，系统不会把它当成 -2 继续追加。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为配额只是数量限制，忽略状态门控。</li>
+                <li>以为 Counter 统计出已用数量就可以直接追加，忽略 source_key 设计不当会导致混算。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>外部目录 API 的结构化响应校验与目录/资源边界</td><td>先确认外部线索可信，再用配额和状态门控控制能继续追加多少。</td></tr>
+                <tr><td>不可变发布事实与可回收工件退役分离</td><td>追加完成后，系统需要把有效对象冻结为发布事实，同时释放未使用工件。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 source_results 中同一 source_key 的 count 超过 limit 时，系统应记录为数据异常、自动截断还是阻止后续追加？</li>
+                <li>can_append 中 source_config 相关条件被截断，完整条件应如何覆盖来源不可用、配置过期和用户撤销三种情况？</li>
+                <li>如果 input_revisions 更新后 result_limit_per_source 变小，已经追加的结果是否应保留、回滚还是标记为超出新预算？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="immutable-publication-facts-reclaimable-artifact-retirement">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据建模 / 版本控制 / 数据库</p>
+                <h3>不可变发布事实与可回收工件退役分离</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这里基于当日材料可确认的是 fd4b1f7e 中新增表、触发器错误信息和 first_publication.py 局部 diff。新增 knowledge_version_retention 表可见字段为 project_id、version_id、unprotected_since、retired_at；新增 knowledge_retired_files 表可见字段为 project_id、object_id、removed_at。触发器 rpb_guard_version_retirement 在 DELETE 时若 retired_at 非空且 pg_trigger_depth() &lt;= 1，抛出“retired knowledge cannot become readable again”；在 INSERT 时若 retired_at 非空，抛出“record an unprotected observation before retirement”。first_publication.py 中，rebuild_requested(run) 为真时写入 proof 的 retained_file_stamps 为 inherited.file_stamps；预览有效条件从仅 valid_papers 扩展为 valid_papers 或 valid_materials；无有效对象时读取 sealed 旧版本的 manifest 与 ready_proof；persist_version 中调用 release_unused_materials(conn, run)。这里的核心是区分两类对象：不可变发布事实需要保留和约束，可回收工件可以退役或释放。发布事实包括 manifest、ready_proof、retained_file_stamps 等，它们解释“这个版本为什么成立”；未使用资料则可以在持久化阶段释放。触发器把保护放到数据库层，即使应用层逻辑遗漏，也能阻止已退役知识被错误地重新变为可读。触发器后续 sealed 检查细节在当天 diff 中被截断，因此不展开具体检查逻辑。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>把发布事实与可回收工件分类，分别决定保留和退役策略。</li>
+                <li>用数据库触发器把不可逆状态保护放到数据层。</li>
+                <li>用 retained_file_stamps 和 sealed manifest 约束哪些对象不能被释放。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>某知识版本 v2 发布后，v1 的 manifest 和 ready_proof 被标记为保留事实；v2 构建过程中未使用的临时 material 文件被 release_unused_materials 释放。如果后来有人尝试删除 v1 的 retired 记录，使 v1 重新可读，触发器在 DELETE 时因 retired_at 非空且 pg_trigger_depth() &lt;= 1 抛出错误；如果直接 INSERT 一条 retired_at 非空的保留记录，触发器要求先记录 unprotected observation。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为退役就是删除文件。</li>
+                <li>以为应用层不调用删除，数据库就可以随便改。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>来源配额计算与状态门控</td><td>追加检索完成后，把有效对象冻结为发布事实，同时释放未使用工件。</td></tr>
+                <tr><td>外部目录 API 的结构化响应校验与目录/资源边界</td><td>入口限制未确认线索，出口保留发布事实，形成从线索到证据的边界链。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>unprotected_since 与 retired_at 两个时间字段分别表示什么状态，为什么需要区分开始不可保护和已退役？</li>
+                <li>pg_trigger_depth() &lt;= 1 这个条件如何防止维护脚本或级联操作误触发退役保护？</li>
+                <li>release_unused_materials 释放未使用资料时，如何证明被释放对象不属于 retained_file_stamps 或 sealed manifest？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念构成一条从入口到出口的边界链。入口端，外部目录 API 只返回线索，系统通过 success、result、count、packages、resources、private 等结构校验确认线索可信，并通过 baseline_match_preview 与 ingestion_preview 将未确认线索标记为 skipped。中段，追加检索在来源绑定键、配额上限、非负截断和运行状态门控共同约束下进行。出口端，发布事实与可回收工件被明确分离，manifest、ready_proof、retained_file_stamps 等发布事实需要保留和约束，未使用资料可以释放，数据库触发器进一步保护退役状态。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">目录检索结果只是线索，发布事实必须保留，未使用工件可以退役。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果 CKAN 响应中 count 与 packages 数量不一致，应拒绝整页、截断处理还是记录诊断线索？</li>
+            <li>当 source_results 中同一 source_key 的 count 超过 limit 时，应记录异常、自动截断还是阻止后续追加？</li>
+            <li>unprotected_since 与 retired_at 分别表示什么状态，为什么需要区分开始不可保护和已退役？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
