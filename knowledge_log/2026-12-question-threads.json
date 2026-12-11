@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-12-concept-b6d1ffad30",
+      "question": "当 input_revisions 更新后预算参数变小，已经追加的结果应保留、回滚还是标记为超出新预算？",
+      "source_date": "2026-12-12",
+      "source_concept": "输入修订历史与有效快照",
+      "domain": "软件工程 / 数据建模 / 版本控制",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-concept-70b38097c0",
+      "question": "effective_snapshot 取最新一条 revision 时，如果最新 revision 被标记为无效，应如何回退到上一个有效快照？",
+      "source_date": "2026-12-12",
+      "source_concept": "输入修订历史与有效快照",
+      "domain": "软件工程 / 数据建模 / 版本控制",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-concept-6b0619ca2a",
+      "question": "如果未来从 PDF 扩展到 Word 或 HTML，魔数与长度校验应如何设计成格式注册表的一部分？",
+      "source_date": "2026-12-12",
+      "source_concept": "二进制源文件魔数与长度校验",
+      "domain": "计算机科学 / 数据完整性",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-concept-38f4d7cdc3",
+      "question": "当文件大小一致但魔数不匹配时，系统应返回类型错误、损坏错误还是要求重新下载？",
+      "source_date": "2026-12-12",
+      "source_concept": "二进制源文件魔数与长度校验",
+      "domain": "计算机科学 / 数据完整性",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-concept-2f075b6dac",
+      "question": "魔数校验与 MIME 校验出现冲突时，应优先相信哪一个字段，并记录什么审计信息？",
+      "source_date": "2026-12-12",
+      "source_concept": "二进制源文件魔数与长度校验",
+      "domain": "计算机科学 / 数据完整性",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-concept-263bec9fdd",
+      "question": "match_scope_digest 加入 input_revisions 后，旧客户端只读取 input_snapshot 时如何保持兼容并避免误判？",
+      "source_date": "2026-12-12",
+      "source_concept": "输入修订历史与有效快照",
+      "domain": "软件工程 / 数据建模 / 版本控制",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-claim-6e4c020ae5",
+      "question": "publication_claim 同步为 unknown 时，应记录哪些最小字段，以便审计谁在什么时候因状态不一致被阻止？",
+      "source_date": "2026-12-12",
+      "source_concept": "异步发布链路中的 claim 状态同步与未知态",
+      "domain": "软件工程 / 状态机 / 分布式系统",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-claim-19b3b9f2cc",
+      "question": "unknown 状态应保留多久，以及何时可以安全清理或转为 failed？",
+      "source_date": "2026-12-12",
+      "source_concept": "异步发布链路中的 claim 状态同步与未知态",
+      "domain": "软件工程 / 状态机 / 分布式系统",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
+      "id": "2026-12-12-claim-07a6ddc8ca",
+      "question": "当 lease_until 过期但 provider 稍后返回成功时，系统应如何从 unknown 恢复为成功并保留审计线索？",
+      "source_date": "2026-12-12",
+      "source_concept": "异步发布链路中的 claim 状态同步与未知态",
+      "domain": "软件工程 / 状态机 / 分布式系统",
+      "status": "open",
+      "created_at": "2026-12-12T06:18:28.420854+08:00",
+      "updated_at": "2026-12-12T06:18:28.420854+08:00"
+    },
+    {
       "id": "2026-12-11-concept-f43f2758b0",
       "question": "release_unused_materials 释放未使用资料时，如何证明被释放对象不属于 retained_file_stamps 或 sealed manifest？",
       "source_date": "2026-12-11",

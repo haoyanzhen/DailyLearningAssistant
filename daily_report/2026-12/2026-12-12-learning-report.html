@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-12 学习笔记日报</title>
+    <meta name="description" content="今日围绕可信输入链展开：先校验源文件魔数与长度，再确认输入修订有效快照，最后同步异步发布未知状态。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261212-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-12</p>
+        <h1>2026-12-12 可信输入链：源文件、有效快照与未知状态</h1>
+        <p>今日无新增提交，复习主线聚焦从可信源文件到可信状态：先确认文件完整，再确认输入版本，最后处理外部结果不确定时的状态同步。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>可信输入链：从源文件完整性到异步状…</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>二进制源文件魔数与长度校验</strong>
+                <small>扩展名只是标签，魔数和长度才确认源…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>输入修订历史与有效快照</strong>
+                <small>每次改输入都留一版，当前判断只看最…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>异步发布链路中的 clai…</strong>
+                <small>外部结果不确定时，先写 unkno…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同构成一条从可信源到可信状态的学习链。二进制源文件魔数与长度校验先确认源对象本身是否完整且类型匹配；输入修订历史与有效快照再确认后续处理使用的是哪一份当前有效输入；异步发布链路中的 claim 状态同步与未知态则处理外部结果不确定时，状态如何同步到相关 claim，避免发布侧误判。它们之间的联系不是简单并列，而是层层递进：如果源文件不可信，后续解析和证据回源会失去基础；如果输入快照不可信，匹配、摘要和确认会基于旧状态；如果外部结果不确定时状态不同步，发布链路会把未知误当成成功或失败。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["可信输入链：从源文件完整性到异步状态同步"])
+  concept1["二进制源文件魔数与长度校验"]
+  hub --&gt; concept1
+  concept2["输入修订历史与有效快照"]
+  hub --&gt; concept2
+  concept3["异步发布链路中的 claim 状态同步与未知态"]
+  hub --&gt; concept3
+  related1["多格式资料页面证明与 locator 摘要回源"]
+  concept1 --&gt; related1
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  concept2 --&gt; concept3
+  concept2 --&gt; related1
+  concept2 --&gt; concept1
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  related2["异构修订标识符的列选择"]
+  concept3 --&gt; related2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="binary-source-magic-length-validation">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 数据完整性</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>二进制源文件魔数与长度校验</h3>
+              <p>Binary Source Magic and Length Validation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">扩展名只是标签，魔数和长度才确认源文件可信。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>解析前先检查文件开头魔数，例如 PDF 的 %PDF-，确认它是否属于预期类型。</li>
+                <li>同时检查实际读取长度是否与 size_bytes 一致，发现损坏、替换或大小漂移时拒绝进入后续处理。</li>
+                <li>扩展名或 MIME 更像运输标签，不能替代魔数与长度校验提供的源对象可信基础。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="binary-source-magic-length-validation" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="input-revision-history-effective-snapshot">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据建模 / 版本控制</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>输入修订历史与有效快照</h3>
+              <p>Input Revision History and Effective Snapshot</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">每次改输入都留一版，当前判断只看最新有效快照。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>追加检索不是简单拼接旧结果，而是形成一条新的输入修订记录。</li>
+                <li>effective_snapshot 从 input_revisions 的最后一条记录取 input_snapshot，没有 input_revisions 时回退到 input_snapshot。</li>
+                <li>match_scope_digest 在存在 input_revisions 时会把 input_revisions 加入 digest 计算 keys，避免追加检索后仍使用旧快照。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="input-revision-history-effective-snapshot" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="async-publication-claim-unknown-sync">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 状态机 / 分布式系统</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>异步发布链路中的 claim 状态同步与未知态</h3>
+              <p>Async Publication Claim Sync and Unknown State</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">外部结果不确定时，先写 unknown，再同步相关 claim。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>lease_until 已过期且外部 provider 结果无法确认时，claim 更新为 unknown，并写入 PROVIDER_RESULT_UNKNOWN。</li>
+                <li>如果存在 publication_claim_id，run 中的 publication_claim 也同步为 unknown，并写入 claim 的 error。</li>
+                <li>另一失败分支中，如果存在 publication_claim_id，也会同步 publication_claim 为 failed，避免发布侧基于旧状态判断。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="async-publication-claim-unknown-sync" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="binary-source-magic-length-validation">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 数据完整性</p>
+                <h3>二进制源文件魔数与长度校验</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>二进制源文件魔数与长度校验，是在解析文件前先确认它是不是我们以为的文件，并且大小是否与记录一致。ResearchPaperBase_codex 提交 74c1ad28 的 knowledge_table_diagnostics.py 在表格诊断前会读取 PDF 源文件，并检查实际读取长度是否与 size_bytes 一致，以及文件开头是否是 %PDF-。如果任一条件不满足，就抛出 source size mismatch 错误，阻止文件继续进入后续处理。这个机制的核心不是识别所有文件类型，而是给后续解析建立可信基础。文件扩展名或 MIME 类型更像运输标签，可能来自下载响应、上传入口或格式注册表；而魔数直接查看文件开头，长度直接查看实际字节数，两者结合能更早发现损坏、替换或大小漂移。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>源文件完整性是后续解析的前置条件，先确认对象可信，再进入表格诊断。</li>
+                <li>魔数检查文件开头特征，长度检查实际字节数，两者互补，能比扩展名或 MIME 更早发现异常。</li>
+                <li>校验失败时抛出 source size mismatch，阻止不可信文件继续传播到 locator、digest 等下游校验。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设一条对象记录声称某个 PDF 的 size_bytes 是 1024，系统读取后得到 1024 字节且开头是 %PDF-，则校验通过；如果读取到 1023 字节，或者开头不是 %PDF-，系统就抛出 source size mismatch，不让它继续参与表格诊断。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为扩展名或 MIME 类型已经足够代表文件真实类型。</li>
+                <li>以为只要文件能打开就说明它完整可用，忽略魔数与长度不匹配的风险。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>多格式资料页面证明与 locator 摘要回源</td><td>为后续 locator 和 digest 校验提供可信源文件基础；如果源文件大小或类型不匹配，后续回源校验会失去可信基础。</td></tr>
+                <tr><td>输入修订历史与有效快照</td><td>共同保护版本可信度：前者确认当前二进制对象本身没有损坏，后者确认后续处理使用的是当前有效输入快照。</td></tr>
+                <tr><td>异步发布链路中的 claim 状态同步与未知态</td><td>都体现先确认事实再推进状态的原则：前者拒绝不可信源文件，后者在外部结果不确定时标记 unknown 而不是假装成功。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果未来从 PDF 扩展到 Word 或 HTML，魔数与长度校验应如何设计成格式注册表的一部分？</li>
+                <li>当文件大小一致但魔数不匹配时，系统应返回类型错误、损坏错误还是要求重新下载？</li>
+                <li>魔数校验与 MIME 校验出现冲突时，应优先相信哪一个字段，并记录什么审计信息？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="input-revision-history-effective-snapshot">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据建模 / 版本控制</p>
+                <h3>输入修订历史与有效快照</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>输入修订历史与有效快照，是把输入变化记录成一串可追溯的修订，并在后续处理中只使用当前有效的那份快照。ResearchPaperBase_codex 提交 25c795a9 的 construction_append.py 会构造 initial_revision，其中包含 revision、source_revision、created_at、reason 和 input_snapshot；effective_snapshot 会从 input_revisions 的最后一条记录取 input_snapshot，如果没有 input_revisions 就回退到 input_snapshot。baseline_match_preview.py 的 match_scope_digest 在存在 input_revisions 时会把 input_revisions 加入 digest 计算 keys，避免追加检索后仍使用旧快照。这个机制的关键不是多存一份数据，而是让追加检索成为一次输入修订。旧快照仍然有历史价值，但当前匹配、摘要、确认和允许性判断应基于最新有效快照。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>输入变化需要被记录为可追溯修订，而不是只保留最终结果。</li>
+                <li>当前处理应读取最新有效快照，旧快照只保留历史价值。</li>
+                <li>digest 计算纳入 input_revisions，可让匹配范围、摘要和确认判断与最新输入状态保持一致。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>一个 run 最初有 input_snapshot A，追加检索后生成 input_revisions 的第一条记录，其 input_snapshot 是 B。此时 effective_snapshot 返回 B，match_scope_digest 计算时包含 input_revisions，因此当前匹配范围不再用旧 A 的摘要代表。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为追加检索只是把新结果拼到旧结果后面。</li>
+                <li>以为旧快照在追加后仍然可以直接代表当前输入。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>异步发布链路中的 claim 状态同步与未知态</td><td>为 claim 状态同步提供输入状态基础；输入或配置修订后旧 claim 可能失效，需要基于最新有效输入重新确认或标记 unknown。</td></tr>
+                <tr><td>多格式资料页面证明与 locator 摘要回源</td><td>locator 的 start、end 和 content_digest 必须基于当前有效快照，否则可能指向旧修订。</td></tr>
+                <tr><td>二进制源文件魔数与长度校验</td><td>共同构成可信输入链：前者确认逻辑输入版本有效，后者确认二进制源对象完整。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 input_revisions 更新后预算参数变小，已经追加的结果应保留、回滚还是标记为超出新预算？</li>
+                <li>effective_snapshot 取最新一条 revision 时，如果最新 revision 被标记为无效，应如何回退到上一个有效快照？</li>
+                <li>match_scope_digest 加入 input_revisions 后，旧客户端只读取 input_snapshot 时如何保持兼容并避免误判？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="async-publication-claim-unknown-sync">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 状态机 / 分布式系统</p>
+                <h3>异步发布链路中的 claim 状态同步与未知态</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>异步发布链路中的 claim 状态同步与未知态，是处理外部结果不确定时的状态同步问题。ResearchPaperBase_codex 提交 74c1ad28 的 knowledge_build_failure.py 中 record_failure 在 lease_until 已过期时，会把 claim 更新为 unknown，并写入 PROVIDER_RESULT_UNKNOWN；如果存在 publication_claim_id，还会同步 run 中的 publication_claim 为 unknown，并写入 claim 的 error。另一失败分支中，如果存在 publication_claim_id，也会同步 publication_claim 为 failed。这个机制的核心不是失败处理本身，而是 unknown 状态：当外部 provider 的结果无法确认时，系统不能假装成功，也不能简单标记失败，而是保留 unknown，并让相关 claim 同步进入未知状态。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>外部结果不确定时，系统需要保留 unknown，而不是把未知压缩成成功或失败。</li>
+                <li>claim 状态必须同步到 publication_claim 等关联对象，避免发布侧继续基于旧状态判断。</li>
+                <li>状态同步要落到正确对象身份上，确保错误、审计和后续恢复都能追溯到同一发布链路。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>一个构建任务租约 lease_until 已过期，系统无法确认外部 provider 是否完成。record_failure 将 claim 更新为 unknown 并写入 PROVIDER_RESULT_UNKNOWN；如果该 run 有 publication_claim_id，run 中的 publication_claim 也同步为 unknown，发布侧就不会把它误认为构建已成功。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为只要任务没有成功就应该标记 failed。</li>
+                <li>以为 unknown 只是临时提示，不需要同步到相关 claim。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>输入修订历史与有效快照</td><td>依赖输入修订历史与有效快照；输入或配置修订后旧 claim 可能失效，需要基于最新有效输入重新确认或标记 unknown。</td></tr>
+                <tr><td>二进制源文件魔数与长度校验</td><td>都体现先确认事实再推进状态的原则：前者在外部结果不确定时标记 unknown，后者在源文件不可信时拒绝进入后续解析。</td></tr>
+                <tr><td>异构修订标识符的列选择</td><td>状态同步必须落到正确对象身份上，若论文和资料 revision 列选错，状态可能同步到错误资产。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 lease_until 过期但 provider 稍后返回成功时，系统应如何从 unknown 恢复为成功并保留审计线索？</li>
+                <li>unknown 状态应保留多久，以及何时可以安全清理或转为 failed？</li>
+                <li>publication_claim 同步为 unknown 时，应记录哪些最小字段，以便审计谁在什么时候因状态不一致被阻止？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同构成一条从可信源到可信状态的学习链。二进制源文件魔数与长度校验先确认源对象本身是否完整且类型匹配；输入修订历史与有效快照再确认后续处理使用的是哪一份当前有效输入；异步发布链路中的 claim 状态同步与未知态则处理外部结果不确定时，状态如何同步到相关 claim，避免发布侧误判。它们之间的联系不是简单并列，而是层层递进：如果源文件不可信，后续解析和证据回源会失去基础；如果输入快照不可信，匹配、摘要和确认会基于旧状态；如果外部结果不确定时状态不同步，发布链路会把未知误当成成功或失败。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">外部结果无法确认时，应把 claim 同步为 unknown，而不是假装成功或失败。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果未来从 PDF 扩展到 Word 或 HTML，魔数与长度校验应如何设计成格式注册表的一部分？</li>
+            <li>effective_snapshot 取最新一条 revision 时，如果最新 revision 被标记为无效，应如何回退到上一个有效快照？</li>
+            <li>当 lease_until 过期但 provider 稍后返回成功时，系统应如何从 unknown 恢复为成功并保留审计线索？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>

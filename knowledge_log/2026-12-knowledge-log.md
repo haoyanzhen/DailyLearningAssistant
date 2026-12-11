@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-12-learning-report.html">2026-12-12</a>
+      </td>
+      <td>二进制源文件魔数与长度校验</td>
+      <td>计算机科学 / 数据完整性</td>
+      <td>★★</td>
+      <td>用文件开头特征和实际长度确认二进制源文件类型与完整性，再允许后续解析。</td>
+      <td>下一次可以设计 PDF、Word、HTML 魔数与长度校验测试矩阵，比较长度不符、魔数不符、MIME 冲突和空文件时的拒绝、错误码和日志字段。</td>
+    </tr>
+    <tr>
+      <td>输入修订历史与有效快照</td>
+      <td>软件工程 / 数据建模 / 版本控制</td>
+      <td>★★★</td>
+      <td>用修订历史记录输入变化，并用最新有效快照作为后续匹配、摘要和确认的基准。</td>
+      <td>下一次可以设计 input_revisions 状态矩阵，比较初始快照、追加检索、预算变化、快照无效和并发更新时的 effective_snapshot、digest 和允许性变化。</td>
+    </tr>
+    <tr>
+      <td>异步发布链路中的 claim 状态同步与未知态</td>
+      <td>软件工程 / 状态机 / 分布式系统</td>
+      <td>★★★★</td>
+      <td>在异步发布链路中，外部结果无法确认时把 claim 标记为 unknown 并同步相关状态，避免假装成功或失败。</td>
+      <td>下一次可以设计 claim 状态矩阵，比较 lease 未过期、lease 过期、provider 返回成功、provider 返回失败、provider 无响应时 claim、publication_claim、error 和审计字段。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-11-learning-report.html">2026-12-11</a>
       </td>
       <td>外部目录 API 的结构化响应校验与目录/资源边界</td>
