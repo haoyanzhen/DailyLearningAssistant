@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-13 学习笔记日报</title>
+    <meta name="description" content="今日围绕角测量量纲、弱信号对比度与引用本地校验，建立先固定对象条件再判断的可复核边界。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261213-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-13</p>
+        <h1>2026-12-13 学习笔记日报</h1>
+        <p>今天从角单位量纲、恒星-行星通量比和 LLM 引用校验出发，把模糊的看起来对变成可复核的确实可查。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>固定对象、条件与证据的可复核边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>位置残差与角尺度测量的量纲…</strong>
+                <small>角单位相同不代表物理量相同，先问它…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>通量比、对比度与残余星光限制</strong>
+                <small>抑制恒星光能降低残余星光，却不能取…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>证据绑定与本地证明检查</strong>
+                <small>引用不是写来源编号，而是让 quo…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念都围绕边界展开：位置残差与角尺度区分说明测量边界，通量比与残余星光说明物理边界，证据绑定与本地证明检查说明工程边界。它们共同要求先固定对象、条件和证据，再把模糊的看起来对变成可复核的确实可查。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["固定对象、条件与证据的可复核边界"])
+  concept1["位置残差与角尺度测量的量纲区分"]
+  hub --&gt; concept1
+  concept2["通量比、对比度与残余星光限制"]
+  hub --&gt; concept2
+  concept3["证据绑定与本地证明检查"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  related1["观测结论的条件化外推边界"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  related2["单模光纤抑制星光与残余星光边界"]
+  concept2 --&gt; related2
+  concept2 --&gt; concept3
+  related3["受控 JSON 工作流与提示词契约"]
+  concept3 --&gt; related3
+  related4["不可信输入隔离与提示注入边界"]
+  concept3 --&gt; related4
+  concept3 --&gt; related1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3,related4 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="position-residual-angular-scale">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 物理 / 测量</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>位置残差与角尺度测量的量纲区分</h3>
+              <p>Position Residual and Angular Scale</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">角单位相同不代表物理量相同，先问它量的是偏差还是尺寸。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>50 μas 是位置残差，表示测量位置与真实位置之间的偏差。</li>
+                <li>2.97 ± 0.23 mas 是角直径，表示天体在天空中的角尺度。</li>
+                <li>1 mas = 1000 μas，换算时必须同时保留对象、单位和不确定度。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="position-residual-angular-scale" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="flux-contrast-residual-starlight">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">物理 / 光学 / 信号</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>通量比、对比度与残余星光限制</h3>
+              <p>Flux Ratio, Contrast and Residual Starlight</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">抑制恒星光能降低残余星光，却不能取消恒星-行星对比度。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>HD 95086 b 的行星与恒星通量比约 1.6 × 10⁻⁵，弱信号被强背景压制。</li>
+                <li>单模光纤等抑制手段可把恒星通量降低约 500 倍，但残余星光仍约为行星的 125 倍。</li>
+                <li>弱信号分离取决于残余强信号与弱信号的相对强度，而不是只看仪器是否先进。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="flux-contrast-residual-starlight" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="evidence-binding-local-proof">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 计算机科学 / 软件工程</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>证据绑定与本地证明检查</h3>
+              <p>Evidence Binding and Local Proof Check</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">引用不是写来源编号，而是让 quote 能从证据中逐字切出来。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>每条 claim 必须绑定可见证据 span，并给出连续、非空、不含约定特殊分隔符的 quote。</li>
+                <li>系统通过 resolve_anchor 解析引用位置，从证据 excerpt 中切出对应片段，再与 quote 全等比较。</li>
+                <li>本地证明检查不证明事实一定正确，但能证明这句话确实出现在指定证据里。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="evidence-binding-local-proof" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="position-residual-angular-scale">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 物理 / 测量</p>
+                <h3>位置残差与角尺度测量的量纲区分</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>先看两个数字：50 μas 和 2.97 ± 0.23 mas。它们都使用角单位，但回答的问题不同。50 μas 描述位置残差，也就是测量得到的位置与真实位置之间偏了多少；2.97 mas 描述角直径，也就是天体在天空中看起来有多大。1 mas 等于 1000 μas，所以 50 μas 约等于 0.05 mas，比 2.97 mas 小得多。若把 50 μas 误写成 50 mas，就会把误差放大一千倍，甚至错误地认为测量偏差远大于天体本身尺寸。关键不是某个具体数值，而是先分清对象和量：位置偏差、角直径、角距和通量比都不能因为看起来都是数字就互相替换。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>测量结果必须先绑定对象：位置残差绑定位置偏差，角直径绑定天体尺寸。</li>
+                <li>角单位只是量纲，不同物理量即使同单位也不能直接比较或替换。</li>
+                <li>报告测量结果时应同时给出对象名称、单位、数值和不确定度。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>如果某次观测给出 50 μas 天体测量残差，另一项结果给出 2.97 ± 0.23 mas 角直径，正确读法是位置偏差约 0.05 mas，天体角直径约 2.97 mas；若把 50 μas 写成 50 mas，会把位置偏差放大一千倍。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>看到 μas、mas 都带角单位，就认为它们可以互换。</li>
+                <li>把位置残差当成天体角直径，或把两颗天体之间的角距当成某一颗天体的直径。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>通量比、对比度与残余星光限制</td><td>两者都要求先分清测量对象，位置残差区分位置偏差和角尺度，通量比区分恒星与行星强度。</td></tr>
+                <tr><td>观测结论的条件化外推边界</td><td>测量结果必须绑定对象、单位和条件，才能避免把特定残差外推为普遍精度。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果残差和角直径使用不同单位，怎样换算并保留不确定度？</li>
+                <li>为什么角距 624 mas 不能直接当作天体角直径？</li>
+                <li>在报告测量结果时，怎样用对象名称、单位和误差范围防止误读？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="flux-contrast-residual-starlight">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 物理 / 光学 / 信号</p>
+                <h3>通量比、对比度与残余星光限制</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>行星通常比它旁边的恒星暗很多。HD 95086 b 的行星与恒星通量比约 1.6 × 10⁻⁵，意思是行星亮度只有恒星的十万分之一多一点。可以把它想象成在太阳旁边找一只萤火虫：不是完全没有光，而是强背景把弱信号盖住了。工程上可以用单模光纤等方式减弱恒星光，材料中确认恒星通量进入科学光纤后降低约 500 倍，但残余星光仍约为行星的 125 倍，相干恒星通量约为行星的 12 倍。这说明抑制手段能改善对比度，却不能取消对比度问题。弱信号能否分离，不只看仪器是否先进，还要看残余强信号与弱信号的相对强度。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>通量比给出恒星与行星的亮度边界，是弱信号探测的物理约束。</li>
+                <li>工程抑制改变的是残余星光强度，不改变行星本身通量。</li>
+                <li>比较不同仪器能力时必须固定波段、口径、曝光和目标条件。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>若把恒星通量设为 1，行星通量就是 1.6 × 10⁻⁵。恒星通量降低 500 倍后变成 0.002，残余恒星通量与行星通量之比约为 125 倍；即使再降低 10 倍，残余恒星通量仍约为行星的 12.5 倍。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为恒星通量降低 500 倍就足够看清行星。</li>
+                <li>把降低噪声或降低恒星光等同于提高行星亮度。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>位置残差与角尺度测量的量纲区分</td><td>两者都要求分清对象和量，通量比区分恒星与行星强度，位置残差区分位置偏差与角尺度。</td></tr>
+                <tr><td>单模光纤抑制星光与残余星光边界</td><td>通量比给出物理限制，单模光纤是工程缓解手段，残余星光仍亮于行星说明限制没有消失。</td></tr>
+                <tr><td>证据绑定与本地证明检查</td><td>弱信号结论需要绑定观测条件，LLM claim 需要绑定可见证据，二者都防止无边界外推。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果恒星通量再降低 10 倍，残余星光与行星通量比会如何变化？</li>
+                <li>为什么相干恒星通量约为行星 12 倍仍会影响弱信号分离？</li>
+                <li>在比较不同仪器时，应固定哪些条件才能判断对比度改善？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="evidence-binding-local-proof">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 计算机科学 / 软件工程</p>
+                <h3>证据绑定与本地证明检查</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>大语言模型写研究报告时，容易写出听起来合理但无法溯源的句子。证据绑定与本地证明检查的做法是：每条 claim 必须绑定可见证据 span，并给出一段 quote；系统不靠语义判断，而是用字符串规则检查。quote 必须连续、非空、不含材料中约定的特殊分隔符；系统用 resolve_anchor 解析引用位置，再从证据 excerpt 中切出对应片段，最后要求切片结果与 quote 完全一致。引用格式类似 [evidence.id] 加原句，并且所有引用互不重复。这样，模型是否引用了证据，就从难以判断的主观问题，变成可以本地重复执行的检查：解析锚点、截取区间、全等比较、检查重复。它不证明事实一定正确，但能证明这句话确实出现在指定证据里。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>把引用真实性从语义判断转为字符串规则：连续、非空、锚点解析、切片全等。</li>
+                <li>证据 excerpt 是固定可见区间，quote 必须来自该区间，不能改写或越界。</li>
+                <li>引用唯一性检查防止同一条 claim 重复引用同一 span，增强可审计性。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设可见证据 excerpt 是“行星通道可以积分超过 100 秒”。如果 claim 的 quote 写成“行星通道可积分超过一百秒”，虽然意思接近，但切片比较不会完全相等，本地证明检查会失败；只有 quote 与 excerpt 中连续片段逐字一致时才通过。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要写了来源编号就算完成引用。</li>
+                <li>认为改写后意思相同就可以通过；实际上 quote 必须与证据切片完全一致。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>受控 JSON 工作流与提示词契约</td><td>JSON 工作流提供 claims 和 sources 的结构，本地证明检查再验证结构中的 span 和 quote 是否真实。</td></tr>
+                <tr><td>不可信输入隔离与提示注入边界</td><td>外部内容被视为数据，证据只能来自可见 span handles，防止引用被外部嵌入命令污染。</td></tr>
+                <tr><td>观测结论的条件化外推边界</td><td>科学结论需要绑定实验条件，LLM claim 需要绑定可见证据，二者都要求结论可追溯。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 quote 与 excerpt 只差一个空格或标点，本地证明检查应该直接拒绝还是先做规范化？</li>
+                <li>如何设计引用唯一性检查，防止同一条 claim 重复引用同一 span？</li>
+                <li>当证据 excerpt 过长时，怎样限制 quote 长度同时保持可验证性？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念都围绕边界展开：位置残差与角尺度区分说明测量边界，通量比与残余星光说明物理边界，证据绑定与本地证明检查说明工程边界。它们共同要求先固定对象、条件和证据，再把模糊的看起来对变成可复核的确实可查。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先固定对象、条件和证据，再做比较或判断。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>怎样用对象名称、单位和误差范围报告角测量结果，避免残差、角直径与角距误读？</li>
+            <li>在恒星通量继续降低时，怎样判断残余星光与行星通量比是否满足弱信号分离条件？</li>
+            <li>怎样设计引用校验失败矩阵，覆盖 quote 不一致、锚点越界和引用重复？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
