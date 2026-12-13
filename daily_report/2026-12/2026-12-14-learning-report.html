@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-14 学习笔记日报</title>
+    <meta name="description" content="今日复习基线角分辨率与集光面积、观测结论外推边界、加权资源预算与策略门控，强调把复杂判断拆成可检查条件。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261214-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-14</p>
+        <h1>2026-12-14 学习日报：把复杂判断拆成可检查边界</h1>
+        <p>今天是无变更复习日，不新增工程进展，只围绕最近有效日已确认材料，复习三个可检查边界。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>把复杂判断拆成可检查边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>基线角分辨率与集光面积的区分</strong>
+                <small>分得开看基线，收得进看集光面积。</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>观测结论的条件化外推边界</strong>
+                <small>结论只对当前条件负责，跨条件推广需…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>加权资源预算与策略门控</strong>
+                <small>预算是付得起，策略是允许点。</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念的共同点，是把复杂判断拆成可检查的边界条件。光学干涉测量中，基线长度和集光面积是不同物理量，不能用一个等效口径混同；科学观测中，结论必须绑定口径、波段、曝光和目标条件，否则不能外推；Agent 工程中，调用是否允许必须绑定资源桶、tariff 权重、limit 上限和策略门控。它们都防止把局部事实扩大为普遍事实，也让判断变成可复核、可解释、可测试的规则。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["把复杂判断拆成可检查边界"])
+  concept1["基线角分辨率与集光面积的区分"]
+  hub --&gt; concept1
+  concept2["观测结论的条件化外推边界"]
+  hub --&gt; concept2
+  concept3["加权资源预算与策略门控"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["把复杂判断拆成可检查边界"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="baseline-angular-resolution-vs-light-collecting-area">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">物理 / 光学 / 干涉测量</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>基线角分辨率与集光面积的区分</h3>
+              <p>Baseline Angular Resolution vs Light Collecting Area</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">分得开看基线，收得进看集光面积。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>角分辨率决定两个靠近目标能否被区分，通常与波长除以基线长度有关。</li>
+                <li>集光面积决定系统收集光子数量，影响信噪比和暗弱目标探测能力。</li>
+                <li>130 米等效口径主要表示性能量上的角分辨率类比，不等于 130 米满口径主镜。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="baseline-angular-resolution-vs-light-collecting-area" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="conditional-extrapolation-boundary-of-observational-conclusions">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">物理 / 科学方法</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>观测结论的条件化外推边界</h3>
+              <p>Conditional Extrapolation Boundary of Observational Conclusions</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">结论只对当前条件负责，跨条件推广需要额外证据。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>观测结论成立依赖口径、波段、曝光时间、目标角距、目标类型和校正条件等一组条件。</li>
+                <li>缺少相同条件对照时，不能把局部结果推广为普遍结论。</li>
+                <li>正确表述应带上条件：在该波段、该曝光、该目标条件和该校正条件下表现出更强能力。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="conditional-extrapolation-boundary-of-observational-conclusions" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="weighted-resource-budget-and-policy-gating">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>加权资源预算与策略门控</h3>
+              <p>Weighted Resource Budget and Policy Gating</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">预算是付得起，策略是允许点。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>Agent 调用消耗多种资源，如 embedding、count、metadata、generation，不能只统计调用次数。</li>
+                <li>系统用 LIMITS 定义独立桶，tariff 提供权重或单价，limit 提供总上限，并检查加权和是否越界。</li>
+                <li>预算足够还要看策略门控，策略 B、B+、E 与环境变量开关共同决定当前是否允许调用。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="weighted-resource-budget-and-policy-gating" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="baseline-angular-resolution-vs-light-collecting-area">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 物理 / 光学 / 干涉测量</p>
+                <h3>基线角分辨率与集光面积的区分</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>干涉系统有两类能力：一类是分得开，即角分辨率，决定两个靠近目标能否被区分；另一类是收得进，即灵敏度，决定弱信号能否从噪声里稳定测出。对干涉阵列来说，基线长度 B 通常影响角分辨率，近似关系可以理解为角分辨率与波长除以基线长度有关；基线越长，理论上能分辨的角细节越小。集光面积则来自各个望远镜口径的面积总和，它决定系统收集到的光子数量，影响信噪比。130 米等效口径和 200 平方米实际集光面积不能混同：等效口径是性能量上的等效，在角分辨率上可以类比一个较大口径，但实际收集光的能力仍由 200 平方米决定。可以把它想成长度和面积的区别：一根长杆可以更精确地指向远处小点，但它本身不能像大盆一样接很多水。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>基线长度影响空间采样能力，基线越长，可分辨角细节越小。</li>
+                <li>集光面积影响光子收集能力，面积越大，信噪比和暗弱目标探测能力通常越强。</li>
+                <li>等效口径是性能量类比，不是物理主镜面积，不能替代实际集光面积判断灵敏度。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设系统 A 基线很长但总集光面积只有 20 平方米，系统 B 基线较短但总集光面积有 200 平方米；A 可能更容易分开靠近目标，B 可能更容易测到更暗目标。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把 130 米等效口径直接说成有一面 130 米主镜。</li>
+                <li>认为等效口径越大，仪器就越能探测暗弱目标，忽略集光面积、波段、曝光时间和噪声水平。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>观测结论的条件化外推边界</td><td>比较不同仪器时必须固定口径、基线、波段、曝光和目标条件，否则容易把分辨率优势误读为灵敏度优势。</td></tr>
+                <tr><td>加权资源预算与策略门控</td><td>两者都要求先把不同维度拆开，再分别定义边界；光学性能不能把基线和面积混成一个数，资源预算也不能把不同资源消耗混成单一总次数。</td></tr>
+                <tr><td>把复杂判断拆成可检查边界</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果基线长度加倍而集光面积保持不变，角分辨率和暗弱目标探测能力会分别发生什么变化？</li>
+                <li>如果观测波段从可见光变到红外，固定基线时角分辨率会如何变化，这对行星探测意味着什么？</li>
+                <li>为什么报告干涉系统性能时，同时给出等效口径和实际集光面积，能减少读者把分辨率优势误读为灵敏度优势？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="conditional-extrapolation-boundary-of-observational-conclusions">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 物理 / 科学方法</p>
+                <h3>观测结论的条件化外推边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>观测结论的条件化外推边界，讲的是科学结论不能脱离实验条件。一个观测结果成立，往往依赖一组条件：口径、波段、曝光时间、目标角距、目标类型、大气或校正条件等。如果这些条件没有保持相同，就不能把局部结果推广为普遍结论。这里的关键不是否定某个观测，而是给结论加边界：结论只对当前条件负责，跨条件推广需要额外证据。可以类比考试：一个学生在数学考试中得高分，不能直接推出他体育也一定好，除非比较的是相同项目、相同规则和相同难度。科学比较也一样，变量不固定，结论就不可比。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>实验结论是条件函数，不是无条件标签。</li>
+                <li>跨条件推广需要控制变量或额外证据，否则比较不可比。</li>
+                <li>正确表述应显式列出成立条件，避免把特定观测扩大为普遍优势。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>仪器 X 在 10 微米波段、曝光 100 秒、目标角距 600 mas、特定校正条件下探测到弱信号；仪器 Y 在 2 微米波段、曝光 10 秒、目标角距 200 mas、不同校正条件下未探测到，不能直接说 X 比 Y 更灵敏。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把一次成功观测、单台仪器优势或某个特定目标上的结果，直接推广为普遍规律。</li>
+                <li>忽略波段、曝光、目标角距和校正条件差异，直接说某仪器绝对更灵敏。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>基线角分辨率与集光面积的区分</td><td>比较不同仪器时必须固定口径、基线、波段、曝光和目标条件，否则容易把等效口径误读为满口径主镜，或把特定观测外推为普遍优势。</td></tr>
+                <tr><td>加权资源预算与策略门控</td><td>预算门控把是否允许调用绑定到一组明确条件，条件不满足就拒绝；科学结论外推也把是否可推广绑定到一组实验条件，条件缺失就不推广。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果要判断两台干涉仪谁更适合某类行星探测，应固定哪些变量，哪些变量可以变化？</li>
+                <li>如果只改变曝光时间而保持其他条件不变，观测结论的外推边界会怎样变化？</li>
+                <li>为什么相同条件对照是科学比较中的关键证据，缺少它时应该如何表述结论？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="weighted-resource-budget-and-policy-gating">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>加权资源预算与策略门控</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>加权资源预算与策略门控，讲的是在调用一个研究 Agent 之前，系统如何判断这次调用是否付得起并且被允许。Agent 调用可能消耗多种资源，比如 embedding、count、metadata、generation 等。这些资源不是同一种东西，不能只统计调用了几次。系统先用 LIMITS 定义独立桶，每个桶对应一种资源或一组资源；tariff 提供权重或单价；limit 提供总上限。系统检查 tariff 是否包含必要键、值是否合法，再计算加权和是否超过 limit。除了预算，还要看策略门控：策略 B、B+、E 与环境变量开关共同决定当前是否允许调用。配置错误会映射为 AccountError 的 STATE_OPERATION_NOT_ALLOWED 和 409。可以类比餐厅点餐：菜单上不同菜有不同价格，预算是总分数；即使总分数够，如果餐厅没开门或会员卡等级不够，也不能点。预算是付得起，策略是允许点。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>资源预算是多桶加权约束，不是单一总次数。</li>
+                <li>tariff 键集合、整数范围和加权和共同决定成本是否合法。</li>
+                <li>策略门控独立于预算，决定当前环境是否允许调用，配置错误应映射为状态不允许。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>LIMITS 定义 embedding 和 generation 两个桶，limit 为 100；tariff 规定 embedding 权重 1、generation 权重 2。计划消耗 embedding 30、generation 10，加权和 50，可通过；若 generation 计划消耗 40，加权和 110，应拒绝。若预算足够但策略 E 关闭，也应拒绝，并记录为状态不允许。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把资源预算理解成一个单一总次数，忽略不同调用的资源消耗结构。</li>
+                <li>认为只要配置存在就可以调用，忽略 tariff 键集合、整数范围、加权和以及策略门控。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>观测结论的条件化外推边界</td><td>两者都要求判断绑定到明确条件；预算合法性取决于资源桶、权重、上限和策略条件，结论外推合法性取决于口径、波段、曝光和目标条件。</td></tr>
+                <tr><td>基线角分辨率与集光面积的区分</td><td>两者都要求先把不同维度拆开，再分别定义边界；资源预算不能把不同资源消耗混成单一总次数，光学性能也不能把基线和面积混成一个数。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 tariff 中某个资源权重为 0，是否意味着该资源可以无限使用？为什么系统仍可能需要检查键集合和整数范围？</li>
+                <li>当预算参数在调用过程中变化时，已经产生的消耗应保留、回滚还是标记为超出新预算？</li>
+                <li>策略 B、B+、E 与环境变量开关分别适合表达哪一类门控条件，为什么需要多个开关而不是单一总开关？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念的共同点，是把复杂判断拆成可检查的边界条件。光学干涉测量中，基线长度和集光面积是不同物理量，不能用一个等效口径混同；科学观测中，结论必须绑定口径、波段、曝光和目标条件，否则不能外推；Agent 工程中，调用是否允许必须绑定资源桶、tariff 权重、limit 上限和策略门控。它们都防止把局部事实扩大为普遍事实，也让判断变成可复核、可解释、可测试的规则。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先定义变量，再定义约束，最后做门控判断。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果基线长度加倍而集光面积保持不变，角分辨率和暗弱目标探测能力会分别发生什么变化？</li>
+            <li>如果要判断两台干涉仪谁更适合某类行星探测，应固定哪些变量，哪些变量可以变化？</li>
+            <li>当预算参数在调用过程中变化时，已经产生的消耗应保留、回滚还是标记为超出新预算？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
