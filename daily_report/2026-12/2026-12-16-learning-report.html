@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-16 学习笔记日报</title>
+    <meta name="description" content="当天无可确认新增，日报用空日识别、无新增变化声明与候选归并终止，说明空集是合法学习结果。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261216-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-16</p>
+        <h1>2026-12-16 学习笔记日报：空日识别与空集输出</h1>
+        <p>2026-12-16 的当天材料没有可确认提交、diff、文件树或实现机制变化。本次日报围绕空日证据边界，把空集输出整理为可复用的知识管理规则。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>空日证据边界与空集输出</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>空日识别与概念候选空集</strong>
+                <small>没有可确认对象时，日报的正确输出是…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>无新增变化声明与提交事实的…</strong>
+                <small>屏幕显示“无新包裹”不等于包裹本身…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>候选归并终止与空集输出</strong>
+                <small>没有有效候选时，正确结果是 0 个…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">这三个概念同源且互补：空日识别回答当天整体结论是什么，无新增变化声明回答单个仓库状态为什么不能直接变成概念，候选归并终止回答多个候选如何检查后输出空集。当天多个仓库无新增变化被归并为同一类状态声明，多个远端 ref 读取失败被归并为待确认状态线索，最终没有进入概念清单。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["空日证据边界与空集输出"])
+  concept1["空日识别与概念候选空集"]
+  hub --&gt; concept1
+  concept2["无新增变化声明与提交事实的区分"]
+  hub --&gt; concept2
+  concept3["候选归并终止与空集输出"]
+  hub --&gt; concept3
+  related1["概念候选的证据门槛"]
+  concept1 --&gt; related1
+  related2["仓库状态变化与提交内容变化的区分"]
+  concept1 --&gt; related2
+  related3["内容寻址与不可变验收证据"]
+  concept2 --&gt; related3
+  related4["历史问题与当日证据的边界判断"]
+  concept2 --&gt; related4
+  concept3 --&gt; related1
+  concept3 --&gt; related4
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3,related4 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="empty-day-recognition-empty-candidate-set">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">知识管理 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>空日识别与概念候选空集</h3>
+              <p>Empty-Day Recognition and Empty Candidate Set</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">没有可确认对象时，日报的正确输出是空集，而不是旧线索。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>当天提交、diff、文件树或可确认机制变化为空时，正确输出是 0 个概念候选。</li>
+                <li>空日不是异常，而是证据门槛执行后没有候选时的正常终止。</li>
+                <li>不应从历史问题、旧文档或仓库名称中借概念填充当天日报。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="empty-day-recognition-empty-candidate-set" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="no-new-change-declaration-vs-commit-fact">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 版本控制 / 知识管理</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>无新增变化声明与提交事实的区分</h3>
+              <p>No-New-Change Declaration vs Commit Fact</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">屏幕显示“无新包裹”不等于包裹本身，声明只是边界。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>无新增变化声明是状态说明，不是提交对象，也不是 diff。</li>
+                <li>可分成声明、指针或状态、提交内容三层，知识讲解依赖提交内容层。</li>
+                <li>只有声明而没有可确认提交对象、文件树或 diff 时，不能形成知识候选。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="no-new-change-declaration-vs-commit-fact" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="candidate-merge-termination-empty-set-output">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">知识管理 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>候选归并终止与空集输出</h3>
+              <p>Candidate Merge Termination and Empty-Set Output</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">没有有效候选时，正确结果是 0 个概念，而不是借用旧候选。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>候选归并先检查证据，再合并同一来源、同一提交、同一底层原理的重复候选。</li>
+                <li>没有可确认证据的候选要剔除；最终没有候选时，归并过程应终止并输出空集。</li>
+                <li>空集输出是可审计结果，不是为了凑数量而失败。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="candidate-merge-termination-empty-set-output" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="empty-day-recognition-empty-candidate-set">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 知识管理 / 软件工程 / 计算机科学</p>
+                <h3>空日识别与概念候选空集</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这里基于当日材料可确认的是，2026-12-16 的概念清单为空，多个仓库明确无新增变化，候选归并结果也没有可确认概念。空日识别的核心不是寻找一个变化，而是承认证据集合为空时，正确输出就是空集。学习日报可以看成一台筛选器：输入是当天提交、diff、文件树或可确认机制变化，输出是概念候选；当输入里没有可确认对象时，筛选器应当输出 0 个候选，而不是从旧问题、旧文档或仓库名称里借一个概念。空日不是异常，而是系统按证据规则正常终止。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>学习日报像筛选器：输入是当天提交、diff、文件树或可确认机制变化，输出是概念候选。</li>
+                <li>证据门槛决定哪些输入可以成为候选；没有可确认对象时，筛选器应输出 0 个候选。</li>
+                <li>空集输出保护学习记录不被旧问题、旧文档或仓库名称污染。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>当天 14 个仓库中，AInote、DailyLearningAssistant、ResearchPaperBase_codex 等多个仓库明确无新增变化，最终概念清单为空。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为每天必须提炼出概念，否则学习日报不完整。</li>
+                <li>把历史问题、仓库名称或访问失败包装成当天知识。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>概念候选的证据门槛</td><td>证据门槛决定哪些输入可以成为候选，空日识别是门槛执行后没有候选时的合法输出。</td></tr>
+                <tr><td>仓库状态变化与提交内容变化的区分</td><td>仓库名称、旧文档或历史 open 问题都不能替代当天提交内容。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何设计空日日报字段，使无新增变化、读取失败和权限不足三种状态不会混淆？</li>
+                <li>空日是否可以触发历史概念复习，同时避免把历史复习写成当天新增知识？</li>
+                <li>当多个仓库都无新增变化时，如何证明这是空日而不是采集遗漏？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="no-new-change-declaration-vs-commit-fact">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 版本控制 / 知识管理</p>
+                <h3>无新增变化声明与提交事实的区分</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这里基于当日材料可确认的是，多个仓库总结写明无新增变化，仅保留仓库状态，不提供概念候选。无新增变化声明是一种状态说明，它告诉我们当前没有可确认的新增内容，但它本身不是提交对象，也不是 diff。可以把它分成三层：第一层是声明，比如无新增变化；第二层是指针或状态，比如某个 SHA 是否变化；第三层是提交内容，比如提交信息、文件树、diff 或实现机制。知识讲解要依赖第三层，第二层只能作为线索，第一层只能作为边界。若只有第一层，没有第二层和第三层，就不能说某个机制被实现或修改。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>第一层是声明，例如“无新增变化”；第二层是指针或状态，例如 SHA 是否变化；第三层是提交内容，例如提交信息、文件树、diff 或实现机制。</li>
+                <li>知识讲解要依赖第三层，第二层只能作为线索，第一层只能作为边界。</li>
+                <li>若只有第一层，没有第二层和第三层，就不能说某个机制被实现或修改。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>AInote、crowdedfield、mcp 等仓库明确无新增变化，因此不提供概念候选；即使历史上出现过有趣主题，也不能写入当天概念清单。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把保留仓库状态理解成有状态可讲，于是把仓库名、旧 SHA 或历史问题当成当天概念。</li>
+                <li>把状态声明等同于提交事实，忽略可确认对象缺失。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内容寻址与不可变验收证据</td><td>验收证据需要可固定的版本身份，单纯声明无法提供 revision、sha256 或 bytes。</td></tr>
+                <tr><td>历史问题与当日证据的边界判断</td><td>旧问题只能作为历史背景，不能借当天无变化声明变成当天新增知识。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>无新增变化声明需要哪些字段才能从状态说明升级为可确认边界？</li>
+                <li>如何区分本地无变化、远端无变化和读取失败，避免把未知态当成无变化？</li>
+                <li>无新增变化声明能否作为复习触发器，同时不污染当天概念候选？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="candidate-merge-termination-empty-set-output">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 知识管理 / 软件工程 / 计算机科学</p>
+                <h3>候选归并终止与空集输出</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这里基于当日材料可确认的是，当天候选归并结果按来源仓库、提交或历史来源、底层原理检查后，没有可归并的已确认概念候选。候选归并不是一开始就找名字，而是先检查证据：同一来源、同一提交、同一底层原理的重复候选要合并；没有可确认证据的候选要剔除；如果最终没有候选，归并过程应当终止并输出空集。这个机制的价值在于防止学习系统为了凑数量而把弱线索、旧问题或仓库名称包装成概念。当天材料没有实际提交候选，因此归并终止不是失败，而是按规则得到空集。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>候选归并不是一开始就找名字，而是先检查来源仓库、提交或历史来源、底层原理。</li>
+                <li>同一来源、同一提交、同一底层原理的重复候选要合并；没有可确认证据的候选要剔除。</li>
+                <li>最终没有候选时，归并过程按规则终止并输出空集，防止弱线索、旧问题或仓库名称被包装成概念。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>当天多个仓库无新增变化，多个远端 ref 读取失败只作为待确认状态线索，最终候选归并结果为空。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把候选归并理解成必须产出三个概念。</li>
+                <li>把弱线索、历史 open 问题或访问状态硬塞进候选表。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>概念候选的证据门槛</td><td>门槛决定候选是否进入归并，终止是门槛执行后没有候选时的输出策略。</td></tr>
+                <tr><td>历史问题与当日证据的边界判断</td><td>旧问题不能替代当天提交证据，只能在边界外作为背景。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何设计候选归并终止条件，使空集输出可以被审计而不是被当成漏写？</li>
+                <li>当候选只有弱线索时，应该如何记录待确认状态而不进入当天概念清单？</li>
+                <li>候选归并终止后，如何触发历史复习而不把复习内容伪装成当天新增？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">这三个概念同源且互补：空日识别回答当天整体结论是什么，无新增变化声明回答单个仓库状态为什么不能直接变成概念，候选归并终止回答多个候选如何检查后输出空集。当天多个仓库无新增变化被归并为同一类状态声明，多个远端 ref 读取失败被归并为待确认状态线索，最终没有进入概念清单。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">空日是合法学习状态，概念候选为空不等于日报失败。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如何设计空日日报字段，使无新增变化、读取失败和权限不足三种状态不会混淆？</li>
+            <li>如何区分本地无变化、远端无变化和读取失败，避免把未知态当成无变化？</li>
+            <li>如何设计候选归并终止条件，使空集输出可以被审计而不是被当成漏写？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
