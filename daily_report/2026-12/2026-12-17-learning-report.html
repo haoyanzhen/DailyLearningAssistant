@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-17 学习笔记日报</title>
+    <meta name="description" content="今日围绕无新增变化复习，梳理文本扫描状态、受控输出恢复与参考通道相位校正，形成边界判断方法。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261217-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-17</p>
+        <h1>边界条件与恢复策略学习笔记</h1>
+        <p>今天没有新增仓库变化，页面把最近 7 天的历史 open 问题整理成三个可迁移的边界判断主题。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>无变更复习日：边界条件与恢复策略</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>结构化文本扫描中的转义与上…</strong>
+                <small>括号不等于结构，字符串状态才决定符…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>受控输出约束违反的恢复策略</strong>
+                <small>越界不是直接失败，而是把错误变成下…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>参考通道相位误差传播与通道…</strong>
+                <small>参考通道是否可用，取决于条件组合…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念看似分属文本解析、大语言模型输出控制和天文光学，但共同点是都在处理边界条件：扫描器要知道自己处于字符串内还是字符串外，受控输出要知道字段是否越界，双场干涉要知道参考通道是否还能与目标通道分离。它们的共同方法是：先识别关键状态或条件变量，再判断该状态是否被破坏，最后选择可解释的恢复动作。这样可以把复杂问题拆成可检查的小步骤，而不是直接给出失败或成功结论。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["无变更复习日：边界条件与恢复策略"])
+  concept1["结构化文本扫描中的转义与上下文状态"]
+  hub --&gt; concept1
+  concept2["受控输出约束违反的恢复策略"]
+  hub --&gt; concept2
+  concept3["参考通道相位误差传播与通道可分离性"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["无变更复习日：边界条件与恢复策略"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="structured-text-scan-escape-context">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>结构化文本扫描中的转义与上下文状态</h3>
+              <p>Structured Text Scanning: Escape and Context State</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">括号不等于结构，字符串状态才决定符号含义。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>扫描器必须维护字符串内外、转义、括号深度和 anchor/alias 等上下文状态。</li>
+                <li>字符串内的括号或符号不能直接计入结构深度。</li>
+                <li>只有状态可靠，才能区分结构错误、字符串内容问题和预算或格式限制问题。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="structured-text-scan-escape-context" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="controlled-output-constraint-recovery">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>受控输出约束违反的恢复策略</h3>
+              <p>Recovery Strategies for Controlled Output Constraint Violations</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">越界不是直接失败，而是把错误变成下一轮可执行的修正信息。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>越界错误要先分类，包括字段缺失、长度越界、数量越界、版本绑定缺失或非法 action。</li>
+                <li>拒绝、裁剪和重生成应根据错误是否影响语义、是否可逆、是否能通过下一轮提示修正来选择。</li>
+                <li>版本绑定让不同输出可比较和回滚，使恢复不只是再来一次。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="controlled-output-constraint-recovery" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="reference-channel-phase-error-separability">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">物理 / 光学 / 天文</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>参考通道相位误差传播与通道可分离性</h3>
+              <p>Reference Channel Phase Error Propagation and Channel Separability</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">参考通道是否可用，取决于条件组合，而不是参考星是否足够亮。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>参考通道不是万能校正器，基线、波段和角距变化会改变相位校正压力。</li>
+                <li>通道可分离性取决于角分辨率、信噪比、残余星光、相位校正残差和积分时间等条件组合。</li>
+                <li>不能只看单一参数变好，就外推目标探测更容易。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="reference-channel-phase-error-separability" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="structured-text-scan-escape-context">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程</p>
+                <h3>结构化文本扫描中的转义与上下文状态</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>结构化文本扫描中的转义与上下文状态，讲的是机器读取 JSON、YAML、TOML 等文本时，不能只看括号或符号，而要知道当前读到了什么位置。以 JSON 为例，花括号表示对象边界，但字符串里的花括号只是普通字符；如果字符串里出现反斜杠转义，引号也可能不是字符串结束。扫描器因此要维护几个状态：是否在字符串内、是否刚遇到反斜杠、当前括号深度是多少、是否遇到 anchor 或 alias 这类需要后续确认的符号。该主题来自 2026-12-10 的历史 open 问题，包括 JSON 反斜杠转义影响括号深度计数、TOML token 正则边界验证、YAML alias 指向未完成 anchor 时的错误分类；它不是当日新增解析器实现。把状态维护好之后，系统才能区分真正的结构错误、字符串内容问题和预算或格式限制问题。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>文本符号的含义依赖当前解析状态，而不是孤立字符。</li>
+                <li>字符串、转义和锚点会改变后续符号的解释方式。</li>
+                <li>状态维护使错误分类可解释，避免把内容问题误判为结构问题。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>对于文本 {"a":"}"}，如果扫描器只数括号，会看到字符串里的右花括号并误判对象提前结束；维护字符串状态后，扫描器知道该右花括号在字符串内，不计入结构深度，最终可以正确判断这是一个合法 JSON 对象。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为括号数量相等就是合法结构。</li>
+                <li>认为 JSON、TOML 和 YAML 的扫描规则完全相同。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>受控输出约束违反的恢复策略</td><td>为受控输出提供输入边界，只有确认字符串和括号状态，系统才能可靠检查字段长度和数量。</td></tr>
+                <tr><td>参考通道相位误差传播与通道可分离性</td><td>共享先固定上下文或条件变量，再判断信号是否越界，避免把局部异常直接外推为整体失败。</td></tr>
+                <tr><td>无变更复习日：边界条件与恢复策略</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 JSON 字符串中出现未转义控制字符，扫描器应该直接报解析错误，还是先做最小修复并记录告警？</li>
+                <li>TOML token 正则边界测试应如何覆盖引号、注释、空白和反斜杠转义，才能确认扫描器没有把 token 切错？</li>
+                <li>YAML alias 指向未完成 anchor 时，如何根据解析状态区分解析错误、结构错误和预算错误？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="controlled-output-constraint-recovery">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 计算机科学</p>
+                <h3>受控输出约束违反的恢复策略</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>受控输出约束违反的恢复策略，是在模型已经输出结构化 JSON 之后，发现某个字段不满足契约时，系统如何帮助下一轮修正。该主题来自 2026-12-15 的历史 open 问题，包括字段长度限制为 256 字符时的错误提示设计、受控 JSON 工作流与版本绑定结合、PLAN 阶段 questions 数量为 0 或 9 时应拒绝、裁剪还是重生成；它不是当日新增工作流实现。恢复策略的核心不是简单失败，而是把错误变成可执行的修正信息。系统需要判断错误类型：字段缺失、长度越界、数量越界、版本绑定缺失或非法 action。对于长度越界，错误提示应说明哪个字段、限制值、当前值和可采取动作；对于 questions 数量越界，0 可能意味着没有完成计划，9 可能意味着过度展开，两者都需要不同提示。拒绝适合不可安全修复的情况，裁剪只适合可安全截断且不影响关键语义的情况，重生成适合模型可以通过更明确提示修正的情况。版本绑定让不同输出可以被比较和回滚，使恢复不只是再来一次，而是有依据地回到某个有效状态。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>契约违反需要先诊断错误类型，再选择可执行的恢复动作。</li>
+                <li>裁剪只适合可安全截断且不影响关键语义的情况，拒绝适合不可安全修复的情况，重生成适合可提示修正的情况。</li>
+                <li>版本绑定提供比较和回滚依据，使恢复能够回到某个有效状态。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设 PLAN 阶段要求 questions 数量为 1 到 5，模型输出 9 个 questions。系统不应只返回错误，而应提示 questions 数量为 9，允许范围是 1 到 5，请合并相似问题或删除次要问题，然后触发重生成；如果某个 reason 字段为 300 字符且限制为 256 字符，系统可提示截断非关键细节或重生成，但不能盲目截断包含关键判断的句子。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为所有越界都应直接拒绝。</li>
+                <li>认为自动裁剪总是安全。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>结构化文本扫描中的转义与上下文状态</td><td>依赖结构化文本扫描中的转义与上下文状态，因为扫描器若误判字符串边界，后续字段长度和数量检查就会失去可靠输入。</td></tr>
+                <tr><td>参考通道相位误差传播与通道可分离性</td><td>与参考通道相位误差传播与通道可分离性都强调条件变化后重新评估可恢复性，不能把单一越界或单一条件变化直接外推为整体不可用。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>在哪些情况下自动裁剪比要求模型重生成更安全、更节省资源？</li>
+                <li>版本绑定应记录哪些最小字段，才能让同一阶段的不同输出可以被比较和回滚？</li>
+                <li>当 questions 数量为 0 和数量为 9 时，错误提示、重试次数和人工介入策略应如何不同？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="reference-channel-phase-error-separability">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 物理 / 光学 / 天文</p>
+                <h3>参考通道相位误差传播与通道可分离性</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>参考通道相位误差传播与通道可分离性，讲的是双场干涉中参考恒星通道是否还能有效帮助目标行星通道。该主题来自 2026-12-15 的历史 open 问题，包括基线长度加倍但集光面积不变时长积分条件、观测波段从可见光变到红外时参考通道相位校正压力、参考恒星与目标行星角距较近时两个通道是否仍能有效分离；它不是当日新增物理模型或观测结论。双场干涉的基本想法是，参考恒星通常比目标行星亮，可以用它的信号测量相位扰动，再校正目标通道，使弱目标能进行更稳定积分。但参考通道不是万能校正器：基线变长会改变角分辨率和相位敏感度，波段变长会改变波长相关相位误差和探测器条件，角距变小会让参考星和目标在信号中更靠近，导致通道混叠。判断可分离性要看角分辨率、信噪比、残余星光、相位校正残差和积分时间等条件组合，而不是只看某一个参数是否变好。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>参考恒星通道用于测量相位扰动，并帮助目标通道进行更稳定积分。</li>
+                <li>基线、波段和角距变化会改变角分辨率、波长相关相位误差和通道混叠风险。</li>
+                <li>判断可分离性必须绑定具体条件组合，避免单一参数外推。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>如果参考星与目标角距为 50 毫角秒，系统角分辨率为 10 毫角秒，两个通道分离较容易；如果角距降到 8 毫角秒，接近角分辨率极限，参考通道和目标通道可能发生混叠，此时即使参考星很亮，也可能无法提供干净相位校正，系统需要限制积分时间、调整指向或改变波段，而不是继续假设校正有效。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为基线越长、波段越方便或参考星越亮，目标探测就一定更容易。</li>
+                <li>认为某个条件改善可以替代其他条件。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>受控输出约束违反的恢复策略</td><td>可以和受控输出约束违反的恢复策略相互参照，因为两者都要求先确认当前条件是否满足边界，再决定继续、降级或拒绝。</td></tr>
+                <tr><td>结构化文本扫描中的转义与上下文状态</td><td>也呼应结构化文本扫描中的转义与上下文状态，因为它们都强调先固定上下文或条件变量，再判断局部信号是否代表真实结构变化。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>基线长度加倍但集光面积不变时，长积分条件会受到相位校正压力、灵敏度还是角分辨率的限制？</li>
+                <li>观测波段从可见光变到红外时，参考通道相位校正压力会因为波长、大气扰动还是探测器噪声而显著变化？</li>
+                <li>当参考恒星与目标角距接近角分辨率极限时，应设计哪些判据来判断两个通道仍可有效分离？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念看似分属文本解析、大语言模型输出控制和天文光学，但共同点是都在处理边界条件：扫描器要知道自己处于字符串内还是字符串外，受控输出要知道字段是否越界，双场干涉要知道参考通道是否还能与目标通道分离。它们的共同方法是：先识别关键状态或条件变量，再判断该状态是否被破坏，最后选择可解释的恢复动作。这样可以把复杂问题拆成可检查的小步骤，而不是直接给出失败或成功结论。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先固定上下文，再判断越界，再决定恢复或拒绝。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果 JSON 字符串中出现未转义控制字符，扫描器应该直接报解析错误，还是先做最小修复并记录告警？</li>
+            <li>在哪些情况下自动裁剪比要求模型重生成更安全、更节省资源？</li>
+            <li>当参考恒星与目标角距接近角分辨率极限时，应设计哪些判据来判断两个通道仍可有效分离？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
