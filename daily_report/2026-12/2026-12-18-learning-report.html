@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-18 学习笔记日报</title>
+    <meta name="description" content="今日围绕版本身份判定、动态预算消耗归属与跨版本消耗审计，建立可追溯、可拒绝、可解释的版本与预算边界。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261218-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-18</p>
+        <h1>版本身份、预算归属与跨版本审计</h1>
+        <p>今天不把无新增变化当作新概念来源，而是围绕版本身份、预算消耗归属和跨版本审计形成一条可迁移原理链。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>版本身份、预算归属与跨版本审计</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>内容哈希冲突下的版本身份判定</strong>
+                <small>先固定版本身份和审计字段，再判断内…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>动态预算下的消耗归属与门控…</strong>
+                <small>消耗算在发生时的预算版本下，而不是…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>预算参数版本适用性与跨版本…</strong>
+                <small>历史消耗要能回答：发生在哪个版本…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同回答一个工程问题：当系统状态会变化、证据会冲突、参数会调整时，如何避免把不同时间、不同版本、不同条件下的事实混在一起。内容哈希冲突下的版本身份判定解决“这是哪个版本”的问题，动态预算下的消耗归属与门控条件组合解决“这笔消耗算在哪里、哪些条件允许调用”的问题，预算参数版本适用性与跨版本消耗审计则解决“如何证明这笔消耗确实属于某个预算版本”的问题。它们的共同底层理念是：判断不能只看当前值、文件名、文件大小或单一总开关，而要看身份字段、上下文版本、审计记录和边界校验。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["版本身份、预算归属与跨版本审计"])
+  concept1["内容哈希冲突下的版本身份判定"]
+  hub --&gt; concept1
+  concept2["动态预算下的消耗归属与门控条件组合"]
+  hub --&gt; concept2
+  concept3["预算参数版本适用性与跨版本消耗审计"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  related1["输入修订历史中的有效快照选择"]
+  concept1 --&gt; related1
+  related2["受控输出恢复"]
+  concept1 --&gt; related2
+  concept2 --&gt; concept1
+  related3["受控输出约束恢复"]
+  concept2 --&gt; related3
+  related4["来源配额计算与状态门控"]
+  concept2 --&gt; related4
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  concept3 --&gt; related1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3,related4 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="content-hash-conflict-version-identity">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据完整性 / 版本控制</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>内容哈希冲突下的版本身份判定</h3>
+              <p>Version Identity Under Content Hash Conflict</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">先固定版本身份和审计字段，再判断内容是否可接受。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>版本身份不能只按时间、文件名或文件大小判断。</li>
+                <li>bytes 相同但 sha256 不同应视为身份冲突，不能默认同一内容。</li>
+                <li>最新 revision 无效时回退到有效快照，并保留无效记录作为审计线索。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="content-hash-conflict-version-identity" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="dynamic-budget-consumption-attribution-gating">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>动态预算下的消耗归属与门控条件组合</h3>
+              <p>Dynamic Budget Consumption Attribution and Gating</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">消耗算在发生时的预算版本下，而不是当前预算版本下。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>历史消耗应绑定到产生时的预算版本，而不是用最新预算重新解释。</li>
+                <li>调用前需要组合多个门控条件，不能用单一总开关代替策略、环境变量等条件。</li>
+                <li>权重为 0 也不等于无限使用，仍要检查资源键、整数、非负和未知键。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="dynamic-budget-consumption-attribution-gating" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="budget-version-applicability-cross-version-audit">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据完整性 / 资源预算</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>预算参数版本适用性与跨版本消耗审计</h3>
+              <p>Budget Version Applicability and Cross-Version Consumption Audit</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">历史消耗要能回答：发生在哪个版本、当时是否允许、后来变化后是否仍可解释。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>系统不仅要记录消耗了多少，还要记录这笔消耗适用哪个版本的预算参数。</li>
+                <li>预算版本可用 version_id、参数摘要、生效时间、门控结果和校验状态固定。</li>
+                <li>版本后来无效时，历史消耗不悄悄改写，而应保留为适用版本 invalid 的审计状态。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="budget-version-applicability-cross-version-audit" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="content-hash-conflict-version-identity">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据完整性 / 版本控制</p>
+                <h3>内容哈希冲突下的版本身份判定</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>可以把版本想象成一个人的身份。名字可能重名，照片可能相似，真正可靠的是身份证号、指纹和出入境记录。软件版本也一样：revision 像编号，bytes 像实际内容，sha256 像内容指纹，immutable_pre_post 像“这段记录前后不可改”的印章。当最新 revision 被标记无效，系统不能简单删除它，而要回退到上一个有效快照，同时保留无效记录作为审计线索。当两个版本 bytes 相同但 sha256 不同时，不能只说它们大小一样就是同一内容，因为哈希输入边界、编码方式、元数据或校验对象可能不同；历史 open 问题要求系统给出明确裁决规则，而不是默认相同。判定顺序可以理解为：先检查版本是否有效，再检查审计字段是否完整，再比较内容指纹，若冲突则拒绝“同一内容”的结论，并选择满足规则的有效快照。这样做不是追求绝对唯一，而是让版本事实可追溯、可拒绝、可审计。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>先检查版本是否有效，再检查审计字段是否完整。</li>
+                <li>再比较内容指纹；bytes 相同但 sha256 不同应视为身份冲突。</li>
+                <li>冲突时不默认同一内容，选择满足规则的有效快照并保留审计记录。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>系统里有 v1：bytes 为 100，sha256 为 A；v2：bytes 为 100，sha256 为 B；v3：标记 invalid。规则要求 immutable_pre_post 为真时保留前后状态。系统不能因为 v1 和 v2 的 bytes 长度相同就认为内容相同，也不能直接采用 v3。正确做法是记录 v3 invalid 的原因，比较 v1 与 v2 的哈希冲突，选择审计字段完整且最近有效的快照，并输出冲突日志：bytes_equal=true, sha256_equal=false, identity_conflict=true。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为文件大小相同、名称相同或时间较新就代表同一版本或正确版本。</li>
+                <li>认为哈希冲突可以靠人工感觉解决，或者回退就是删除坏版本而不是保留审计链。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>动态预算下的消耗归属与门控条件组合</td><td>为消耗归属提供基础，因为一笔消耗必须知道它发生在哪个预算版本下，才能判断是否合法。</td></tr>
+                <tr><td>输入修订历史中的有效快照选择</td><td>都是要决定当前应该以哪个历史状态作为后续判断基准。</td></tr>
+                <tr><td>受控输出恢复</td><td>提醒受控输出恢复不能只重试一次，而要记录哪次输出属于哪个约束版本和哪个证据边界。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 sha256 算法升级或输入编码变化时，系统应如何迁移旧版本身份而不破坏审计链？</li>
+                <li>当 bytes 相同但 sha256 不同时，哪些字段可以证明冲突来自编码、元数据或哈希边界，而不是内容本身？</li>
+                <li>当最新 revision 无效且上一个有效快照缺少部分审计字段时，系统应拒绝、降级还是要求人工确认？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="dynamic-budget-consumption-attribution-gating">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>动态预算下的消耗归属与门控条件组合</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>预算可以理解为一次调用或一次操作的资源额度，比如 token、费用、次数或存储。静态预算像固定门票，进场前检查一次就够了；动态预算更像账户余额，可能在操作过程中被调整。关键问题是：已经产生的消耗，应该按旧预算还是新预算判断？合理做法是把消耗绑定到它产生时的预算版本，而不是用最新预算重新解释。比如调用开始时预算为 1000，已消耗 400，随后预算被改为 600；这 400 不应自动变成“超出新预算”，也不应悄悄回滚，而应标记为“在旧预算版本下已发生”。门控条件组合则是调用前检查多个条件：策略 B、B+、E、环境变量开关可能分别表达不同含义，单一总开关容易把“允许进入”和“允许使用某类资源”混在一起。权重为 0 也不等于无限使用，因为系统仍要检查资源键是否存在、权重是否为整数、是否非负、是否出现未知键；这些检查防止配置错误被当成免费资源。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>消耗记录应绑定产生时的预算版本，而不是用最新预算重算历史。</li>
+                <li>门控条件应组合判断策略、环境变量和资源约束，而不是单一总开关。</li>
+                <li>权重为 0 仍要完成键集合、整数、非负和未知键检查。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>Agent 调用前预算为 token_limit=1000，tariff={a:2,b:3}，策略 B 开启、环境变量 E 关闭。调用中消耗 400 token，随后 token_limit 改为 600。系统记录 consumption_record：budget_version=old, consumed=400, status=legal_under_old, not_recomputed_under_new。后续消耗按新预算 600 判断。若 tariff 中 a 的权重变为 0，系统仍检查 a 是否在允许键集合中、是否为整数、是否非负、是否出现未知键，而不是直接认为 a 可无限使用。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>用当前预算重算历史消耗，把旧预算下合法消耗误判为新预算下越界。</li>
+                <li>把一个总开关当成所有策略条件，或者认为权重为 0 的资源可以跳过键集合、整数范围和非负性检查。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内容哈希冲突下的版本身份判定</td><td>消耗记录需要知道预算参数属于哪个不可变版本。</td></tr>
+                <tr><td>受控输出约束恢复</td><td>都是把越界或不允许的操作变成可诊断、可记录、可重试的状态。</td></tr>
+                <tr><td>来源配额计算与状态门控</td><td>把来源配额从“是否还能继续”扩展到“消耗算在哪个预算版本下”。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当预算参数在调用过程中变化时，系统应如何决定历史消耗保留、回滚还是标记为超出新预算？</li>
+                <li>多个门控开关同时存在时，策略 B、B+、E 和环境变量开关应如何定义优先级、组合语义和失败错误码？</li>
+                <li>当某个资源权重为 0 时，系统应记录哪些最小字段来证明它不是无限使用，而是配置合法但成本为零？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="budget-version-applicability-cross-version-audit">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据完整性 / 资源预算</p>
+                <h3>预算参数版本适用性与跨版本消耗审计</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这里基于当日材料可确认的是，当天两个复习概念之间存在互关：预算参数变化后的消耗归属需要知道消耗属于哪个预算版本，版本身份与审计字段可以帮助判断版本适用性。因此第三个概念不是声称已有实现，而是把这两个线索合并成一个可复习的原理：系统不仅要记录“消耗了多少”，还要记录“这笔消耗适用哪个版本的预算参数”。预算参数版本适用性可以类比为合同版本。下单时价格 100，付款后店铺改价 80，订单不能自动改成 80；订单应记录下单时适用的价格版本。软件系统中，预算版本可以用 version_id、参数摘要、生效时间、门控结果和校验状态固定。若某预算版本后来被标记无效，历史消耗也不应被悄悄改写，而应保留为“适用版本 invalid”的审计状态，再由规则决定是拒绝、降级还是人工确认。最小审计字段不需要堆满所有信息，但要足以回答三个问题：消耗发生在哪个版本下？当时的门控是否允许？如果版本后来变化，这笔消耗是否仍能被解释？</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>消耗审计必须绑定预算版本，而不是只记录最终预算值。</li>
+                <li>预算版本身份需要 version_id、参数摘要、门控结果等可验证字段。</li>
+                <li>版本无效时保留审计状态，由规则决定拒绝、降级或人工确认。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>预算 v1 的参数为 limit=1000, tariff={a:2}，预算 v2 的参数为 limit=600, tariff={a:1}。消耗 c1 发生在 v1 下，金额或 token 为 400；消耗 c2 发生在 v2 下，金额为 300。审计记录应包含 c1.applicable_budget_version=v1, c1.params_digest=hash(v1), c1.gate_result=allowed；c2.applicable_budget_version=v2, c2.params_digest=hash(v2), c2.gate_result=allowed。若 v2 后来被标记 invalid，c2 不直接改成 v1，而是标记为 applicable_version_invalid，等待审计规则处理。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为当前参数值可以覆盖历史事实，或者只记录最终预算就能解释历史消耗。</li>
+                <li>以为版本 ID 只是一个时间戳，不需要参数摘要和门控结果，导致版本身份无法被独立验证。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内容哈希冲突下的版本身份判定</td><td>预算版本本身也需要用内容摘要和审计字段固定身份。</td></tr>
+                <tr><td>动态预算下的消耗归属与门控条件组合</td><td>没有版本适用性记录，消耗归属就无法被证明。</td></tr>
+                <tr><td>输入修订历史中的有效快照选择</td><td>都是要让后续判断绑定到一个明确的历史状态，而不是当前可变状态。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当预算版本被标记无效时，已经发生的消耗应保留、回滚、标记 unknown 还是触发人工确认？</li>
+                <li>预算参数版本适用性的最小审计字段应包含哪些内容，才能既支持审计又避免记录过度？</li>
+                <li>当预算参数摘要变化但业务语义不变时，系统应如何判断它是同一版本的配置修订还是新的预算版本？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同回答一个工程问题：当系统状态会变化、证据会冲突、参数会调整时，如何避免把不同时间、不同版本、不同条件下的事实混在一起。内容哈希冲突下的版本身份判定解决“这是哪个版本”的问题，动态预算下的消耗归属与门控条件组合解决“这笔消耗算在哪里、哪些条件允许调用”的问题，预算参数版本适用性与跨版本消耗审计则解决“如何证明这笔消耗确实属于某个预算版本”的问题。它们的共同底层理念是：判断不能只看当前值、文件名、文件大小或单一总开关，而要看身份字段、上下文版本、审计记录和边界校验。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">判断不能只看当前值、文件名、文件大小或单一总开关，而要看身份字段、上下文版本、审计记录和边界校验。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>当 bytes 相同但 sha256 不同时，哪些字段可以证明冲突来自编码、元数据或哈希边界，而不是内容本身？</li>
+            <li>多个门控开关同时存在时，策略 B、B+、E 和环境变量开关应如何定义优先级、组合语义和失败错误码？</li>
+            <li>当预算版本被标记无效时，已经发生的消耗应保留、回滚、标记 unknown 还是触发人工确认？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
