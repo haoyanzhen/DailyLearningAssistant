@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-19 学习笔记日报</title>
+    <meta name="description" content="今日围绕输入解析、约束审计与受控生成重试，讲清状态边界、错误分级和版本化恢复如何形成可追溯闭环。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261219-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-19</p>
+        <h1>2026-12-19 学习笔记日报</h1>
+        <p>今天从结构化文本解析、约束审计与受控生成重试出发，理解状态、边界、错误分级和版本化记录如何把失败变成可诊断问题。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>输入解析、约束审计与受控生成重试的…</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>词法上下文状态机中的转义边…</strong>
+                <small>先判断当前状态，再决定字符含义和错…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>约束边界与审计线索（解析与…</strong>
+                <small>允许、拒绝、修复或重试，都要留下可…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>受控生成输出的可修复性判定…</strong>
+                <small>越界输出不能只裁剪或重生成，要先判…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念形成从输入到输出再到审计的闭环。词法上下文状态机处理输入侧，在字符串、注释、转义和 anchor/alias 等上下文中判断字符含义，并把错误分为词法、结构和语义/预算层级；约束边界与审计线索提供中间层，规定什么状态允许继续、什么状态必须拒绝，并要求记录足够字段以便事后归因；受控生成输出的可修复性判定与版本化重试处理输出侧，判断能否局部修复、是否需要重生成、何时人工介入，并用版本绑定支持比较和回滚。它们的共同点不是具体语法或模型技巧，而是工程判断：先维护状态，再判断边界，再决定恢复路径，最后留下审计线索。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["输入解析、约束审计与受控生成重试的可追溯闭环"])
+  concept1["词法上下文状态机中的转义边界与错误分级"]
+  hub --&gt; concept1
+  concept2["约束边界与审计线索（解析与生成中的共同基础）"]
+  hub --&gt; concept2
+  concept3["受控生成输出的可修复性判定与版本化重试"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["输入解析、约束审计与受控生成重试的可追溯闭环"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="lexical-escape-boundary-error-grading">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>词法上下文状态机中的转义边界与错误分级</h3>
+              <p>Lexical Context State Machine: Escape Boundaries and Error Grading</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">先判断当前状态，再决定字符含义和错误级别。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>字符是否合法取决于当前词法状态，而不是单个字符本身。</li>
+                <li>转义边界要区分引号内、引号外、注释和反斜杠后的不同含义。</li>
+                <li>错误分级要区分词法错误、结构错误和语义/预算错误，并匹配不同处理路径。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="lexical-escape-boundary-error-grading" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="constraint-boundary-audit-trail">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>约束边界与审计线索（解析与生成中的共同基础）</h3>
+              <p>Constraint Boundaries and Audit Trails</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">允许、拒绝、修复或重试，都要留下可比较的证据。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>约束边界回答当前状态是否允许继续，例如数量、长度、schema 或阶段约束。</li>
+                <li>审计线索回答为什么允许或拒绝，并保留可复现的最小字段。</li>
+                <li>审计字段要与约束边界一起设计，避免只记录最终成功或失败标志。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="constraint-boundary-audit-trail" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="controlled-generation-repair-versioned-retry">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>受控生成输出的可修复性判定与版本化重试</h3>
+              <p>Repairability Judgment and Versioned Retry for Controlled Generation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">越界输出不能只裁剪或重生成，要先判断可修复性，再留下版本证据。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>受控生成要求输出满足数量、长度、schema、引用或阶段约束。</li>
+                <li>可修复性判定先区分局部可修与整体不可信，避免一律裁剪或一律重生成。</li>
+                <li>版本化重试要绑定提示词、模型、约束、输入快照、输出摘要和重试原因。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="controlled-generation-repair-versioned-retry" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="lexical-escape-boundary-error-grading">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程</p>
+                <h3>词法上下文状态机中的转义边界与错误分级</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>解析器需要知道自己当前是在引号内、引号外、注释里，还是刚遇到反斜杠。同一个字符在不同状态下含义不同：引号外的冒号可能是分隔符，引号内的冒号只是普通文字；反斜杠后面的字符可能表示换行、引号或转义本身。词法上下文状态机把这些状态显式记下来，避免把合法转义误判为错误，也避免把未转义控制字符当成普通内容。错误分级进一步区分词法错误、结构错误和语义或预算错误；先分级再处理，才能决定拒绝、最小修复并告警，还是升级到人工。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>状态优先：先确定当前词法上下文，再解释字符和 token。</li>
+                <li>边界明确：转义、引号、注释和未完成结构都有进入、保持和退出条件。</li>
+                <li>分级处理：词法、结构、语义/预算错误对应不同恢复路径和审计记录。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>JSON 字符串中 A 反斜杠 n B 的 反斜杠 n 是合法转义；若引号内出现真实换行，则属于词法错误，可拒绝或按策略最小修复并记录 warning、位置、修复前片段和解析器版本。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>看到特殊字符就报错，或看到反斜杠就一定转义。</li>
+                <li>发现小问题就整体拒绝，忽略不同错误级别可以有不同的处理路径。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>约束边界与审计线索（解析与生成中的共同基础）</td><td>提供输入侧错误分类，使系统知道失败来自字符、token 还是未完成结构，并把解析状态和错误级别写入可追溯字段。</td></tr>
+                <tr><td>受控生成输出的可修复性判定与版本化重试</td><td>共享同一工程思想：先判断状态是否可恢复，再决定拒绝、修复或升级。</td></tr>
+                <tr><td>输入解析、约束审计与受控生成重试的可追溯闭环</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 JSON 字符串中出现未转义控制字符，扫描器应该直接报解析错误，还是先做最小修复并记录告警？</li>
+                <li>TOML token 正则边界测试应如何覆盖引号、注释、空白和反斜杠转义，才能确认扫描器没有把 token 切错？</li>
+                <li>YAML alias 指向未完成 anchor 时，如何根据解析状态区分解析错误、结构错误和预算错误？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="constraint-boundary-audit-trail">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>约束边界与审计线索（解析与生成中的共同基础）</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>约束边界回答当前状态是否允许继续，例如解析器处于字符串内时遇到未转义控制字符可能不允许继续，生成器要求 questions 数量为 1 到 5 时输出 0 条就不允许进入下一阶段。审计线索回答为什么允许或拒绝，以后能不能复现；它要求记录最小但足够的字段，例如阶段、输入版本、解析器或提示词版本、约束版本、实际值、错误级别、处理动作和时间。这里把它单独讲，是为了说明输入解析和输出重试都需要同一套可追溯基础。没有审计线索，系统只能知道失败，却不知道失败来自内容、状态、版本还是策略。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>边界先行：先判断当前状态是否满足约束，再决定是否进入下一阶段。</li>
+                <li>证据最小化：记录阶段、版本、实际值、错误级别、动作和时间，足以归因和复现。</li>
+                <li>可比较性：不同输出、重试或修复必须绑定同一约束和版本，才能判断是否有效。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>系统要求 questions 数量为 1 到 5，模型输出 0 条时约束边界判定拒绝；审计线索记录 stage、expected_count、actual_count、prompt_version、model_version、action、error_level，后续重试输出 3 条时可比较是否来自同一约束版本。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把审计日志当成事后补写的备注。</li>
+                <li>只记录最终结果，不记录状态迁移和版本，导致无法区分内容错误、版本变化、预算变化或策略门控。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>词法上下文状态机中的转义边界与错误分级</td><td>是其在记录层面的延伸，要求把解析状态和错误级别写入可追溯字段。</td></tr>
+                <tr><td>受控生成输出的可修复性判定与版本化重试</td><td>是其基础，没有版本绑定和审计字段就无法比较重试结果或安全回滚。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>约束边界与审计线索的最小字段应包含哪些，才能同时支持解析错误归因和生成重试回滚？</li>
+                <li>当审计字段之间冲突时，应优先相信内容哈希、解析器版本、预算版本还是人工标记？</li>
+                <li>如何设计错误码，使词法错误、结构错误和语义/预算错误不会在日志中被混为一类？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="controlled-generation-repair-versioned-retry">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 计算机科学</p>
+                <h3>受控生成输出的可修复性判定与版本化重试</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>受控生成不是让模型自由发挥，而是要求输出满足数量、长度、schema、引用或阶段约束。当输出越界时，系统不能一律重生成，也不能一律裁剪。可修复性判定先问：这个错误是局部可修的，还是整体不可信？字段格式小错可能可以修复；数量从 3 变成 9 时，如果前 3 条完整且语义稳定，可能可以保留，但如果 9 条是同一主题的不同展开，直接裁剪会改变原意，就需要重生成。版本化重试要求每次重试都绑定提示词版本、模型版本、约束版本、输入快照版本、输出摘要和重试原因，使不同输出可以比较，失败结果可以隔离，必要时可以回滚到上一版。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>约束检查：先确认输出是否满足数量、长度、schema、引用或阶段约束。</li>
+                <li>可修复性判断：局部格式错误可修复，语义或结构整体越界应重生成或人工介入。</li>
+                <li>版本绑定：重试必须记录提示词、模型、约束、输入快照、输出摘要和原因，支持比较、隔离和回滚。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>阶段要求 questions 数量为 1 到 5，第 1 次输出 9 条且不可安全裁剪时，系统触发版本化重试，记录 original_count、action、prompt_version、model_version、constraint_version、output_hash；第 2 次输出 4 条并通过 schema 校验后保留，并隔离失败结果。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>数量不对就自动裁剪，可能破坏语义完整性。</li>
+                <li>一律重生成或不记录版本，导致浪费成本且无法判断新输出是否来自同一约束和输入。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>约束边界与审计线索（解析与生成中的共同基础）</td><td>依赖它判断局部修复是否满足约束，并记录重试版本和审计字段。</td></tr>
+                <tr><td>词法上下文状态机中的转义边界与错误分级</td><td>形成输入侧和输出侧的对称：输入侧判断文本能否继续解析，输出侧判断模型结果能否继续消费。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>在哪些情况下自动裁剪比要求模型重生成更安全、更节省资源？</li>
+                <li>当 questions 数量为 0 和数量为 9 时，错误提示、重试次数和人工介入策略应如何不同？</li>
+                <li>版本绑定应记录哪些最小字段，才能让同一阶段的不同输出可以被比较和回滚？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念形成从输入到输出再到审计的闭环。词法上下文状态机处理输入侧，在字符串、注释、转义和 anchor/alias 等上下文中判断字符含义，并把错误分为词法、结构和语义/预算层级；约束边界与审计线索提供中间层，规定什么状态允许继续、什么状态必须拒绝，并要求记录足够字段以便事后归因；受控生成输出的可修复性判定与版本化重试处理输出侧，判断能否局部修复、是否需要重生成、何时人工介入，并用版本绑定支持比较和回滚。它们的共同点不是具体语法或模型技巧，而是工程判断：先维护状态，再判断边界，再决定恢复路径，最后留下审计线索。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先维护状态，再判断边界，再决定恢复路径，最后留下审计线索。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如何设计 JSON、TOML、YAML 的词法状态对照表，覆盖字符串、转义、注释和 anchor/alias 未完成状态？</li>
+            <li>约束边界与审计线索的最小字段应包含哪些，才能同时支持解析错误归因和生成重试回滚？</li>
+            <li>当受控生成数量越界时，如何判断局部修复、重生成或人工介入，并记录版本化重试证据？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
