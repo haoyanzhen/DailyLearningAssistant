@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-20 学习笔记日报</title>
+    <meta name="description" content="今日围绕角度量纲对象语义、文本 span 唯一性约束和角度测量不确定度传递，说明表面表示如何变成可验证事实。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261220-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-20</p>
+        <h1>从表面表示到可验证事实</h1>
+        <p>2026-12-20 是无变更复习日，三个复习概念围绕角度测量与文本引用，说明数字、片段和误差怎样获得明确边界。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>表面表示如何变成可验证事实</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>角度量纲的对象语义边界</strong>
+                <small>同单位不等于同对象，角度数值必须绑…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>文本 span 的确定性规…</strong>
+                <small>规范化解决长得像不像，span 唯…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>角度测量的不确定度传递与报…</strong>
+                <small>换算中心值也要换算误差，组合误差要…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共享同一底层问题：表面表示必须映射到明确对象、固定版本和可靠误差。角度量纲先确认数字描述谁和什么几何关系；文本 span 用规范化与唯一标识确认引用指向哪段证据；不确定度传递则要求中心值、误差、独立性和运算关系一起进入报告。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["表面表示如何变成可验证事实"])
+  concept1["角度量纲的对象语义边界"]
+  hub --&gt; concept1
+  concept2["文本 span 的确定性规范化与唯一性约束"]
+  hub --&gt; concept2
+  concept3["角度测量的不确定度传递与报告防误读"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["表面表示如何变成可验证事实"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="angular-object-semantic-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">物理 / 数学 / 测量</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>角度量纲的对象语义边界</h3>
+              <p>Angular Dimension Object Semantics</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">同单位不等于同对象，角度数值必须绑定几何含义。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>角度量纲只回答转了多大，不回答谁相对于谁。</li>
+                <li>角距、角直径和位置残差即使单位相同，也不能互相替换。</li>
+                <li>可靠报告需要对象名称、量类型、单位和误差范围。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="angular-object-semantic-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="text-span-deterministic-normalization">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>文本 span 的确定性规范化与唯一性约束</h3>
+              <p>Text Span Deterministic Normalization</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">规范化解决长得像不像，span 唯一性解决到底指向哪一段。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>quote 与 excerpt 可能只差空格、标点、换行或 Unicode 表示。</li>
+                <li>规范化必须使用固定规则，把两者映射到同一表示后再判断可定位。</li>
+                <li>span 需要来源 ID、修订号、开始位置和结束位置共同形成唯一标识。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="text-span-deterministic-normalization" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="angular-uncertainty-propagation">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 物理 / 测量</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>角度测量的不确定度传递与报告防误读</h3>
+              <p>Angular Measurement Uncertainty Propagation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">换算中心值也要换算误差，组合误差要按规则合成。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>单位换算时，不确定度要和中心值按同一比例缩放。</li>
+                <li>独立测量相加或相减时，误差通常按平方和开方合成。</li>
+                <li>报告必须包含对象、单位、中心值和误差范围，避免虚假精度。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="angular-uncertainty-propagation" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="angular-object-semantic-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 物理 / 数学 / 测量</p>
+                <h3>角度量纲的对象语义边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>角度可以有单位，但单位本身不等于对象。1 度等于 60 角分，1 角分等于 60 角秒，1 角秒等于 1000 毫角秒；弧度制里 180 度等于 π 弧度。624 mas、0.624 arcsec 和约 3.03e-6 rad 可以是同一个角度大小的不同写法，但只有当它被绑定到明确对象和几何含义时，才成为可验证测量。比如 624 mas 可能是两个天体方向之间的角距，也可能是某个天体圆盘边缘之间的角直径，还可能是测量位置与预期位置之间的残差。三者虽然都带角度量纲，却不能互相替换。角度量纲回答的是转了多大，而测量事实还要回答谁相对于谁，是间距、大小还是偏差。天文学报告里如果只写 624 mas，读者可能误以为天体看起来有 624 mas 宽；如果写目标 A 与目标 B 的角距为 624 ± 8 mas，含义就清楚。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>单位换算只改变数值表示，不改变对象语义。</li>
+                <li>同一角度量纲可对应角距、角直径或位置残差，必须用对象字段区分。</li>
+                <li>缺少对象或量类型时，数字加单位仍可能产生误读。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>观测记录只写 624 mas 时，读者可能误以为某颗候选天体的角直径是 624 mas；更可靠的写法是目标 A 与目标 B 的角距为 624 ± 8 mas，或目标 B 的角直径为 2.97 ± 0.23 mas。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要单位相同就可以直接比较或替换。</li>
+                <li>认为角度数值越大天体一定越大，忽略距离和几何含义。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>文本 span 的确定性规范化与唯一性约束</td><td>都要求把表面符号映射到明确对象，避免同一个数字或同一段文字指向多个不同事实。</td></tr>
+                <tr><td>角度测量的不确定度传递与报告防误读</td><td>只有先确认 624 mas 是角距而不是角直径，才能正确讨论误差如何进入后续计算。</td></tr>
+                <tr><td>表面表示如何变成可验证事实</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果两个角度量纲相同但对象不同，怎样设计字段让程序自动拒绝误用？</li>
+                <li>角距、角直径和位置残差在坐标变换中分别扮演什么角色？</li>
+                <li>当报告缺少对象名称时，应该拒绝、告警还是要求人工补充？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="text-span-deterministic-normalization">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>文本 span 的确定性规范化与唯一性约束</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>当系统要求一条 claim 必须引用证据片段时，真正难的不是看起来像原句，而是能不能稳定地证明它来自同一段文本。quote 是模型给出的引用，excerpt 是可见证据片段。二者可能只差一个空格、标点、换行或 Unicode 表示。比如 excerpt 是结果 为 624 mas，quote 是结果为 624 mas，如果直接按原始字符匹配，就会失败；但如果不做规范化，又可能把不同句子误判成同一段。因此需要确定性规范化：先定义一套固定规则，例如统一空白、统一某些标点、统一 Unicode 形式，再把 quote 和 excerpt 都映射到同一表示，然后判断是否可定位。规范化之后还要有 span。span 是文本片段在固定来源版本中的起止位置，通常可以用来源 ID、修订号、开始位置和结束位置共同表示。唯一性约束要求同一条 claim 不要重复引用同一个 span，也不要用一段含糊的 quote 指向多个可能位置。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>引用检查不能只依赖肉眼相似，需要可重复的规范化规则。</li>
+                <li>可定位性依赖固定来源版本，而不是当前可变文本。</li>
+                <li>唯一性约束防止重复证据和歧义 span 进入后续判断。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>excerpt 中有角距为 624 mas 和残差为 624 mas 两句时，只引用 624 mas 会产生歧义；可靠做法是要求 source_id、revision、start、end 组成的 span，并拒绝或合并重复引用。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为看起来一样就可以通过引用检查。</li>
+                <li>认为唯一性只看内容，忽略来源版本和起止位置。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>角度量纲的对象语义边界</td><td>都处理表面表示与可验证事实之间的边界：文本 span 需要规范化映射，角度量需要单位和对象映射。</td></tr>
+                <tr><td>角度测量的不确定度传递与报告防误读</td><td>都依赖最小可验证字段：引用需要来源、版本和 span，测量需要对象、单位和误差范围。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>怎样选择规范化规则，使空格差异可通过但标点差异不被错误吞掉？</li>
+                <li>当 quote 在 excerpt 中出现多次时，怎样用 span 或锚点消除歧义？</li>
+                <li>quote 过长时怎样限制长度同时保留足够上下文，使本地检查仍可验证？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="angular-uncertainty-propagation">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 物理 / 测量</p>
+                <h3>角度测量的不确定度传递与报告防误读</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>角度测量不只是报一个中心值，还要报它有多可靠。单位换算时，不确定度要和中心值按同一比例缩放。例如 624 ± 8 mas 换算成角秒是 0.624 ± 0.008 arcsec；换算成弧度时，中心值和误差都乘以 1 arcsec 对应的弧度数。若只换算中心值而忘记换算误差，就会把不确定范围写错。组合测量中的不确定度传递更难。如果两个独立测量相加或相减，误差通常按平方和开方合成；如果相乘或相除，相对误差通常按平方和开方合成。以角距 d = 624 ± 8 mas 和另一个独立角度 x = 100 ± 5 mas 为例，差值 Δ = d - x = 524 mas，其不确定度约为 sqrt(8^2 + 5^2) = 9.43 mas，报告时可写成 524 ± 9 mas。测量报告像给数值贴标签：没有对象、单位和误差范围的数字，只是一个可能值，不是可验证事实。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>不确定度是测量结果的组成部分，不能只随中心值单独处理。</li>
+                <li>误差传递依赖运算类型和测量独立性，不能简单相加。</li>
+                <li>报告字段必须同时表达对象、量纲、中心值和误差边界。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>角距 d = 624 ± 8 mas 换算成 arcsec 是 0.624 ± 0.008 arcsec；若再与独立角度 x = 100 ± 5 mas 求差，Δ = 524 mas，不确定度约为 sqrt(8^2 + 5^2) = 9.43 mas，可报告为 524 ± 9 mas。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为单位换算只改中心值，不改误差。</li>
+                <li>认为 ± 后面的数字是最大错误，而不是统计意义上的不确定度。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>角度量纲的对象语义边界</td><td>建立在对象语义边界之上：只有先确认 624 mas 是角距，才能正确传递它的误差。</td></tr>
+                <tr><td>文本 span 的确定性规范化与唯一性约束</td><td>都要求最小可验证表示：测量结果必须带对象、单位和误差，引用必须带来源、版本和 span。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当两个角度测量相关而非独立时，不确定度传递公式应如何加入协方差？</li>
+                <li>怎样决定不确定度保留几位有效数字，并让中心值与误差对齐？</li>
+                <li>在自动报告中，怎样用字段约束防止把角距误标为角直径？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共享同一底层问题：表面表示必须映射到明确对象、固定版本和可靠误差。角度量纲先确认数字描述谁和什么几何关系；文本 span 用规范化与唯一标识确认引用指向哪段证据；不确定度传递则要求中心值、误差、独立性和运算关系一起进入报告。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">可验证性不来自更长描述，而来自明确边界。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>怎样设计字段让程序自动拒绝同量纲但对象不同的角度误用？</li>
+            <li>怎样选择规范化规则，使空格差异可通过但标点差异不被错误吞掉？</li>
+            <li>当两个角度测量相关而非独立时，不确定度传递公式应如何加入协方差？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
