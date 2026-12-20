@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-21 学习笔记日报</title>
+    <meta name="description" content="今日复习版本身份冲突、内容哈希迁移与预算版本适用性，强调最小审计字段、旧新映射和消耗绑定发生版本。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261221-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-21</p>
+        <h1>2026-12-21 学习笔记日报</h1>
+        <p>今天是无变更复习日，页面不提炼当日新增概念，而是围绕历史 open 问题深化可审计身份、版本冲突与消耗归属。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>无变更复习日：可审计身份与版本边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>版本身份冲突中的最小审计字…</strong>
+                <small>最新值可能无效，缺字段时要保留旧证…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>内容哈希身份迁移中的算法版…</strong>
+                <small>哈希不同不等于内容被篡改，可能是算…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>预算参数版本适用性中的语义…</strong>
+                <small>消耗必须绑定发生时的预算版本，参数…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同处理同一个工程问题：当输入边界、参数边界或规则边界变化时，系统如何保持可审计身份，而不是用当前状态悄悄重写历史。最小审计字段与失败状态裁决提供通用裁决框架；内容哈希身份迁移把该框架用于内容指纹；预算参数版本适用性把该框架用于资源消耗和策略门控。哈希身份需要算法版本、编码规范和规范化输入来证明内容身份没有断裂；预算消耗需要预算版本、参数摘要和门控结果来证明消耗归属没有错配；两者在失败时都应收敛到拒绝、降级、unknown 或人工确认等可审计状态。今天不声称任何仓库已经实现这些机制，所有机制均来自历史 open 问题线索，缺少当日 diff 的部分保持待确认。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["无变更复习日：可审计身份与版本边界"])
+  concept1["版本身份冲突中的最小审计字段与失败状态裁决"]
+  hub --&gt; concept1
+  concept2["内容哈希身份迁移中的算法版本与编码规范化"]
+  hub --&gt; concept2
+  concept3["预算参数版本适用性中的语义不变与消耗归属"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["无变更复习日：可审计身份与版本边界"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="minimal-audit-fields-failure-state-adjudication">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据完整性 / 版本控制 / 状态机</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>版本身份冲突中的最小审计字段与失败状态裁决</h3>
+              <p>Minimal Audit Fields and Failure-State Adjudication</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">最新值可能无效，缺字段时要保留旧证据和失败状态。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>版本身份不能只看最新 revision，要同时检查 bytes、sha256、有效性和审计字段。</li>
+                <li>最新 revision 无效时不能假装成功，也不能随意删除旧快照。</li>
+                <li>失败要裁决为拒绝、降级、unknown 或人工确认，并保留可审计证据。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="minimal-audit-fields-failure-state-adjudication" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="content-hash-identity-migration-algorithm-encoding-normalization">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 数据完整性 / 版本控制 / 计算机科学</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>内容哈希身份迁移中的算法版本与编码规范化</h3>
+              <p>Content Hash Identity Migration with Algorithm Version and Encoding Normalization</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">哈希不同不等于内容被篡改，可能是算法、编码或规范化边界变了。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>内容哈希不只由看起来的内容决定，还由算法版本、输入编码、规范化边界和元数据决定。</li>
+                <li>sha256 升级、UTF-8 与 UTF-16 编码变化、换行符规范化、字段边界变化都可能让同一业务内容产生不同哈希。</li>
+                <li>迁移要记录旧算法、新算法、规范化输入、旧新身份映射和审计链。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="content-hash-identity-migration-algorithm-encoding-normalization" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="budget-parameter-version-applicability-semantics-consumption-attribution">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>预算参数版本适用性中的语义不变与消耗归属</h3>
+              <p>Budget Parameter Version Applicability and Consumption Attribution</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">消耗必须绑定发生时的预算版本，参数摘要变化不等于历史消耗自动改写。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>预算参数是带版本适用性的策略对象，不是单个数字。</li>
+                <li>LLM 调用发生时，消耗应绑定当时有效的预算版本，不能用当前参数重写历史。</li>
+                <li>参数摘要变化但业务语义不变时，要判断是同一版本配置修订还是新预算版本。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="budget-parameter-version-applicability-semantics-consumption-attribution" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="minimal-audit-fields-failure-state-adjudication">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据完整性 / 版本控制 / 状态机</p>
+                <h3>版本身份冲突中的最小审计字段与失败状态裁决</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>当系统用 revision、bytes、sha256、参数摘要等字段确认这是哪一个版本时，不能只看一个值。最小审计字段要能回答：谁产生、何时产生、基于什么输入、当前是否有效、失败时处于什么状态。若最新 revision 无效，上一个快照缺字段，不能直接假装成功，也不能随意删除，而要裁决为拒绝、降级、unknown 或人工确认。该讲由 2026-12-18 历史 open 问题引出，是对版本身份判定的深化，不是当日新增提交，也没有 diff 支撑具体实现。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>版本身份由多个字段共同决定：产生者、时间、输入、有效性、失败状态。</li>
+                <li>最新值只是候选，不是最终有效身份；无效最新值需要触发冲突裁决。</li>
+                <li>旧快照缺字段时只能作为降级证据，并标记 incomplete，避免被误认为完整有效。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>系统保存 revision=r10、bytes=128、sha256=abc，但 r10 被标记 invalid，r9 缺 sha256。裁决：不能返回 r10；r9 可作为降级只读证据但标记 incomplete；同时记录 conflict_reason=missing_sha256、decision=manual_confirm，避免后续误认为 r9 完整有效。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为只要最新值存在就能代表版本。</li>
+                <li>以为缺字段时可以删除旧快照或假装成功。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内容哈希身份迁移中的算法版本与编码规范化</td><td>共享同一基础：身份不只由内容决定，还要由算法版本、编码规范和有效性状态共同决定。</td></tr>
+                <tr><td>预算参数版本适用性中的语义不变与消耗归属</td><td>都要求失败时进入可审计状态，而不是把历史消耗或历史版本悄悄改成当前状态。</td></tr>
+                <tr><td>无变更复习日：可审计身份与版本边界</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当最新 revision 无效且上一个快照缺少 sha256 时，系统应返回拒绝、降级只读还是要求人工确认？</li>
+                <li>哪些最小审计字段能证明一次版本冲突不是内容被篡改，而是字段缺失或算法版本变化？</li>
+                <li>如何设计状态标记，使 unknown 不会在后续重试中被误认为 success 或 failure？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="content-hash-identity-migration-algorithm-encoding-normalization">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 数据完整性 / 版本控制 / 计算机科学</p>
+                <h3>内容哈希身份迁移中的算法版本与编码规范化</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>内容哈希像给文件发指纹，但指纹不是只由看起来的内容决定，还由哈希算法版本、输入编码、规范化边界和元数据共同决定。sha256 升级、UTF-8 与 UTF-16 编码变化、换行符规范化、字段边界变化，都可能让同一业务内容产生不同哈希。迁移时要记录旧算法、新算法、规范化输入、旧新身份映射和审计链。若 bytes 相同但 sha256 不同，先检查实际哈希输入是否相同：可能不是内容变了，而是编码、元数据或哈希边界变了。它来自 2026-12-18 历史 open 问题，并与 2026-12-15 内容寻址线索同源，未提供当日 diff，属于待确认复习线索。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>哈希输入是身份边界：编码、换行符、字段边界和元数据都会改变实际输入。</li>
+                <li>算法版本变化会改变同一输入对应的指纹，因此旧身份不能直接等同于新身份。</li>
+                <li>迁移需要可审计映射，保留旧验收证据，同时证明新旧身份对应关系。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>一份配置文本 bytes 相同，但旧系统按 UTF-8 计算 sha256，新系统先把 CRLF 规范化为 LF 再计算。两个哈希不同，但业务内容相同。系统应记录 encoding=utf8、line_ending_normalization=crlf_to_lf、old_hash、new_hash、mapping_status=verified，而不是报错内容被篡改。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把哈希不同直接当成内容被篡改。</li>
+                <li>忽略编码、元数据或哈希边界变化，只比较表面内容。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>版本身份冲突中的最小审计字段与失败状态裁决</td><td>哈希冲突需要算法版本、编码规范、规范化输入和映射状态来裁决。</td></tr>
+                <tr><td>预算参数版本适用性中的语义不变与消耗归属</td><td>都要区分底层规则变化与业务语义变化，避免把规则迁移误判为实质变更。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 sha256 算法升级时，如何为旧身份建立可审计的新身份映射而不丢失旧验收证据？</li>
+                <li>当 bytes 相同但 sha256 不同时，哪些字段可以证明冲突来自编码、元数据或哈希边界？</li>
+                <li>如何设计规范化输入，使同一业务内容在不同客户端上得到稳定哈希，同时保留原始 bytes 用于审计？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="budget-parameter-version-applicability-semantics-consumption-attribution">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>预算参数版本适用性中的语义不变与消耗归属</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>预算参数不是单个数字，而是带版本适用性的策略对象。一次 LLM 调用发生时，消耗应绑定当时有效的预算版本，而不是调用结束后用当前参数重写历史。参数摘要变化但业务语义不变时，要判断它是同一版本的配置修订，还是新的预算版本。若预算版本被标记无效，已发生消耗不能假装没发生，可以保留、回滚、标记 unknown 或人工确认。权重为 0 也要记录键集合和范围，证明是合法零成本，而不是无限使用。它来自 2026-12-18 和 2026-12-14 历史 open 问题，缺少当日 diff，属于待确认复习线索。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>消耗归属以发生时刻为准：调用发生时的预算版本、参数摘要和门控结果共同决定审计事实。</li>
+                <li>参数摘要变化不一定等于业务语义变化，需要区分配置修订与真实版本变化。</li>
+                <li>版本无效时不能删除历史消耗，而应进入保留、回滚、unknown 或人工确认等可审计状态。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>系统预算版本 v3 允许 100 token，调用 A 消耗 20 token。调用完成后 v3 被改成 v4 且 limit=50。审计时不能把 A 标为超出 v4；应记录 consumption_ref=v3、tariff_snapshot=hash(v3)、status=valid。若 v3 后来被标记 invalid，则 A 可保留为 historical_valid 或 unknown，并触发人工确认，而不是自动回滚。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为预算参数变了就自动适用于所有历史消耗。</li>
+                <li>以为参数摘要变化一定代表业务语义变化，或权重为 0 不需要记录键集合和范围。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>版本身份冲突中的最小审计字段与失败状态裁决</td><td>预算版本无效时，消耗状态也要进入保留、回滚、unknown 或人工确认的可审计状态。</td></tr>
+                <tr><td>内容哈希身份迁移中的算法版本与编码规范化</td><td>都处理边界变化：预算参数版本变化时不能重写历史消耗，哈希算法或编码变化时不能重写历史身份。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当预算参数摘要变化但业务语义不变时，如何判断它是同一版本的配置修订还是新的预算版本？</li>
+                <li>当预算版本被标记无效时，已发生消耗应保留、回滚、标记 unknown 还是触发人工确认？</li>
+                <li>权重为 0 的预算项需要记录哪些键集合和范围，才能证明它是合法零成本而不是无限使用？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同处理同一个工程问题：当输入边界、参数边界或规则边界变化时，系统如何保持可审计身份，而不是用当前状态悄悄重写历史。最小审计字段与失败状态裁决提供通用裁决框架；内容哈希身份迁移把该框架用于内容指纹；预算参数版本适用性把该框架用于资源消耗和策略门控。哈希身份需要算法版本、编码规范和规范化输入来证明内容身份没有断裂；预算消耗需要预算版本、参数摘要和门控结果来证明消耗归属没有错配；两者在失败时都应收敛到拒绝、降级、unknown 或人工确认等可审计状态。今天不声称任何仓库已经实现这些机制，所有机制均来自历史 open 问题线索，缺少当日 diff 的部分保持待确认。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">版本冲突不能只看最新值，要保留最小审计字段，并把失败状态明确标记为拒绝、降级、unknown 或人工确认。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>设计版本身份失败矩阵，比较 revision 无效、bytes 相同但 sha256 不同、审计字段缺失和多个快照并存时的最小字段、状态标记和错误码。</li>
+            <li>设计哈希迁移审计表，比较 sha256 升级、UTF-8 与 UTF-16 编码变化、CRLF 与 LF 规范化和元数据边界变化时的旧新映射、错误码和审计字段。</li>
+            <li>设计预算版本适用性审计矩阵，比较版本有效、版本无效、参数摘要缺失、消耗跨版本、门控结果缺失和权重为 0 时的允许性、错误码、日志字段和回退策略。</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
