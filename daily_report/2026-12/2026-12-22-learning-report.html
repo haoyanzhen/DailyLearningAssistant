@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-22 学习笔记日报</title>
+    <meta name="description" content="当天围绕证据引用、并发限速和流式截断，建立可定位、可退避、可重试、可审计的深度研究评测边界。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261222-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-22</p>
+        <h1>2026-12-22 学习笔记日报</h1>
+        <p>今天从证据引用、外部请求速率和模型输出完整性三个边界，理解深度研究 Agent 的评测链路如何变得可恢复、可比较、可追溯。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>深度研究评测链路的边界治理</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>文档引用编号与位置区间的边…</strong>
+                <small>编号找文档，区间找片段，越界就拒绝。</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>共享时间槽的并发限速与限流…</strong>
+                <small>共享时间槽不是各自等待，而是共同维…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>流式输出截断下的部分结果拒…</strong>
+                <small>半截输出不是少一点，而是不可用；受…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念分别作用在证据、资源和生成输出三个层面。文档引用边界把文本引用变成可检查的位置区间，共享时间槽把并发请求变成有序且可退避的外部访问，流式截断拒绝把不完整模型输出变成可诊断、可重试的失败状态。它们共同服务于同一个目标：让深度研究 Agent 的评测链路可恢复、可比较、可追溯。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["深度研究评测链路的边界治理"])
+  concept1["文档引用编号与位置区间的边界约束"]
+  hub --&gt; concept1
+  concept2["共享时间槽的并发限速与限流退避"]
+  hub --&gt; concept2
+  concept3["流式输出截断下的部分结果拒绝与受控重试"]
+  hub --&gt; concept3
+  related1["基于起止位置的证据切片统一"]
+  concept1 --&gt; related1
+  concept1 --&gt; concept3
+  related2["日期文件计数式每日预算与停止标记"]
+  concept2 --&gt; related2
+  concept2 --&gt; concept3
+  related3["跨阶段截止时间传播与外部进度预算"]
+  concept3 --&gt; related3
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="document-citation-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★</span>
+              </div>
+              <h3>文档引用编号与位置区间的边界约束</h3>
+              <p>Document Citation Boundary Constraint</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">编号找文档，区间找片段，越界就拒绝。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>n 是 1-based 文档编号，必须满足 1 &lt;= n &lt;= len(docs)。</li>
+                <li>x 和 y 是 0-based 字符位置，必须满足 0 &lt;= x &lt; y &lt;= len(docs[n-1])。</li>
+                <li>边界失败时应拒绝或请求重新生成，而不是猜测位置。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="document-citation-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="shared-time-slot-rate-limiting">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>共享时间槽的并发限速与限流退避</h3>
+              <p>Shared Time-Slot Rate Limiting</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">共享时间槽不是各自等待，而是共同维护下一次可发送时间。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>使用锁保护全局 next_request，避免并发线程互相覆盖下一次允许发送时间。</li>
+                <li>正常请求按间隔占用时间槽，429 时把 next_request 推后，给外部服务恢复时间。</li>
+                <li>最大尝试次数限制避免无限重试放大故障。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="shared-time-slot-rate-limiting" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="streaming-truncation-partial-rejection">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>流式输出截断下的部分结果拒绝与受控重试</h3>
+              <p>Streaming Truncation Rejection and Controlled Retry</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">半截输出不是少一点，而是不可用；受控重试才是恢复路径。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>finish_reason length 表示输出达到长度上限而停止，不是自然结束。</li>
+                <li>partial output 可能 JSON 不完整、字段缺失或引用越界，不应直接接受。</li>
+                <li>受控重试保留原始任务输入、输出 schema 和资源预算，并限制尝试次数。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="streaming-truncation-partial-rejection" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="document-citation-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 计算机科学 / 大语言模型</p>
+                <h3>文档引用编号与位置区间的边界约束</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念处理引用如何从文本变成可验证的位置。引用校验中，n 指向存在的文档，x 和 y 指向文档内的字符区间，y 通常表示 exclusive 结束位置，因此 x &lt; y 表示片段至少包含一个字符。证据解析最终会把 excerpt 统一为 text[start:end]，说明证据片段由起止位置确定。二者合起来形成一个原理：任何引用都必须先通过边界检查，再进入展示、校验或审计；若边界失败，系统应拒绝或请求重新生成，而不是猜测位置。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>文档编号和字符位置采用不同基址，必须分别检查，避免 off by one。</li>
+                <li>x &lt; y 保证片段非空，y &lt;= 文档长度保证不越界。</li>
+                <li>引用校验与证据切片使用同一位置语义，才能把引用变成可程序验证的证据。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设 docs 有两篇，第一篇长度 10，第二篇长度 5。引用 (1,2,7) 有效，表示取第一篇从下标 2 到 6 的字符；引用 (1,7,7) 无效，因为区间为空；引用 (2,0,5) 有效，表示取第二篇全部；引用 (3,0,1) 无效，因为文档编号越界；引用 (2,3,6) 无效，因为 y 超过第二篇长度。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>只要正文里出现 quote 就认为引用有效，忽略位置是否越界。</li>
+                <li>混淆 1-based 文档编号和 0-based 字符位置，或误以为 x 和 y 可以相等。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>基于起止位置的证据切片统一</td><td>二者共享同一底层原理，引用校验中的 x 和 y 就是切片下标，共同保证证据片段可定位且不越界。</td></tr>
+                <tr><td>流式输出截断下的部分结果拒绝与受控重试</td><td>不完整输出可能产生越界或空区间引用，引用边界校验能帮系统判断 partial output 是否可接受。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当同一文档中同一 quote 出现多次时，仅靠 n、x、y 是否足以消除歧义，需要增加哪些字段或规则？</li>
+                <li>如果文档版本更新导致长度变化，旧引用 n、x、y 应如何判断失效、降级还是重新定位？</li>
+                <li>对于非常长的引用，是否应限制 y-x 的最大长度，同时保留足够上下文，使本地检查仍可验证？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="shared-time-slot-rate-limiting">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>共享时间槽的并发限速与限流退避</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念处理多个线程同时访问外部 LLM API 时，如何避免请求挤在一起。实现上使用 threading.Lock 和全局 next_request 控制请求节奏，默认请求间隔 12 秒，最多尝试 7 次。next_request 表示下一次允许发送请求的最早时间，锁保证多个线程读写这个共享时间槽时不会互相覆盖。当错误为 HTTP 429 且非最后尝试时，执行 next_request = max(next_request, time.monotonic() + 22)，把时间槽向后推，给外部服务恢复时间。max 的作用是防止某个线程的旧时间把整体时间槽拉回过去，最多 7 次则避免无限重试放大故障。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>并发限速的关键是共享状态，而不是每个线程独立 sleep。</li>
+                <li>429 是外部服务发出的限流信号，应通过推迟最早发送时间表达退避。</li>
+                <li>max 与最大尝试次数共同保证时间槽只向前推进且重试有界。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设三个线程同时完成上一请求，锁内读取 next_request 为 10:00。线程 A 占用 10:12，线程 B 占用 10:24，线程 C 占用 10:36。若线程 B 收到 429，则把 next_request 推到 10:46，后续请求都等待这个新时间。若某个请求达到 7 次仍失败，则停止并记录失败，而不是继续尝试。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为每个线程都 time.sleep(12) 就能限速，忽略并发下多个线程可能同时醒来导致请求重叠。</li>
+                <li>429 后只等固定时间，不考虑共享时间槽是否已被其他线程推后；或认为重试次数越多越可靠。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>日期文件计数式每日预算与停止标记</td><td>二者共同构成 provider 压力治理，前者控制请求速率和 429 退避，后者控制请求总量和跨日失效。</td></tr>
+                <tr><td>流式输出截断下的部分结果拒绝与受控重试</td><td>重试请求也需要受时间槽和退避约束，否则不完整输出重试会加剧外部 API 压力。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 429 响应包含 Retry-After，应如何把固定 22 秒退避升级为按响应头退避，同时保留最大尝试次数？</li>
+                <li>当多个进程而不是多线程访问同一外部 API 时，共享时间槽如何从进程内锁扩展到文件锁或数据库行锁？</li>
+                <li>如何记录 next_request、attempt、429 次数和最终状态，使限速行为可审计且不会把退避等待误算为请求耗时？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="streaming-truncation-partial-rejection">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 计算机科学</p>
+                <h3>流式输出截断下的部分结果拒绝与受控重试</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念处理 LLM 流式输出被长度截断时，系统应如何裁决。对具备 streaming_chat 能力的 HTTP 请求引入有限重试，当 protocol 为 openai_chat 且响应匹配 finish_reason length 时，系统会丢弃 partial output，并保留 schema、complete input、token budget 等约束。finish_reason length 表示模型输出达到长度上限而停止，不是自然结束。此时收到的 partial output 可能 JSON 不完整、字段缺失、引用越界，因此直接接受会让后续解析和证据校验失败。受控重试不是无限重试，而是在保留原始任务输入、输出 schema 和资源预算的前提下再尝试一次；如果仍失败，就停止并记录失败状态。这个机制把失败从模糊的模型没写好变成可诊断的截断信号。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>流式输出完整性不能只看已收到内容，还要看结束原因和结构校验。</li>
+                <li>截断信号触发拒绝，避免半截 JSON 污染后续解析和证据校验。</li>
+                <li>重试必须受 attempt、预算和 deadline 约束，而不是无限重发。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设系统要求模型返回 JSON，包含 answer 和 citations，每个 citation 有 n、x、y。第一次流式输出在 citations 中途停止，finish_reason 为 length，JSON 解析失败。系统丢弃该 partial output，第二次保留同一 prompt、schema 和 token budget。如果第二次仍为 length，则停止并记录失败，不把半截 JSON 写入结果文件。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>流式输出已经收到很多内容就可以接受 partial，忽略 schema 和引用完整性。</li>
+                <li>重试只是再发一次，不控制 attempt、token budget 和 deadline；或以为 finish_reason length 一定是严重错误。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>跨阶段截止时间传播与外部进度预算</td><td>重试不仅要受 attempt 次数限制，还要受 progress.deadline 控制，避免重试耗尽整体时间预算。</td></tr>
+                <tr><td>文档引用编号与位置区间的边界约束</td><td>partial output 可能产生不完整或越界引用，引用边界校验能判断截断输出是否可安全拒绝。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 partial output 已包含大部分有效字段，只缺一个可推导字段时，什么条件下允许局部修复而不是完整重生成？</li>
+                <li>如何为 finish_reason length、timeout、429、schema 校验失败设计统一的重试决策表，并记录最小审计字段？</li>
+                <li>在 token budget 固定时，第二次重试是否应降低 max_tokens、提高提示压缩度，还是保持完整输入以避免语义变化？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念分别作用在证据、资源和生成输出三个层面。文档引用边界把文本引用变成可检查的位置区间，共享时间槽把并发请求变成有序且可退避的外部访问，流式截断拒绝把不完整模型输出变成可诊断、可重试的失败状态。它们共同服务于同一个目标：让深度研究 Agent 的评测链路可恢复、可比较、可追溯。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">引用必须同时满足编号有效、区间非空且不超过文档长度，才能从看起来像引用变成可验证证据。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>当同一 quote 多次出现或文档版本更新时，n、x、y 如何避免歧义、失效和重新定位？</li>
+            <li>当多个进程共享外部 API 时，共享时间槽如何扩展到文件锁或数据库行锁并保留审计？</li>
+            <li>当 finish_reason length、timeout、429 和 schema 校验失败同时出现时，如何设计统一重试决策表？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
