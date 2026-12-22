@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-23-markdown-token-7d5fd3e130",
+      "question": "如果旧式数字引用和新式 paper-passage 引用混在同一章中，chapter_reference_map 如何决定优先使用哪种映射，又该如何记录兼容结果？",
+      "source_date": "2026-12-23",
+      "source_concept": "Markdown 解析上下文中的引用 token 识别",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-markdown-token-4d67bf7c47",
+      "question": "当同一 evidence_id 在正文中多次出现且 start、end 不同，前端回查时应该展示所有 occurrence，还是只展示第一次出现？",
+      "source_date": "2026-12-23",
+      "source_concept": "Markdown 解析上下文中的引用 token 识别",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-markdown-token-3909ca5352",
+      "question": "当 [n pM] 出现在 Markdown 链接 label 中时，系统应该把它识别为引用 token、普通文本，还是生成 citation_issue？",
+      "source_date": "2026-12-23",
+      "source_concept": "Markdown 解析上下文中的引用 token 识别",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-llm-9d004915b4",
+      "question": "如果 user content 的 SHA-256 相同，但消息角色顺序或系统指令长度发生变化，实验还能不能把结果差异归因到 candidate prompt？",
+      "source_date": "2026-12-23",
+      "source_concept": "受控 LLM 对照实验中的固定输入与请求重放",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-llm-6a495b75e3",
+      "question": "当 recorded response 被复用而不是真实请求模型时，这种重放能验证 prompt 差异，还是只能验证请求构造和解析逻辑？",
+      "source_date": "2026-12-23",
+      "source_concept": "受控 LLM 对照实验中的固定输入与请求重放",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-llm-0293dfd12c",
+      "question": "批次化证据目录中如果只有 summary 和 log，没有完整请求 payload，复盘时能确认哪些变量，哪些变量仍待确认？",
+      "source_date": "2026-12-23",
+      "source_concept": "受控 LLM 对照实验中的固定输入与请求重放",
+      "domain": "大语言模型 / 软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-concept-57529d8201",
+      "question": "当 rendered 与 saved 不一致时，系统选择归档旧终稿并重置确认字段，是否意味着所有旧确认都必须失效，还是只有依赖渲染内容的确认才失效？",
+      "source_date": "2026-12-23",
+      "source_concept": "终稿渲染一致性与确认状态保护",
+      "domain": "软件工程 / 计算机科学 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-concept-4a3743fb14",
+      "question": "在操作契约覆盖文件被修改但具体条目未展开的情况下，如何设计最小测试来验证终稿完成时 citation_format、citation_occurrences 和 citation_issues 的行为确实符合契约？",
+      "source_date": "2026-12-23",
+      "source_concept": "终稿渲染一致性与确认状态保护",
+      "domain": "软件工程 / 计算机科学 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
+      "id": "2026-12-23-concept-0c313c5bd1",
+      "question": "如果 citation_issues 只记录 citation_link 诊断，但没有完整展示字段冲突裁决规则，后续如何判断应优先相信 saved、rendered 还是 citation_occurrences？",
+      "source_date": "2026-12-23",
+      "source_concept": "终稿渲染一致性与确认状态保护",
+      "domain": "软件工程 / 计算机科学 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-23T06:22:20.940170+08:00",
+      "updated_at": "2026-12-23T06:22:20.940170+08:00"
+    },
+    {
       "id": "2026-12-22-concept-ff3e2a5299",
       "question": "当多个进程而不是多线程访问同一外部 API 时，共享时间槽如何从进程内锁扩展到文件锁或数据库行锁？",
       "source_date": "2026-12-22",

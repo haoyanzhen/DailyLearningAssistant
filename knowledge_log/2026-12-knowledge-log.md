@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-23-learning-report.html">2026-12-23</a>
+      </td>
+      <td>受控 LLM 对照实验中的固定输入与请求重放</td>
+      <td>大语言模型 / 软件工程 / 计算机科学</td>
+      <td>★★★</td>
+      <td>受控 LLM 对照实验通过固定输入、固定模型和请求结构，只比较 system prompt 变化，并用摘要与归档材料保留可复盘边界。</td>
+      <td>下一次可以设计一张 LLM 对照实验变量表，比较 user content 摘要、model 名称、消息角色序列、system prompt、temperature 或请求 payload 变化时的可归因性、错误码和审计字段。</td>
+    </tr>
+    <tr>
+      <td>Markdown 解析上下文中的引用 token 识别</td>
+      <td>计算机科学 / 软件工程 / 大语言模型</td>
+      <td>★★★★</td>
+      <td>Markdown 引用 token 识别要在链接、转义和代码围栏等解析上下文中判断方括号是否成立，再结合论文-passage 标签和正文区间完成证据回查。</td>
+      <td>下一次可以设计 Markdown 引用 token 识别失败矩阵，比较普通正文、链接 label、URL、代码围栏、转义括号和重复 occurrence 场景下的识别结果、citation_issue 字段和回查路径。</td>
+    </tr>
+    <tr>
+      <td>终稿渲染一致性与确认状态保护</td>
+      <td>软件工程 / 计算机科学 / 大语言模型</td>
+      <td>★★★★</td>
+      <td>终稿渲染一致性保护通过比较渲染结果与保存内容，在不一致时归档旧终稿、写入渲染内容并重置确认字段，使可见内容、引用诊断和确认状态保持一致。</td>
+      <td>下一次可以设计终稿渲染一致性失败矩阵，比较 saved 与 rendered 相同、引用 token 渲染丢失、表格结构变化、confirmed_revision 已存在和 citation_issues 缺失时的归档、重置、诊断和重新确认路径。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-22-learning-report.html">2026-12-22</a>
       </td>
       <td>文档引用编号与位置区间的边界约束</td>

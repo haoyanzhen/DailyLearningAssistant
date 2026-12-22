@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-23 学习笔记日报</title>
+    <meta name="description" content="今日围绕受控 LLM 对照实验、Markdown 引用回查与终稿渲染一致性保护，建立可比较、可回查、可确认的文本链路主线。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261223-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-23</p>
+        <h1>2026-12-23 学习笔记日报</h1>
+        <p>当天材料集中在 ResearchPaperBase_codex 的可确认提交，围绕实验输入固定、引用回查和终稿确认状态建立可审计链路。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>让 LLM 文本可验证、可比较、可…</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>受控 LLM 对照实验中的…</strong>
+                <small>先锁住题目、材料和答题人，只换一种…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>Markdown 解析上下…</strong>
+                <small>先判断方括号是不是引用，再判断它指…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>终稿渲染一致性与确认状态保护</strong>
+                <small>渲染不一致时，旧确认不能自动套到新…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同服务于让 LLM 生成和审查后的文本能够被验证、比较和追溯。受控对照实验回答“这次变化到底是不是 prompt 造成的”，引用回查回答“正文里的引用到底指向哪条证据、出现在哪里”，终稿渲染一致性保护回答“读者看到的终稿是否与系统保存的终稿一致，确认状态是否仍然可信”。它们形成从固定实验输入、识别引用 token、映射论文-passage 标签、记录正文 occurrence，到终稿落库前检查渲染一致性的链路。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["让 LLM 文本可验证、可比较、可追溯"])
+  concept1["受控 LLM 对照实验中的固定输入与请求重放"]
+  hub --&gt; concept1
+  concept2["Markdown 解析上下文中的引用 token 识别"]
+  hub --&gt; concept2
+  concept3["终稿渲染一致性与确认状态保护"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["让 LLM 文本可验证、可比较、可追溯"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="controlled-llm-paired-experiment-fixed-input-replay">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 计算机科学</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>受控 LLM 对照实验中的固定输入与请求重放</h3>
+              <p>Fixed Inputs and Request Replay in Controlled LLM Experiments</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">先锁住题目、材料和答题人，只换一种提示，再判断答案变化。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>固定 outline、chapter draft、evidence、models 和 baseline prompts，使比较对象可检查。</li>
+                <li>请求重放要还原消息角色序列和 user content，只让被比较的 system prompt 变化。</li>
+                <li>用 SHA-256 摘要和批次化证据目录记录输入锚点，避免把输入漂移误归因到 prompt。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="controlled-llm-paired-experiment-fixed-input-replay" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="markdown-parse-context-citation-token-recognition">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>Markdown 解析上下文中的引用 token 识别</h3>
+              <p>Citation Token Recognition in Markdown Parse Context</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">先判断方括号是不是引用，再判断它指向哪段证据，最后记录它出现在哪里。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>引用识别不能只匹配方括号数字，必须结合 MarkdownIt 解析上下文判断 token 是否成立。</li>
+                <li>论文-passage 双层标签把引用映射到具体论文和 passage，形成来源粒度。</li>
+                <li>正文 occurrence 用 start、end 和 evidence_ids 关联引用位置，形成位置粒度。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="markdown-parse-context-citation-token-recognition" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="final-draft-render-consistency-confirmation-protection">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>终稿渲染一致性与确认状态保护</h3>
+              <p>Final Draft Rendering Consistency and Confirmation State Protection</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">渲染不一致时，旧确认不能自动套到新内容上。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>终稿完成时要比较 rendered 与已保存终稿内容，判断可见内容是否仍可信。</li>
+                <li>不一致时归档旧终稿、写入渲染内容，并保留 content_state，避免历史被悄悄抹掉。</li>
+                <li>清除 confirmed_revision 与 review_source_id，并写入 citation_format、citation_occurrences、citation_issues 和 original_bibliography。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="final-draft-render-consistency-confirmation-protection" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="controlled-llm-paired-experiment-fixed-input-replay">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 计算机科学</p>
+                <h3>受控 LLM 对照实验中的固定输入与请求重放</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念的核心是“控制变量”。LLM 输出不是完全确定的，如果今天换 prompt 后结果变了，我们不能立刻说一定是 prompt 的功劳，因为章节草稿、证据材料、模型版本、消息结构甚至 user content 都可能变了。这里基于当日材料可确认的是，ResearchPaperBase_codex 的 3306a31b 提交中，paired.py 和 replay_worker.py 使用已保存的 outline、chapter draft、evidence、models 和 baseline prompts 作为固定输入，并比较 baseline 与 candidate system prompt；replay_worker.py 还会断言模型和消息角色序列，并复用 recorded response 或构造新 payload。这里的“请求重放”不是简单再问一次，而是尽量还原原来的请求结构，只让被比较的变量发生变化。为了让输入固定可检查，材料中还出现对 user content 计算 SHA-256 摘要，以及把 summary、log、脚本、哈希清单等归档到 docs/workorders/evidence/ 的批次目录中。这样即使运行结果本身待确认，实验材料也具备了可复盘的边界：能说明输入是否漂移、prompt 是否被替换、证据是否按批次保存。对高中基础读者来说，可以把它理解成做实验时先固定题目、材料和答题人，只改变一种答题提示，再看答案是否变化；如果题目也变了，就很难判断到底是提示变好，还是题目变简单。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>LLM 输出受 prompt、输入、模型版本、消息结构和上下文共同影响，因此比较前必须固定非目标变量。</li>
+                <li>请求重放不是简单再次调用，而是尽量还原原请求结构，使 baseline 与 candidate 的差异可归因。</li>
+                <li>摘要、日志、脚本和哈希清单把实验材料批次化，形成可复盘的审计边界。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设系统要比较 baseline system prompt 和 candidate system prompt 对章节审核效果的影响。实验先读取同一份 chapter draft、同一组 evidence、同一个 model，并记录 user content 的 SHA-256。第一次用 baseline prompt 请求，第二次用 candidate prompt 请求，但消息角色序列和 user content 保持不变。若两次 user content 摘要一致，而输出差异出现在引用格式或审核判断上，就可以把差异更谨慎地归因到 system prompt；如果摘要不一致，则应先检查输入是否变化，而不是直接下结论。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>只要调用同一个模型，就认为实验已经受控。</li>
+                <li>prompt 相同就等于消息结构、上下文、证据集合和 user content 都相同。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>Markdown 解析上下文中的引用 token 识别</td><td>对照实验可能比较 LLM 生成或审查后的 Markdown 引用行为，只有引用 token 被正确识别，prompt 差异才可能落到可检查的引用结果上。</td></tr>
+                <tr><td>终稿渲染一致性与确认状态保护</td><td>实验产生的新终稿或审查结果最终要进入终稿状态，若渲染与保存内容不一致，确认状态会被重置，实验结论也需要回到可审计材料中复核。</td></tr>
+                <tr><td>让 LLM 文本可验证、可比较、可追溯</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 user content 的 SHA-256 相同，但消息角色顺序或系统指令长度发生变化，实验还能不能把结果差异归因到 candidate prompt？</li>
+                <li>当 recorded response 被复用而不是真实请求模型时，这种重放能验证 prompt 差异，还是只能验证请求构造和解析逻辑？</li>
+                <li>批次化证据目录中如果只有 summary 和 log，没有完整请求 payload，复盘时能确认哪些变量，哪些变量仍待确认？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="markdown-parse-context-citation-token-recognition">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>Markdown 解析上下文中的引用 token 识别</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念讲的是：在 Markdown 正文中找出真正的引用 token，而不是把所有方括号都当成引用。这里基于当日材料可确认的是，ResearchPaperBase_codex 的 34eb321a 提交中，review_citations.py 在 MarkdownIt 解析上下文中识别 [n] 或 [n pM]，并使用 state.linkLevel、parseLinkLabel、LINK_DELIMITER、FENCE 等机制处理链接、转义、括号、换行和代码围栏，避免把链接 label 或 URL 中的方括号误识别为证据引用。为了让引用可回查，材料还把同一主线中的论文-passage 双层标签和正文 occurrence 合并进来：paper_passage_labels 按 (asset_kind, asset_id) 分组生成论文编号，再按 ref.id 生成 passage 编号，形成论文编号加 passage 编号的标签；chapter_reference_map 根据 citation_format 选择新标签映射或旧式数字映射；1146ef47 中前端 CitationOccurrence 使用 start、end、evidence_ids，把正文区间和证据 ID 关联起来。这里基于当日材料可确认的是解析、映射和 occurrence 数据结构，完整回查交互未验证。这样引用回查就分成三层：第一层是“这个方括号是不是引用 token”，第二层是“它指向哪篇论文的哪个 passage”，第三层是“它出现在正文的哪个位置”。对高中基础读者来说，这就像在文章里找脚注编号：不能只看数字，还要看它是不是在脚注位置、是不是被代码块或链接干扰，并且要能同时知道它指向哪本书哪一段，以及出现在第几页第几行。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>同一个 [n] 在不同 Markdown 词法上下文中含义不同，因此识别必须依赖解析状态而不是孤立正则。</li>
+                <li>引用回查需要来源粒度和位置粒度：论文-passage 标签回答指向哪里，occurrence 回答出现在哪里。</li>
+                <li>新旧格式兼容需要 chapter_reference_map 根据 citation_format 选择映射，避免把旧式数字引用和新式标签混用。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设终稿正文中有一句“该方法的误差范围见 [2 p3]，详见附录 [7]”。解析器先检查 [2 p3] 是否处于普通正文而不是链接 label 或代码围栏中，确认它是引用 token；然后 paper_passage_labels 把 2 映射到某篇论文，p3 映射到该论文的第 3 个 passage；最后 occurrence 记录该 token 的 start、end 和 evidence_ids。若同一句 [2 p3] 在正文中出现两次，start 和 end 可以帮助区分具体位置，避免把两次出现混成同一个引用实例。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>引用识别可以用一条简单正则完成，例如只匹配方括号里的数字。</li>
+                <li>只要有了论文-passage 标签就够了，但如果正文区间缺失，同一引用文本多次出现时仍然难以判断具体是哪一处。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>受控 LLM 对照实验中的固定输入与请求重放</td><td>实验比较的候选 prompt 可能改变 LLM 输出的引用 token 格式，只有 token 识别稳定，才能比较 prompt 是否真的改变了引用行为。</td></tr>
+                <tr><td>终稿渲染一致性与确认状态保护</td><td>终稿完成时会写入 citation_occurrences 和 citation_issues，如果渲染结果与保存内容不一致，引用位置锚点就必须建立在重新归档和重置确认后的可信终稿上。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 [n pM] 出现在 Markdown 链接 label 中时，系统应该把它识别为引用 token、普通文本，还是生成 citation_issue？</li>
+                <li>如果旧式数字引用和新式 paper-passage 引用混在同一章中，chapter_reference_map 如何决定优先使用哪种映射，又该如何记录兼容结果？</li>
+                <li>当同一 evidence_id 在正文中多次出现且 start、end 不同，前端回查时应该展示所有 occurrence，还是只展示第一次出现？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="final-draft-render-consistency-confirmation-protection">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>终稿渲染一致性与确认状态保护</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>这个概念处理的是：终稿不是生成完就可以直接确认，还要检查“读者看到的渲染内容”和“系统保存的内容”是否一致。这里基于当日材料可确认的是，ResearchPaperBase_codex 的 34eb321a 提交中，review.py 在终稿完成时调用 completed_markdown，比较 rendered 与已保存终稿内容；若不一致，则归档旧终稿、写入渲染内容、保留原 content_state、清除 confirmed_revision 与 review_source_id，并写入 citation_format、citation_occurrences、citation_issues 与 original_bibliography。这里的逻辑不是简单覆盖，也不是直接报错停止，而是做三件事：第一，保留旧终稿，避免历史状态被悄悄抹掉；第二，写入渲染后的内容，让可见内容成为新的基准；第三，重置确认相关字段，因为旧确认是针对旧内容作出的，不能自动套到不一致的新内容上。同时写入引用格式、引用位置、引用问题和原始文献表，使问题可以被诊断和追溯。这里基于当日材料可确认的是 review.py 的渲染比较与状态重置路径，review_protection.py 等未采样，完整保护逻辑待确认。这里还要谨慎使用关联：当天材料确认 contracts/p0.coverage.json、docs/design/04-01_p0_operation_contracts.md 和测试文件随 Review 功能变更同步修改，但具体契约条目和测试断言未展开，因此只能把操作契约覆盖理解为外部可观察行为的约束线索，而不是已确认的完整契约规则。对高中基础读者来说，这就像交试卷前先检查打印版和电子版是否一致；如果打印版漏了一行，不能继续说“老师已经批过”，而要保留旧卷、替换新卷，并重新等待确认。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>终稿系统的可见内容和保存内容都可能是后续校验、引用回查和确认状态的依据，因此渲染差异不是纯显示问题。</li>
+                <li>旧确认绑定旧内容，当内容不一致时，确认字段必须重置，防止旧确认继续生效。</li>
+                <li>归档旧终稿并写入诊断字段，使问题可追溯，而不是直接覆盖或删除历史。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设终稿保存内容中包含引用 [2 p3]，但重新渲染 Markdown 后，该引用被解析为普通文本或链接结构发生变化，导致 rendered 与 saved 不一致。系统此时不直接覆盖 confirmed_revision，而是把旧终稿归档，将 rendered 写入当前终稿，保留 content_state，清除 confirmed_revision 与 review_source_id，并写入 citation_occurrences、citation_issues 和 original_bibliography。这样前端后续展示时知道当前终稿需要重新确认，而不是误以为旧确认仍然有效。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为渲染只是显示问题，不影响数据正确性。</li>
+                <li>一旦不一致就删除旧终稿；当天材料显示更稳妥的做法是归档旧终稿并重置确认字段，保留可追溯历史。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>Markdown 解析上下文中的引用 token 识别</td><td>终稿完成时会写入 citation_occurrences 和 citation_issues，这些字段依赖引用 token 是否被正确识别以及论文-passage 标签是否可映射。</td></tr>
+                <tr><td>受控 LLM 对照实验中的固定输入与请求重放</td><td>prompt 对照实验可能产生新的终稿或审查结果，终稿渲染一致性保护决定这些结果能否进入可信确认状态，并为实验复盘提供状态边界。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 rendered 与 saved 不一致时，系统选择归档旧终稿并重置确认字段，是否意味着所有旧确认都必须失效，还是只有依赖渲染内容的确认才失效？</li>
+                <li>如果 citation_issues 只记录 citation_link 诊断，但没有完整展示字段冲突裁决规则，后续如何判断应优先相信 saved、rendered 还是 citation_occurrences？</li>
+                <li>在操作契约覆盖文件被修改但具体条目未展开的情况下，如何设计最小测试来验证终稿完成时 citation_format、citation_occurrences 和 citation_issues 的行为确实符合契约？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同服务于让 LLM 生成和审查后的文本能够被验证、比较和追溯。受控对照实验回答“这次变化到底是不是 prompt 造成的”，引用回查回答“正文里的引用到底指向哪条证据、出现在哪里”，终稿渲染一致性保护回答“读者看到的终稿是否与系统保存的终稿一致，确认状态是否仍然可信”。它们形成从固定实验输入、识别引用 token、映射论文-passage 标签、记录正文 occurrence，到终稿落库前检查渲染一致性的链路。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先固定输入与请求结构，再比较 prompt；先识别引用上下文，再回查证据；先校验渲染一致，再保留确认状态。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果 user content 的 SHA-256 相同，但消息角色顺序或系统指令长度发生变化，实验还能不能把结果差异归因到 candidate prompt？</li>
+            <li>当 [n pM] 出现在 Markdown 链接 label 中时，系统应该把它识别为引用 token、普通文本，还是生成 citation_issue？</li>
+            <li>当 rendered 与 saved 不一致时，系统选择归档旧终稿并重置确认字段，是否意味着所有旧确认都必须失效，还是只有依赖渲染内容的确认才失效？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
