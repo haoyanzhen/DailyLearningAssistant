@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-24-learning-report.html">2026-12-24</a>
+      </td>
+      <td>论文-passage 双层引用标签与新旧格式兼容</td>
+      <td>计算机科学 / 软件工程 / 大语言模型</td>
+      <td>★★</td>
+      <td>用论文-passage 层级标签替代纯数字编号，并通过映射兼容旧格式。</td>
+      <td>下一次可设计新旧引用格式兼容矩阵，比较 citation_format 为新格式、旧格式、未知 token、映射冲突和多 passage 场景下的标签生成、映射结果和 citation_issue 字段。</td>
+    </tr>
+    <tr>
+      <td>正文区间 occurrence 与证据 ID 关联</td>
+      <td>计算机科学 / 软件工程 / 大语言模型</td>
+      <td>★★★</td>
+      <td>用 start、end 和 evidence_ids 把引用绑定到正文具体位置。</td>
+      <td>下一次可设计 occurrence 失效矩阵，比较正文未变、插入前移、删除越界、重复文本和 evidence_id 缺失时的回查结果、高亮行为和诊断字段。</td>
+    </tr>
+    <tr>
+      <td>操作契约覆盖与实现变更同步</td>
+      <td>软件工程 / 计算机科学 / 大语言模型</td>
+      <td>★★★★</td>
+      <td>用契约覆盖把外部可观察行为与实现变更绑定，防止行为悄悄漂移。</td>
+      <td>下一次可设计契约同步检查表，比较实现新增字段、状态派生变化、入口消失、测试断言缺失和契约文件未更新时的允许性、错误码和审计字段。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-23-learning-report.html">2026-12-23</a>
       </td>
       <td>受控 LLM 对照实验中的固定输入与请求重放</td>

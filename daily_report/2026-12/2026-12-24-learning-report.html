@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-24 学习笔记日报</title>
+    <meta name="description" content="无变更复习日围绕引用追溯展开，提炼来源标签、位置锚点与契约同步，使生成内容可定位、可回查、可审计。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261224-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-24</p>
+        <h1>2026-12-24 学习笔记日报：引用追溯与契约同步</h1>
+        <p>无变更复习日不新增概念，而是从已确认提交中补全引用追溯链路：来源标签、位置锚点与契约覆盖同步。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>引用追溯与契约同步</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>论文-passage 双层…</strong>
+                <small>编号要带来源层级，旧号靠映射回查。</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>正文区间 occurren…</strong>
+                <small>位置是门牌号，证据 ID 是住户。</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>操作契约覆盖与实现变更同步</strong>
+                <small>菜单变了，检查表也要变。</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念围绕 LLM 生成内容如何被可靠引用和追溯展开。论文-passage 标签解决来源粒度，occurrence 解决位置粒度，契约覆盖同步解决行为可追溯性。前两者让引用同时回答指向哪条证据和出现在哪里，第三者让字段、状态和入口的变化不脱离契约与测试。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["引用追溯与契约同步"])
+  concept1["论文-passage 双层引用标签与新旧格式兼容"]
+  hub --&gt; concept1
+  concept2["正文区间 occurrence 与证据 ID 关联"]
+  hub --&gt; concept2
+  concept3["操作契约覆盖与实现变更同步"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["引用追溯与契约同步"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="paper-passage-label-compatibility">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>论文-passage 双层引用标签与新旧格式兼容</h3>
+              <p>Paper-Passage Label Compatibility</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">编号要带来源层级，旧号靠映射回查。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>引用编号从全局数字升级为 paper-passage 层级标签，能回答来自哪篇论文、哪个 passage。</li>
+                <li>chapter_reference_map 根据 citation_format 选择新标签映射或旧式数字映射。</li>
+                <li>兼容旧格式的关键是映射选择与结果记录，而不是让旧格式永久独立存在。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="paper-passage-label-compatibility" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="occurrence-evidence-linking">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>正文区间 occurrence 与证据 ID 关联</h3>
+              <p>Occurrence-Evidence Linking</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">位置是门牌号，证据 ID 是住户。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>CitationOccurrence 用 start、end、evidence_ids 把正文区间和证据 ID 关联。</li>
+                <li>同一 evidence_id 可在多个正文位置出现，start 和 end 是区分位置的锚点。</li>
+                <li>后端写入 final citation_occurrences，前端 manuscript.occurrences 可按正文位置回查。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="occurrence-evidence-linking" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="operation-contract-coverage-sync">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>操作契约覆盖与实现变更同步</h3>
+              <p>Operation Contract Coverage Sync</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">菜单变了，检查表也要变。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>契约覆盖约束用户和外部系统可观察的承诺，如字段、状态、入口和诊断。</li>
+                <li>实现变化时，契约、测试和证据需要同步修改，否则行为变化缺少追溯依据。</li>
+                <li>契约覆盖不只是输入输出字段，还包括状态派生、展示入口和诊断字段。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="operation-contract-coverage-sync" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="paper-passage-label-compatibility">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>论文-passage 双层引用标签与新旧格式兼容</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>正文引用旧式 [1]、[2] 只表示编号，不说明论文和段落。paper_passage_labels 先按 asset_kind 和 asset_id 分组生成论文编号，再按 ref.id 生成 passage 编号，形成 paper p passage 层级标签；chapter_reference_map 再根据 citation_format 选择新标签映射或旧式数字映射。这样每个标签都能回答来自哪篇论文、哪个 passage，并用映射层兼容旧格式，而不是直接删除旧数据。完整兼容裁决规则当日未展开，属于待确认边界。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>扁平编号不足以表达来源层级时，应升级为带来源层级的标识。</li>
+                <li>新旧格式并存时，用映射层把旧 token 翻译到新标签，而不是同时维护两套独立编号。</li>
+                <li>标签稳定性的核心是绑定 asset_kind、asset_id 和 ref.id 等来源信息。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>两篇论文 A 和 B 中，旧格式 [1]、[2]、[3] 难以判断来源；新格式 A p1 r1、A p1 r2、B p1 r1 可回查，旧 [1] 也可经映射到 A p1 r1。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为数字编号越大越精确，忽略编号是否绑定来源层级。</li>
+                <li>认为兼容就是同时显示新旧两种标签，忽略映射选择和结果记录。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>正文区间 occurrence 与证据 ID 关联</td><td>论文-passage 标签回答引用指向哪条证据，正文区间 occurrence 回答引用出现在正文哪里，两者组合后引用同时具备来源粒度和位置粒度。</td></tr>
+                <tr><td>操作契约覆盖与实现变更同步</td><td>citation_format 和 chapter_reference_map 是外部可观察行为，需要契约覆盖同步约束新旧格式选择、映射结果和兼容记录。</td></tr>
+                <tr><td>引用追溯与契约同步</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当同一论文新增 passage 导致编号顺序变化时，如何保持已有标签稳定而不破坏旧引用？</li>
+                <li>新旧格式混用时，如果 chapter_reference_map 遇到未知 token 或映射冲突，应生成 citation_issue 还是降级显示？</li>
+                <li>完整兼容裁决规则在当日 diff 中未展开，后续应设计哪些测试用例来验证新旧格式映射的边界？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="occurrence-evidence-linking">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>正文区间 occurrence 与证据 ID 关联</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>如果只知道引用指向哪条证据，仍不够，因为同一段证据可能在正文里出现很多次。前端 CitationOccurrence 使用 start、end、evidence_ids 三个字段，把正文区间和证据 ID 关联起来；后端在终稿完成时写入 final citation_occurrences，前端 manuscript.occurrences 可据此按正文位置回查引用。这个原理可迁移到所有需要定位重复文本的系统：当文本相同但位置不同时，用区间端点作为锚点，就能把同一引用文本的不同出现区分开。它不是把 evidence_id 重复保存几次，而是让每次出现都有可检查的位置证据；完整回查交互和失效规则当日未验证，属于待确认边界。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>重复文本需要位置端点作为锚点，才能区分不同出现。</li>
+                <li>evidence_ids 表达证据归属，start 和 end 表达正文位置，二者共同构成可回查 occurrence。</li>
+                <li>位置锚点让高亮、诊断和失效判断从模糊文本匹配变成可检查区间。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>正文两次出现“该方法有效”，第一次 start 10、end 14、evidence_ids E1，第二次 start 80、end 84、evidence_ids E2；文字相同但位置不同，可分别高亮和回查。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为引用文本相同就是同一个 occurrence，忽略位置端点。</li>
+                <li>认为只保存 evidence_id 就足够，忽略多次出现需要 start 和 end。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>论文-passage 双层引用标签与新旧格式兼容</td><td>正文区间 occurrence 提供位置粒度，与论文-passage 标签的来源粒度组合后，引用可以同时回答出现在哪里和指向哪条证据。</td></tr>
+                <tr><td>操作契约覆盖与实现变更同步</td><td>citation_occurrences 和 citation_issues 的写入、展示与诊断属于外部可观察行为，需要操作契约覆盖与实现变更同步约束。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当正文编辑导致 start 和 end 越界或位置偏移时，系统应拒绝、自动重定位还是标记 citation_issue？</li>
+                <li>同一 evidence_id 在多个区间出现时，前端如何展示才能避免用户误以为它们是同一条引用？</li>
+                <li>完整回查交互和失效规则当日未验证，后续应如何设计测试来覆盖插入、删除、重复文本和 evidence_id 缺失场景？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="operation-contract-coverage-sync">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>操作契约覆盖与实现变更同步</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>系统里的很多行为不是代码内部细节，而是用户和外部系统能观察到的承诺，比如引用字段是否存在、任务状态如何显示、取消入口是否可用。contracts/p0.coverage.json、docs/design/04-01_p0_operation_contracts.md、后端 integration 和 unit 测试以及前端组件测试随 Review 功能变更同步修改，说明外部可观察行为需要与实现变更保持契约覆盖同步。契约不是文档装饰，而是把系统承诺变成可检查的覆盖对象；实现变化时，契约、测试和证据需要同步，否则行为变化就缺少追溯依据。具体契约条目和测试断言当日未采样，属于待确认边界，因此只确认同步修改这一事实，不声称所有契约行为已经验证。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>外部可观察行为应被抽象为契约对象，而不是散落在实现细节里。</li>
+                <li>实现变更必须同步契约、测试和证据，才能形成可追溯的行为变化记录。</li>
+                <li>契约覆盖要覆盖字段、状态、入口、诊断等承诺，防止测试存在但承诺未覆盖。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>若实现把 waiting_user 派生为运行中并增加取消按钮，而 contracts/p0.coverage.json 未覆盖 waiting_user 展示和 cancel 入口，后续修改就难判断是否破坏承诺；同步更新契约覆盖和测试后，这些行为成为可检查对象。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为写了测试就等于契约覆盖，忽略测试是否覆盖对应外部承诺。</li>
+                <li>认为契约只约束输入输出字段，忽略状态派生、展示入口和诊断字段。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>论文-passage 双层引用标签与新旧格式兼容</td><td>操作契约覆盖需要同步约束论文-passage 标签中的 citation_format 和 chapter_reference_map，使新旧引用格式变化可追溯。</td></tr>
+                <tr><td>正文区间 occurrence 与证据 ID 关联</td><td>操作契约覆盖需要同步约束正文区间 occurrence 中的 citation_occurrences 和 citation_issues，使位置锚点字段的写入、展示和诊断不随实现悄悄漂移。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>P0 操作契约的最小外部行为集合应包含哪些字段、状态、入口和诊断信息？</li>
+                <li>当契约文件、设计文档和测试三者不一致时，系统应以哪个为准，并生成什么错误码或审计字段？</li>
+                <li>具体契约条目和测试断言当日未采样，后续如何验证契约覆盖是否足以防止 citation 字段、任务状态和取消入口的行为漂移？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念围绕 LLM 生成内容如何被可靠引用和追溯展开。论文-passage 标签解决来源粒度，occurrence 解决位置粒度，契约覆盖同步解决行为可追溯性。前两者让引用同时回答指向哪条证据和出现在哪里，第三者让字段、状态和入口的变化不脱离契约与测试。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">引用要同时回答指向哪条证据、出现在哪里，以及行为变化是否被契约覆盖。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>当同一论文新增 passage 导致编号顺序变化时，如何保持已有标签稳定而不破坏旧引用？</li>
+            <li>当正文编辑导致 start 和 end 越界或位置偏移时，系统应拒绝、自动重定位还是标记 citation_issue？</li>
+            <li>当契约文件、设计文档和测试三者不一致时，系统应以哪个为准，并生成什么错误码或审计字段？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>

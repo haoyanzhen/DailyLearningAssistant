@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-24-passage-f3a5ff5118",
+      "question": "完整兼容裁决规则在当日 diff 中未展开，后续应设计哪些测试用例来验证新旧格式映射的边界？",
+      "source_date": "2026-12-24",
+      "source_concept": "论文-passage 双层引用标签与新旧格式兼容",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-passage-8ed2966710",
+      "question": "当同一论文新增 passage 导致编号顺序变化时，如何保持已有标签稳定而不破坏旧引用？",
+      "source_date": "2026-12-24",
+      "source_concept": "论文-passage 双层引用标签与新旧格式兼容",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-passage-861a4135ec",
+      "question": "新旧格式混用时，如果 chapter_reference_map 遇到未知 token 或映射冲突，应生成 citation_issue 还是降级显示？",
+      "source_date": "2026-12-24",
+      "source_concept": "论文-passage 双层引用标签与新旧格式兼容",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-occurrence-id-ffef1d1c6c",
+      "question": "完整回查交互和失效规则当日未验证，后续应如何设计测试来覆盖插入、删除、重复文本和 evidence_id 缺失场景？",
+      "source_date": "2026-12-24",
+      "source_concept": "正文区间 occurrence 与证据 ID 关联",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-occurrence-id-5e608e7eb4",
+      "question": "同一 evidence_id 在多个区间出现时，前端如何展示才能避免用户误以为它们是同一条引用？",
+      "source_date": "2026-12-24",
+      "source_concept": "正文区间 occurrence 与证据 ID 关联",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-occurrence-id-378d52ce8e",
+      "question": "当正文编辑导致 start 和 end 越界或位置偏移时，系统应拒绝、自动重定位还是标记 citation_issue？",
+      "source_date": "2026-12-24",
+      "source_concept": "正文区间 occurrence 与证据 ID 关联",
+      "domain": "计算机科学 / 软件工程 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-concept-f9a80c0c25",
+      "question": "P0 操作契约的最小外部行为集合应包含哪些字段、状态、入口和诊断信息？",
+      "source_date": "2026-12-24",
+      "source_concept": "操作契约覆盖与实现变更同步",
+      "domain": "软件工程 / 计算机科学 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-concept-98c9cbd672",
+      "question": "具体契约条目和测试断言当日未采样，后续如何验证契约覆盖是否足以防止 citation 字段、任务状态和取消入口的行为漂移？",
+      "source_date": "2026-12-24",
+      "source_concept": "操作契约覆盖与实现变更同步",
+      "domain": "软件工程 / 计算机科学 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
+      "id": "2026-12-24-concept-390f224307",
+      "question": "当契约文件、设计文档和测试三者不一致时，系统应以哪个为准，并生成什么错误码或审计字段？",
+      "source_date": "2026-12-24",
+      "source_concept": "操作契约覆盖与实现变更同步",
+      "domain": "软件工程 / 计算机科学 / 大语言模型",
+      "status": "open",
+      "created_at": "2026-12-24T06:12:37.173394+08:00",
+      "updated_at": "2026-12-24T06:12:37.173394+08:00"
+    },
+    {
       "id": "2026-12-23-markdown-token-7d5fd3e130",
       "question": "如果旧式数字引用和新式 paper-passage 引用混在同一章中，chapter_reference_map 如何决定优先使用哪种映射，又该如何记录兼容结果？",
       "source_date": "2026-12-23",
