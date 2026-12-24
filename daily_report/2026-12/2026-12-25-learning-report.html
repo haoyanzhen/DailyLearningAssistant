@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-25 学习笔记日报</title>
+    <meta name="description" content="当天围绕半截流式响应、异常消息净化与预览可见性，建立从生成失败到用户可见状态的控制边界。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261225-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-25</p>
+        <h1>2026-12-25 学习日报：不完整 LLM 状态边界</h1>
+        <p>当天从半截 SSE 响应、异常消息净化和预览可见性出发，梳理 LLM 生成不完整时的状态边界。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>LLM 生成不完整时的状态边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>异常消息的敏感信息边界</strong>
+                <small>异常消息是外部接口：先净化，再公开。</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>流式 LLM 响应的中断边…</strong>
+                <small>半截流不是完整聊天：先标记为私有部…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>权限、版本与依赖约束下的预…</strong>
+                <small>预览存在不等于可见：身份、版本、依…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同围绕 LLM 生成不完整时的状态边界展开：流式中断封装先决定半截文本是不是可保留的部分结果；异常消息边界决定失败时外部接口能暴露什么；预览可见性决定未验证或未完成状态是否允许被当前用户看见。三者构成从生成失败到用户可见状态的一条控制链。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["LLM 生成不完整时的状态边界"])
+  concept1["异常消息的敏感信息边界"]
+  hub --&gt; concept1
+  concept2["流式 LLM 响应的中断边界与部分结果封装"]
+  hub --&gt; concept2
+  concept3["权限、版本与依赖约束下的预览可见性"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["阶段门控与错误隔离"]
+  concept2 --&gt; related1
+  related2["未完成记录在历史摘要中的保留规则"]
+  concept2 --&gt; related2
+  concept3 --&gt; related2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="exception-message-sensitive-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 大语言模型 / 计算机科学</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>异常消息的敏感信息边界</h3>
+              <p>Exception Message Sensitive Boundary</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">异常消息是外部接口：先净化，再公开。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>异常文本只要可能进入 API 响应、前端提示或日志转发，就需要被当作外部接口管理。</li>
+                <li>secret in exc.text 命中时，不直接抛出原始异常，而是转为 ProviderFailure(PROVIDER_RESPONSE_INVALID)。</li>
+                <li>内部可以保留完整诊断，对外只保留足够稳定、足够安全的错误类别。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="exception-message-sensitive-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="streaming-llm-interruption-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 计算机科学 / 软件工程</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>流式 LLM 响应的中断边界与部分结果封装</h3>
+              <p>Streaming LLM Interruption Boundary and Partial Result Encapsulation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">半截流不是完整聊天：先标记为私有部分响应。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>SSE 遇到 OSError 或 http.client.IncompleteRead 时，chapter 为真且 parts 非空才抛出 InterruptedChapterStream。</li>
+                <li>已有 parts 会被拼接为私有 text，不是完成聊天，也不是公开错误消息。</li>
+                <li>只有 stage 为 review_chapter 时才启用 chapter 标志，说明部分结果能不能保留是阶段属性。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="streaming-llm-interruption-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="preview-visibility-constraints">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>权限、版本与依赖约束下的预览可见性</h3>
+              <p>Preview Visibility Under Permission, Version, and Dependency Constraints</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">预览存在不等于可见：身份、版本、依赖任一不满足就不可见。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>chapter_preview 从 state 的 chapter_previews 中读取 chapter_id 对应的保存预览。</li>
+                <li>owner 不等于 actor、epoch 不等于 authority_epoch 或 dependency_allowed 不通过时，返回空对象。</li>
+                <li>预览不是静态文件，而是受版本和依赖约束的受控状态。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="preview-visibility-constraints" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="exception-message-sensitive-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 大语言模型 / 计算机科学</p>
+                <h3>异常消息的敏感信息边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>可以把异常消息想象成系统对外递出去的一张纸条。内部日志可以写得很细，但对外错误消息如果直接包含密钥、私有响应、用户数据或调试堆栈，就会把内部信息泄露到外部。2026-12-25 的 8f7afe9c 中，research_provider.py 在捕获 InterruptedChapterStream 时，会检查 secret in exc.text；如果命中，就转为 ProviderFailure(PROVIDER_RESPONSE_INVALID)。这个机制的关键不是捕获异常，而是把异常文本当作外部接口的一部分来管理：内部可以保留完整诊断，对外只保留足够稳定、足够安全的错误类别。就像餐厅后厨发现菜单打印故障，内部系统可以记录打印机 IP、数据库连接串和堆栈，但给顾客的小票只能写菜单暂时不可用，请稍后重试；如果把后厨的数据库密码印在小票上，故障就变成了安全事故。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>异常文本只要可能进入 API 响应、前端提示或日志转发，就需要被当作外部接口管理。</li>
+                <li>捕获异常只是第一步，真正边界是判断文本是否包含密钥、私有响应或用户数据。</li>
+                <li>命中敏感内容时，不直接抛出原始异常，而是转换为稳定、安全的通用失败类别。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>章节写作中断时，InterruptedChapterStream 的 text 里拼接了部分响应；如果其中恰好包含 API key 或私有材料，research_provider.py 检查 secret in exc.text 后，不暴露原始 text，而对外返回 PROVIDER_RESPONSE_INVALID。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为异常只要被捕获就安全。</li>
+                <li>认为异常消息只是内部日志，不需要净化。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>流式 LLM 响应的中断边界与部分结果封装</td><td>中断封装出的私有文本可能包含密钥或私有内容，公开前必须净化。</td></tr>
+                <tr><td>权限、版本与依赖约束下的预览可见性</td><td>二者都通过门控条件防止未验证或敏感状态进入用户可见接口。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果异常文本同时包含密钥、用户隐私和诊断堆栈，最小公开错误应保留哪些字段？</li>
+                <li>如何在保留内部可调试性的同时，让公开错误消息满足操作契约？</li>
+                <li>当多个异常转换层都可能暴露敏感信息时，应该在哪一层做最终净化？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="streaming-llm-interruption-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 计算机科学 / 软件工程</p>
+                <h3>流式 LLM 响应的中断边界与部分结果封装</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>流式 LLM 响应像直播字幕，内容是一段一段到达的。网络中断时，系统可能已经收到一部分文本，但不知道完整响应是否还会继续。2026-12-25 的 8f7afe9c 中，local_stream.py 在 SSE 接收中遇到 OSError 或 http.client.IncompleteRead 时，如果 chapter 为真且 parts 非空，就抛出 InterruptedChapterStream，并把已有 parts 拼接为私有 text。这个私有 text 被注释为私有部分响应，不是完成聊天，也不是公开错误消息。research_local.py 还显示只有 stage 为 review_chapter 时才启用 chapter 标志，说明部分结果能不能保留，不是全局属性，而是阶段属性。就像直播解说正在说“今天天气很”时突然断网，字幕系统不能把这句话当成完整句子存档，也不能直接对观众说系统崩溃；更合理的是标记为未完成字幕片段，等恢复后决定是补全、丢弃还是提示用户。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>先判断当前是否属于章节写作路径，再决定是否启用 chapter 标志。</li>
+                <li>只有已经收到非空 parts 时，半截文本才具备被封装为私有部分响应的前提。</li>
+                <li>中断结果不是全局可恢复内容，而是受阶段门控约束的私有状态。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>章节写作时 SSE 已收到三段草稿，随后发生 IncompleteRead。因为 chapter 为真且 parts 非空，系统抛出 InterruptedChapterStream，保留三段拼接文本为私有 text；如果 stage 不是 review_chapter，chapter 标志不启用，这段文本就不会走章节中断恢复路径。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要收到一些 token 就是成功。</li>
+                <li>认为网络中断就必须把已收内容全部丢弃。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>阶段门控与错误隔离</td><td>只有 review_chapter 或 CHAPTER 与 CHAPTER_RETRY 阶段才允许把中断流当作可恢复草稿。</td></tr>
+                <tr><td>未完成记录在历史摘要中的保留规则</td><td>半截响应被标记为 incomplete 后才能进入历史摘要。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 SSE 中断时 parts 为空，系统应该抛出中断异常还是普通网络失败？</li>
+                <li>如果 finish_reason 为 length 与网络 IncompleteRead 同时出现，应如何区分截断与中断？</li>
+                <li>部分草稿保留后，是否允许局部修复引用或 JSON schema，修复边界在哪里？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="preview-visibility-constraints">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学</p>
+                <h3>权限、版本与依赖约束下的预览可见性</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>预览接口不是简单的读数据库。只要数据存在，不一定就能给当前用户看。2026-12-25 的 8f7afe9c 中，review.py 新增 chapter_preview，从 state 的 chapter_previews 中读取 chapter_id 对应的保存预览；如果预览不存在、owner 不等于 actor 的字符串形式、epoch 不等于 project 的 authority_epoch 转成字符串后的值，或 dependency_allowed 不通过，就返回空对象。已可见的门控条件包括身份、权威版本和依赖权限，后续验证逻辑在 diff 中截断，不能补全完整规则。这个机制的意义在于，预览不是静态文件，而是受版本和依赖约束的受控状态：项目权威版本变化后，旧预览可能失效；依赖不满足时，预览可能引用了不允许的证据；owner 不匹配时，预览可能属于别人。返回空对象是一种保守策略：宁可让用户看不到，也不把未验证或过期状态误当作可用终稿。就像博物馆有一个未正式开放的展厅，即使有人知道展厅门牌号，也要同时满足预约人身份、展览版本和门禁权限才能进入；如果展览已经撤展或权限过期，系统不会展示旧照片，而是直接提示展厅不可用。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>owner 校验解决身份问题，防止看到别人的预览。</li>
+                <li>authority_epoch 校验解决版本问题，防止旧预览在项目权威版本变化后继续可用。</li>
+                <li>dependency_allowed 校验解决依赖问题，防止预览引用当前不允许的证据或状态。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>用户 A 保存了某章节预览，owner 为 A，epoch 为 7。当项目 authority_epoch 升到 8 后，即使 A 再请求该预览，chapter_preview 也会因 epoch 不匹配返回空对象；如果 dependency_allowed 判断依赖不满足，同样返回空对象。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为预览只要存在就应该可见。</li>
+                <li>认为权限只检查 owner 就足够。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>未完成记录在历史摘要中的保留规则</td><td>历史中的 incomplete 状态需要受控展示，而不是默认作为终稿。</td></tr>
+                <tr><td>异常消息的敏感信息边界</td><td>二者都通过门控条件防止未验证或敏感状态进入用户可见接口。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 owner 匹配但 authority_epoch 落后时，是否应该返回旧预览并标记 stale，还是返回空对象？</li>
+                <li>dependency_allowed 所依赖的依赖项变化时，预览可见性应如何触发重新验证？</li>
+                <li>在组件内部未展开的情况下，如何为 UnverifiedDraft 与 ChapterFragmentNotice 设计最小可见性测试？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同围绕 LLM 生成不完整时的状态边界展开：流式中断封装先决定半截文本是不是可保留的部分结果；异常消息边界决定失败时外部接口能暴露什么；预览可见性决定未验证或未完成状态是否允许被当前用户看见。三者构成从生成失败到用户可见状态的一条控制链。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">半截 SSE 响应不是完整聊天，异常消息不是内部日志，预览存在不等于可见。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果异常文本同时包含密钥、用户隐私和诊断堆栈，最小公开错误应保留哪些字段？</li>
+            <li>如果 SSE 中断时 parts 为空，系统应该抛出中断异常还是普通网络失败？</li>
+            <li>当 owner 匹配但 authority_epoch 落后时，是否应该返回旧预览并标记 stale，还是返回空对象？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>

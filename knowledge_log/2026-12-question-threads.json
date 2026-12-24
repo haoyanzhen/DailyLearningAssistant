@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-25-llm-aba22c1bdf",
+      "question": "部分草稿保留后，是否允许局部修复引用或 JSON schema，修复边界在哪里？",
+      "source_date": "2026-12-25",
+      "source_concept": "流式 LLM 响应的中断边界与部分结果封装",
+      "domain": "大语言模型 / 计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-llm-6988ee6e81",
+      "question": "如果 SSE 中断时 parts 为空，系统应该抛出中断异常还是普通网络失败？",
+      "source_date": "2026-12-25",
+      "source_concept": "流式 LLM 响应的中断边界与部分结果封装",
+      "domain": "大语言模型 / 计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-llm-3a8f8aa1a4",
+      "question": "如果 finish_reason 为 length 与网络 IncompleteRead 同时出现，应如何区分截断与中断？",
+      "source_date": "2026-12-25",
+      "source_concept": "流式 LLM 响应的中断边界与部分结果封装",
+      "domain": "大语言模型 / 计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-concept-f6e0eafd40",
+      "question": "当 owner 匹配但 authority_epoch 落后时，是否应该返回旧预览并标记 stale，还是返回空对象？",
+      "source_date": "2026-12-25",
+      "source_concept": "权限、版本与依赖约束下的预览可见性",
+      "domain": "软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-concept-caa8fefb06",
+      "question": "如何在保留内部可调试性的同时，让公开错误消息满足操作契约？",
+      "source_date": "2026-12-25",
+      "source_concept": "异常消息的敏感信息边界",
+      "domain": "软件工程 / 大语言模型 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-concept-bcd119cb14",
+      "question": "如果异常文本同时包含密钥、用户隐私和诊断堆栈，最小公开错误应保留哪些字段？",
+      "source_date": "2026-12-25",
+      "source_concept": "异常消息的敏感信息边界",
+      "domain": "软件工程 / 大语言模型 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-concept-974a3e5466",
+      "question": "当多个异常转换层都可能暴露敏感信息时，应该在哪一层做最终净化？",
+      "source_date": "2026-12-25",
+      "source_concept": "异常消息的敏感信息边界",
+      "domain": "软件工程 / 大语言模型 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-concept-3fa73b6cf0",
+      "question": "在组件内部未展开的情况下，如何为 UnverifiedDraft 与 ChapterFragmentNotice 设计最小可见性测试？",
+      "source_date": "2026-12-25",
+      "source_concept": "权限、版本与依赖约束下的预览可见性",
+      "domain": "软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
+      "id": "2026-12-25-concept-0c2da8a59b",
+      "question": "dependency_allowed 所依赖的依赖项变化时，预览可见性应如何触发重新验证？",
+      "source_date": "2026-12-25",
+      "source_concept": "权限、版本与依赖约束下的预览可见性",
+      "domain": "软件工程 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-25T06:19:57.762351+08:00",
+      "updated_at": "2026-12-25T06:19:57.762351+08:00"
+    },
+    {
       "id": "2026-12-24-passage-f3a5ff5118",
       "question": "完整兼容裁决规则在当日 diff 中未展开，后续应设计哪些测试用例来验证新旧格式映射的边界？",
       "source_date": "2026-12-24",

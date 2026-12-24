@@ -14,6 +14,30 @@
   <tbody>
     <tr>
       <td rowspan="3">
+        <a href="../daily_report/2026-12/2026-12-25-learning-report.html">2026-12-25</a>
+      </td>
+      <td>异常消息的敏感信息边界</td>
+      <td>软件工程 / 大语言模型 / 计算机科学</td>
+      <td>★★</td>
+      <td>异常消息不是内部日志的延伸，而是需要净化和边界控制的外部接口。</td>
+      <td>下一次可设计错误消息净化矩阵，比较 secret 命中、堆栈泄露、用户输入回显、多异常转换层时的公开字段、错误码和审计字段。</td>
+    </tr>
+    <tr>
+      <td>流式 LLM 响应的中断边界与部分结果封装</td>
+      <td>大语言模型 / 计算机科学 / 软件工程</td>
+      <td>★★★</td>
+      <td>流式响应中断时，系统要区分完整聊天、私有部分响应和公开错误，而不是把半截文本直接当结果。</td>
+      <td>下一次可设计 SSE 中断决策表，比较 parts 为空、chapter 为假、stage 非 review_chapter、system 非 CHAPTER、secret 命中时的异常类型、保留文本和公开错误。</td>
+    </tr>
+    <tr>
+      <td>权限、版本与依赖约束下的预览可见性</td>
+      <td>软件工程 / 计算机科学</td>
+      <td>★★★★</td>
+      <td>预览可见性由身份、权威版本和依赖权限共同决定，任何一项不满足都应保守返回空对象。</td>
+      <td>下一次可设计 chapter_preview 可见性矩阵，比较 owner 不匹配、epoch 落后、dependency 不通过、预览缺失和后续验证截断时的返回空对象、错误码与前端状态。</td>
+    </tr>
+<tr>
+      <td rowspan="3">
         <a href="../daily_report/2026-12/2026-12-24-learning-report.html">2026-12-24</a>
       </td>
       <td>论文-passage 双层引用标签与新旧格式兼容</td>
