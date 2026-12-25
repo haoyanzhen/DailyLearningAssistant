@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-26-concept-f95dcc6ab9",
+      "question": "如何设计一张离线回放审计表，记录 wire JSON 哈希、生成参数、evidence 一致性、source 映射数量以及 request 与 result 的一致性？",
+      "source_date": "2026-12-26",
+      "source_concept": "离线回放中的请求一致性校验与固定生成参数",
+      "domain": "大语言模型 / 计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-8913db4b4a",
+      "question": "如何设计一张阶段门控决策表，比较 review_chapter 与非 review_chapter、CHAPTER 与 CHAPTER_RETRY 以及其他 system、不同异常类型下的保留文本和公开错误？",
+      "source_date": "2026-12-26",
+      "source_concept": "阶段门控与错误隔离",
+      "domain": "软件工程 / 大语言模型 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-72922468d6",
+      "question": "如何设计一张同稿审核对照表，明确记录输入摘要、证据结构、耗时、输出长度、截断状态和意见数量？",
+      "source_date": "2026-12-26",
+      "source_concept": "多模型同稿审核对照",
+      "domain": "大语言模型 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-5f987264ec",
+      "question": "截断状态应该被视为模型质量问题、参数预算问题，还是需要结合阶段和输入条件共同判断的结果？",
+      "source_date": "2026-12-26",
+      "source_concept": "多模型同稿审核对照",
+      "domain": "大语言模型 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-56a667d945",
+      "question": "如果不同模型组合看到的证据顺序或 source 映射不同，输出长度和审核意见还能直接比较吗？",
+      "source_date": "2026-12-26",
+      "source_concept": "多模型同稿审核对照",
+      "domain": "大语言模型 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-426e7b14f0",
+      "question": "如何保证转为通用 provider 失败时，既不泄露内部异常细节，又保留足够的审计线索？",
+      "source_date": "2026-12-26",
+      "source_concept": "阶段门控与错误隔离",
+      "domain": "软件工程 / 大语言模型 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-3b33d8d579",
+      "question": "如果 wire JSON 的 SHA-256 相同，但消息角色顺序或系统指令长度发生变化，实验能否把差异归因到候选提示词？",
+      "source_date": "2026-12-26",
+      "source_concept": "离线回放中的请求一致性校验与固定生成参数",
+      "domain": "大语言模型 / 计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-25d3aae094",
+      "question": "已有 result.json 时，request.json 与当前请求一致需要覆盖哪些字段，才能认为旧结果可以安全复用？",
+      "source_date": "2026-12-26",
+      "source_concept": "离线回放中的请求一致性校验与固定生成参数",
+      "domain": "大语言模型 / 计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
+      "id": "2026-12-26-concept-030f706dbb",
+      "question": "当 parts 为空、finish_reason 为 length 且同时出现网络异常时，阶段条件应如何参与错误分类？",
+      "source_date": "2026-12-26",
+      "source_concept": "阶段门控与错误隔离",
+      "domain": "软件工程 / 大语言模型 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-26T06:10:17.178415+08:00",
+      "updated_at": "2026-12-26T06:10:17.178415+08:00"
+    },
+    {
       "id": "2026-12-25-llm-aba22c1bdf",
       "question": "部分草稿保留后，是否允许局部修复引用或 JSON schema，修复边界在哪里？",
       "source_date": "2026-12-25",

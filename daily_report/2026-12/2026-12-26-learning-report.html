@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-26 学习笔记日报</title>
+    <meta name="description" content="今日围绕多模型同稿审核、阶段门控错误隔离与离线回放一致性，强调固定输入、条件控制和可审计复现。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261226-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-26</p>
+        <h1>固定条件，让差异可解释</h1>
+        <p>今天从同稿审核、阶段门控到离线回放，围绕可控条件与证据边界展开。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>可控条件与可审计比较</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>多模型同稿审核对照</strong>
+                <small>同稿比较先固定条件，再谈模型差异。</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>阶段门控与错误隔离</strong>
+                <small>异常是否可恢复，要看阶段和角色是否…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>离线回放中的请求一致性校验…</strong>
+                <small>回放先固定请求身份和参数，再判断旧…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同围绕一个朴素原则：要让差异可解释，就必须让条件可控；条件不满足时，系统应拒绝、转换或隔离，而不是把结果混在一起。多模型同稿审核对照强调同一输入和证据结构下的可比性；阶段门控与错误隔离强调异常语义要绑定阶段和角色条件；离线回放中的请求一致性校验与固定生成参数强调请求身份和生成条件必须稳定。从更深层看，离线回放中的 wire JSON 哈希是内容身份锚点，source 映射长度 79 是结构数量断言，而多模型比较中的输出长度、截断状态和审核意见都必须建立在输入没有漂移的前提上。阶段门控与回放一致性也共享“条件不满足则拒绝或转换”的思想，但二者机制不同，不能互相替代。需要特别注意证据边界：这些结论来自局部实现和局部页面，材料没有展开完整运行结果；多模型页面局部可见 Qwen → Qwen 输出 8192、意见为截断，Qwen → DeepSeek 输出 564、意见为 4 条，但第三个模型未展开，不能断言完整三模型运行已经完成。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["可控条件与可审计比较"])
+  concept1["多模型同稿审核对照"]
+  hub --&gt; concept1
+  concept2["阶段门控与错误隔离"]
+  hub --&gt; concept2
+  concept3["离线回放中的请求一致性校验与固定生成参数"]
+  hub --&gt; concept3
+  concept1 --&gt; concept3
+  concept1 --&gt; concept2
+  related1["内容哈希与集合基数断言"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept3
+  concept2 --&gt; concept1
+  related2["内容哈希与清单完整性校验"]
+  concept2 --&gt; related2
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  concept3 --&gt; related1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="multi-model-same-draft-review">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>多模型同稿审核对照</h3>
+              <p>Multi-Model Same-Draft Review Comparison</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">同稿比较先固定条件，再谈模型差异。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>比较不同模型组合前，要尽量固定同一份草稿、输入、证据结构和生成条件。</li>
+                <li>输出长度、截断状态、耗时和意见数量是诊断信号，不能单独等同于质量高低。</li>
+                <li>局部可见两组对照不能替代完整三模型实测，第三个模型未展开需标为待确认。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="multi-model-same-draft-review" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="stage-gating-error-isolation">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 大语言模型 / 计算机科学</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>阶段门控与错误隔离</h3>
+              <p>Stage Gating and Error Isolation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">异常是否可恢复，要看阶段和角色是否允许。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>同一种异常在不同处理阶段可能有不同含义，不能统一恢复。</li>
+                <li>可恢复部分结果受 stage 与 system 条件限制，例如 review_chapter 与 CHAPTER/CHAPTER_RETRY。</li>
+                <li>阶段门控的核心是错误语义隔离，防止特殊恢复扩散到其他流程。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="stage-gating-error-isolation" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="offline-replay-request-consistency">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 计算机科学 / 软件工程</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>离线回放中的请求一致性校验与固定生成参数</h3>
+              <p>Offline Replay Request Consistency and Fixed Generation Parameters</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">回放先固定请求身份和参数，再判断旧结果能否复用。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>离线回放要先固定 wire JSON、模型参数、evidence 与 source 映射等实验条件。</li>
+                <li>已有 result.json 不能直接复用，必须先校验 request.json 与当前请求一致。</li>
+                <li>SHA-256 哈希固定内容身份，结构断言检查证据约束，但局部实现不等于回放成功。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="offline-replay-request-consistency" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="multi-model-same-draft-review">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程</p>
+                <h3>多模型同稿审核对照</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>多模型同稿审核对照，是把同一份草稿、尽量相同的输入和证据结构交给不同模型组合去审核，再比较它们给出的输出、耗时、截断状态和审核意见。它的核心不是简单判断哪个模型更聪明，而是控制变量：如果输入变了、证据变了或生成条件变了，那么输出差异就很难说是模型造成的。材料中的 flash32/index.html 展示了同一草稿在不同模型组合下的对照表，字段包括输入、输出、耗时和意见；局部可见 Qwen → Qwen 输出 8192、意见为截断，Qwen → DeepSeek 输出 564、意见为 4 条。这个例子说明，输出长度和截断状态本身就是需要记录的诊断信号，但不能单独等同于质量高低。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>控制变量：输入、证据结构和生成条件尽量一致，输出差异才更容易归因到模型组合。</li>
+                <li>诊断信号分层：输出长度、截断、耗时和意见数量分别反映预算、完整性、成本和反馈密度，需要共同解释。</li>
+                <li>证据边界：局部页面只能支持已展示字段，未展开的模型或完整运行不能写成已完成。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>同一份章节草稿交给两个模型组合审核，一个组合显示输出 8192、意见为截断，另一个组合显示输出 564、意见为 4 条；合理做法是先固定并记录输入、evidence、source 映射和生成参数，再比较输出长度、截断、耗时和意见，不能只凭长度判定第二个组合更好。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把输出更短直接当成更好，或把输出更长直接当成更差；长度、截断、耗时和意见数量不能脱离输入一致性直接下结论。</li>
+                <li>把局部页面里的两组对照当成完整三模型实测；第三个模型未展开，只能标注为待确认。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>离线回放中的请求一致性校验与固定生成参数</td><td>只有请求、证据和生成条件被固定后，不同模型组合的输出差异才更容易归因。</td></tr>
+                <tr><td>阶段门控与错误隔离</td><td>截断、中断和意见数量需要放在明确阶段语义下解释；局部页面未展开阶段字段，可作为待确认关联。</td></tr>
+                <tr><td>内容哈希与集合基数断言</td><td>输入身份和证据结构若发生变化，模型差异就可能被输入变化污染。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果不同模型组合看到的证据顺序或 source 映射不同，输出长度和审核意见还能直接比较吗？</li>
+                <li>截断状态应该被视为模型质量问题、参数预算问题，还是需要结合阶段和输入条件共同判断的结果？</li>
+                <li>如何设计一张同稿审核对照表，明确记录输入摘要、证据结构、耗时、输出长度、截断状态和意见数量？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="stage-gating-error-isolation">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 大语言模型 / 计算机科学</p>
+                <h3>阶段门控与错误隔离</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>阶段门控与错误隔离，说的是同一种异常在不同处理阶段可能有不同含义，所以系统不能在所有地方都用同一套恢复办法。材料中，research_local.py 用 stage == review_chapter 决定 LocalStream 是否启用章节中断恢复；research_provider.py 捕获 InterruptedChapterStream 后，如果 system 不属于 CHAPTER 或 CHAPTER_RETRY，就转为 ProviderFailure 的 PROVIDER_RESPONSE_INVALID。换句话说，可恢复的部分草稿被限制在章节写作或章节重试的语义范围内，其他阶段不应复用这种特殊处理。关键不是“捕获了异常”，而是“这个阶段是否允许把中断结果当作可恢复内容”。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>异常语义绑定阶段：同一中断结果在章节写作或章节重试阶段可能可恢复，在其他阶段应转为通用失败。</li>
+                <li>门控条件组合：stage 与 system 共同决定是否进入特殊恢复逻辑，而不是只看异常类型。</li>
+                <li>错误隔离：把特殊恢复限制在明确边界内，防止章节草稿恢复语义扩散到其他流程。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设流程处于 review_chapter，且进入章节中断恢复的 LocalStream 被启用，系统可以把中断流交给章节恢复逻辑处理；若在另一个系统中捕获到 InterruptedChapterStream，但 system 不在 CHAPTER 或 CHAPTER_RETRY，就应转为 PROVIDER_RESPONSE_INVALID，而不是继续沿用章节草稿恢复规则。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要捕获了中断异常，就应该保留部分结果并继续恢复；是否可恢复要受 stage 和 system 条件限制。</li>
+                <li>把阶段门控理解成简单的 if 判断，没有看到它真正做的是错误语义隔离，防止特殊恢复扩散。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>离线回放中的请求一致性校验与固定生成参数</td><td>两者共享“条件不满足就拒绝或转换”的控制思想，但阶段门控决定错误语义是否可恢复，回放一致性决定旧结果是否可复用。</td></tr>
+                <tr><td>多模型同稿审核对照</td><td>截断和中断结果必须放在明确阶段条件下解释；局部页面未展开阶段字段，因此只能作为待确认线索。</td></tr>
+                <tr><td>内容哈希与清单完整性校验</td><td>两者都体现边界检查：一个检查阶段与异常条件，一个检查内容身份和结构完整，不能互相替代。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何设计一张阶段门控决策表，比较 review_chapter 与非 review_chapter、CHAPTER 与 CHAPTER_RETRY 以及其他 system、不同异常类型下的保留文本和公开错误？</li>
+                <li>当 parts 为空、finish_reason 为 length 且同时出现网络异常时，阶段条件应如何参与错误分类？</li>
+                <li>如何保证转为通用 provider 失败时，既不泄露内部异常细节，又保留足够的审计线索？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="offline-replay-request-consistency">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 计算机科学 / 软件工程</p>
+                <h3>离线回放中的请求一致性校验与固定生成参数</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>离线回放中的请求一致性校验与固定生成参数，是为了让一次模型实验可以被复盘、审计和比较。材料中，flash32/experiment.py 使用 replay31/trial1/capture 的捕获文件作为回放输入，对 audit 与 write 的 wire JSON 做 SHA-256 校验，并与 replay31/verify/sha256.json 比对。脚本还固定 model 为 deepseek-flash、max_tokens 为 8192、temperature 为 0、reasoning_effort 为 none、thinking disabled、stream=true、response_format 为 json_object 类型。与此同时，脚本断言 audit 与 write 的 evidence 相同，从 evidence.passages 构造 source 映射并断言长度为 79，还要求 audit query 能由 ChapterDraft 通过 assessment_context 生成。send 在已有 result.json 时，会先校验 request.json 与当前请求是否一致，再决定返回已有结果。这些机制共同防止请求身份漂移和隐式重试，使实验更可复现、更可审计。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>请求身份锚点：wire JSON 的 SHA-256 用于固定内容身份，避免输入漂移。</li>
+                <li>生成参数固定：model、max_tokens、temperature、reasoning_effort、stream、response_format 等需要显式记录。</li>
+                <li>结果复用门控：已有 result.json 只有在 request.json 与当前请求一致时才可返回，防止旧结果冒充当前结果。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>假设系统中已经存在一个 result.json。当前请求到来时，send 不应直接把它当作缓存命中，而要先比较 request.json 与当前请求是否一致；如果不一致，旧结果就不能冒充当前结果。再比如 audit 与 write 的 evidence 必须相同，source 映射长度必须为 79，这些断言是在检查请求背后的证据结构没有意外变化。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为 SHA-256 相同就代表所有语义都一定相同；材料只能确认脚本对 wire JSON 做了哈希校验，角色顺序、系统指令长度变化等历史问题仍待确认。</li>
+                <li>看到已有 result.json 就直接复用；材料显示 send 会先校验 request.json 与当前请求一致，只有一致时才返回。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>多模型同稿审核对照</td><td>只有先固定请求身份、evidence 和生成参数，不同模型组合的输出长度、耗时和意见才具有可比性。</td></tr>
+                <tr><td>阶段门控与错误隔离</td><td>两者共享条件控制思想，但回放一致性负责判断请求和结果是否还能对应，阶段门控负责判断异常在哪个阶段应被怎样解释。</td></tr>
+                <tr><td>内容哈希与集合基数断言</td><td>wire JSON 的 SHA-256 校验固定内容身份，evidence 一致和 source 映射长度断言检查结构约束，但局部实现证据不能替代完整运行验证。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 wire JSON 的 SHA-256 相同，但消息角色顺序或系统指令长度发生变化，实验能否把差异归因到候选提示词？</li>
+                <li>已有 result.json 时，request.json 与当前请求一致需要覆盖哪些字段，才能认为旧结果可以安全复用？</li>
+                <li>如何设计一张离线回放审计表，记录 wire JSON 哈希、生成参数、evidence 一致性、source 映射数量以及 request 与 result 的一致性？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同围绕一个朴素原则：要让差异可解释，就必须让条件可控；条件不满足时，系统应拒绝、转换或隔离，而不是把结果混在一起。多模型同稿审核对照强调同一输入和证据结构下的可比性；阶段门控与错误隔离强调异常语义要绑定阶段和角色条件；离线回放中的请求一致性校验与固定生成参数强调请求身份和生成条件必须稳定。从更深层看，离线回放中的 wire JSON 哈希是内容身份锚点，source 映射长度 79 是结构数量断言，而多模型比较中的输出长度、截断状态和审核意见都必须建立在输入没有漂移的前提上。阶段门控与回放一致性也共享“条件不满足则拒绝或转换”的思想，但二者机制不同，不能互相替代。需要特别注意证据边界：这些结论来自局部实现和局部页面，材料没有展开完整运行结果；多模型页面局部可见 Qwen → Qwen 输出 8192、意见为截断，Qwen → DeepSeek 输出 564、意见为 4 条，但第三个模型未展开，不能断言完整三模型运行已经完成。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">要让差异可解释，就必须让条件可控。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如何设计同稿审核对照表，记录输入摘要、证据结构、耗时、输出长度、截断状态和意见数量？</li>
+            <li>如何设计阶段门控决策表，比较不同 stage、system、异常类型和部分结果状态下的保留、恢复、转换与公开错误？</li>
+            <li>如何设计离线回放审计表，记录 wire JSON 哈希、生成参数、evidence 一致性、source 映射数量以及 request 与 result 的一致性？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
