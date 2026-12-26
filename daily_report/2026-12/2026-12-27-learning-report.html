@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-27 学习笔记日报</title>
+    <meta name="description" content="今日学习内容哈希、集合相等与字段级哈希，理解恢复材料身份、结构完整和请求归因边界如何共同支撑可信回放。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261227-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-27</p>
+        <h1>内容身份、结构完整与归因边界</h1>
+        <p>今天从恢复快照、source 映射和 wire JSON 哈希出发，学习如何把输入材料从存在升级为可验证。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>输入材料可信性：身份、结构与归因边界</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>内容哈希与清单完整性校验</strong>
+                <small>文件在不在只是快递盒完好，哈希加清…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>集合相等与基数断言作为一致…</strong>
+                <small>人数相同不等于名单相同，结构完整要…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>字段级哈希与整体请求身份的…</strong>
+                <small>照片相同只说明拍到的部分相同，哈希…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同回答一个可迁移问题：在恢复、回放和实验审计中，如何证明输入材料足够可信。内容哈希与清单完整性校验提供单个对象和整体清单的身份锚点；集合相等与基数断言提供结构是否恰好完整的数学检查；字段级哈希与整体请求身份的归因边界则提醒我们，哈希相同只证明被哈希字节相同，不能自动推出整体请求相同或输出差异可归因。它们形成从易到难的阶梯：先确认内容身份，再确认结构完整，最后确认证据范围能支撑到哪一层结论。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["输入材料可信性：身份、结构与归因边界"])
+  concept1["内容哈希与清单完整性校验"]
+  hub --&gt; concept1
+  concept2["集合相等与基数断言作为一致性校验"]
+  hub --&gt; concept2
+  concept3["字段级哈希与整体请求身份的归因边界"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["输入材料可信性：身份、结构与归因边界"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="content-hash-manifest-integrity">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>内容哈希与清单完整性校验</h3>
+              <p>Content Hash and Manifest Integrity Verification</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">文件在不在只是快递盒完好，哈希加清单才证明包裹身份和数量。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>manifest 声明恢复材料应有的键结构，逐文件 SHA-256 固定每个文件的内容身份。</li>
+                <li>实际文件集合必须等于 manifest 键集合加 manifest.json，并检查符号链接、必需键和路径前缀。</li>
+                <li>负例断言必须拒绝空 manifest、删除 manifest 第一项等明显不完整或结构错误输入。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="content-hash-manifest-integrity" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="set-equality-cardinality-consistency">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 计算机科学</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>集合相等与基数断言作为一致性校验</h3>
+              <p>Set Equality and Cardinality Assertions</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">人数相同不等于名单相同，结构完整要集合相等加基数正确。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>集合相等要求 A 中每个元素都在 B 中，且 B 中每个元素都在 A 中。</li>
+                <li>基数断言检查元素数量是否符合预期，例如 source 映射长度等于 79。</li>
+                <li>二者结合可检查实际文件、映射或引用集合是否恰好覆盖预期结构，防止缺失、多余和重复。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="set-equality-cardinality-consistency" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="field-hash-request-attribution-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 大语言模型 / 软件工程</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>字段级哈希与整体请求身份的归因边界</h3>
+              <p>Field-level Hashing and Request Identity Attribution Boundary</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">照片相同只说明拍到的部分相同，哈希范围决定能归因到哪一层。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>哈希相同只证明被哈希字节的身份，不自动证明未哈希字段未变化。</li>
+                <li>字段级哈希的作用域决定可证明范围，user content 哈希不覆盖消息角色顺序、系统指令长度或生成参数。</li>
+                <li>完整 wire JSON 哈希相同仍需确认其是否包含全部影响输出的字段，以及字节相同是否等价于语义相同。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="field-hash-request-attribution-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="content-hash-manifest-integrity">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程</p>
+                <h3>内容哈希与清单完整性校验</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>内容哈希与清单完整性校验的核心，是把恢复操作从相信目录存在升级为验证身份与结构都可验证。可以把它想象成验收一个搬家包裹：manifest 是包裹清单，SHA-256 是每个文件的指纹，文件集合相等是核对包裹数量，符号链接检查是防止有人把真实包裹换成指向别处的假标签，key-version 校验则是确认钥匙版本一致。e8cce05a 中 linux16/restore.py 校验 manifest JSON 序列化 SHA-256、必需键 key-version 与 member.dump、至少一个 knowledge-files/ 前缀键、逐文件 SHA-256、keys/llm-demo.key 与 base/key-version 内容哈希一致，并要求基目录无符号链接、文件集合等于 manifest 键集合加 manifest.json；脚本还对 verified({}) 和删除 manifest 第一项后的负例断言失败。这说明完整性校验不能只跑正例，还要能拒绝明显不完整或结构错误的输入。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>内容身份：逐文件 SHA-256 证明文件内容指纹，而不是只证明文件存在。</li>
+                <li>结构清单：manifest 声明应有键集合，必需键和前缀键约束恢复材料的最低结构。</li>
+                <li>边界与负例：文件集合相等、无符号链接和负例断言共同防止缺失、多余、替换和结构错误。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>恢复一个实验快照前，restore.py 先读取 manifest.json，检查 key-version 和 member.dump 是否存在，检查是否有至少一个 knowledge-files/ 前缀键，对每个文件计算 SHA-256 并与 manifest 记录比较，再列出基目录实际文件集合，要求它等于 manifest 键集合加 manifest.json，且没有符号链接；如果测试把 manifest 第一项删除，或传入空 manifest，断言应失败，从而阻止恢复继续。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为有 manifest、文件存在或一个总哈希就够了；总哈希可能只覆盖某个序列化结果，不能发现逐文件替换、符号链接、路径边界或结构缺失。</li>
+                <li>以为正例通过就足够；完整性校验必须能拒绝空 manifest、删除第一项等明显不完整输入。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>集合相等与基数断言作为一致性校验</td><td>文件集合等于 manifest 键集合加 manifest.json 是结构完整的数学表达，为清单完整性提供可检查基础。</td></tr>
+                <tr><td>字段级哈希与整体请求身份的归因边界</td><td>内容哈希提供身份锚点，但哈希范围不同会改变可证明的结论，不能把局部身份直接扩大为整体请求身份。</td></tr>
+                <tr><td>输入材料可信性：身份、结构与归因边界</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 manifest 本身被篡改，仅靠逐文件哈希能否发现，还需要哪些外部信任根或签名机制？</li>
+                <li>当 bytes 相同但 sha256 不同，或 sha256 算法升级时，如何建立旧身份映射和最小审计字段？</li>
+                <li>符号链接检查、路径前缀检查和文件集合相等分别防止哪类风险，哪些风险不能互相替代？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="set-equality-cardinality-consistency">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 计算机科学</p>
+                <h3>集合相等与基数断言作为一致性校验</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>集合相等与基数断言作为一致性校验，是把结构完整从感觉对变成数学上可检查。高中数学里，集合 A 等于集合 B，意味着 A 中每个元素都在 B 中，且 B 中每个元素都在 A 中；基数则是集合中元素的数量。e8cce05a 中 flash32/experiment.py 从 evidence.passages 构造 source 映射，并断言 len(source) == 79，这检查的是 source 映射的基数是否符合预期；linux16/restore.py 要求基目录实际文件集合等于 manifest 键集合加 manifest.json，这检查的是实际结构是否恰好覆盖清单结构。二者共同说明，内容哈希只能证明单个内容身份，集合相等和基数断言进一步证明结构是否完整，避免缺失、多余和重复。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>集合相等是双向包含关系，比单纯计数更严格，能同时约束缺失和多余。</li>
+                <li>基数断言提供数量预期，适合检查映射长度、文件数量等可数结构。</li>
+                <li>缺失、多余和重复是三类不同结构错误，需要集合比较和键级检查共同识别。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>experiment.py 从 evidence.passages 构造 source 映射后，如果预期有 79 个 source，就断言 len(source) == 79；restore.py 则把基目录实际文件集合与 manifest 键集合加 manifest.json 比较，如果多一个临时文件、少一个知识文件，或 manifest 键集合发生变化，集合不等，校验失败。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为数量相等就等于结构相等；数量相等可能掩盖缺失一个又多余一个。</li>
+                <li>以为每个文件哈希正确就足够；逐文件哈希只证明被检查文件的内容身份，不证明目录中没有额外文件，也不证明映射没有重复键或漏键。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内容哈希与清单完整性校验</td><td>manifest 文件集合相等和 source 映射长度断言是结构完整的数学基础，支撑内容身份校验从单文件扩展到整体清单。</td></tr>
+                <tr><td>字段级哈希与整体请求身份的归因边界</td><td>完整 wire JSON 是否覆盖全部关键字段也可以转化为字段集合相等和基数断言，用于检查归因证据范围。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 source 映射长度等于 79，但存在重复 source 或漏掉某个 passage 时，仅靠基数断言能否发现？</li>
+                <li>如何设计集合相等检查，使缺失、多余和重复三类结构错误都能被分别识别？</li>
+                <li>在引用映射中，token 集合、evidence 集合和映射基数应满足哪些约束，才能判断映射完整且可降级？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="field-hash-request-attribution-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 大语言模型 / 软件工程</p>
+                <h3>字段级哈希与整体请求身份的归因边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>字段级哈希与整体请求身份的归因边界，讨论的是一个哈希值能证明什么、不能证明什么。哈希像照片：照片相同只说明被拍的那部分相同，不能说明没拍的部分没变。e8cce05a 中 flash32/experiment.py 对 wire JSON 做 SHA-256 校验，说明材料中存在用哈希固定请求身份的局部线索；历史问题进一步提出，如果 wire JSON 或 user content 的 SHA-256 相同，但消息角色顺序、系统指令长度或生成参数发生变化，实验能否把输出差异归因到候选提示词。这里基于当日材料可确认的是：wire JSON SHA-256 校验只证明被哈希字节的身份；若哈希范围只是部分字段，未纳入哈希的字段仍可变化。因此要区分字节相同、字段相同、语义相同和可归因相同，不能把局部一致性误认为整体一致性。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>哈希是字节身份工具，证明范围由哈希对象和序列化规则决定。</li>
+                <li>字段级哈希只能覆盖被纳入哈希的字段，未覆盖字段的变化不能由该哈希排除。</li>
+                <li>归因需要把影响输出的变量全部纳入证据范围，或显式声明豁免和不可归因边界。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>实验 A 和实验 B 的 user content SHA-256 相同，但 A 的消息顺序是 system 后 user，B 是 user 后 system，或 B 的系统指令长度不同。由于 user content 哈希未覆盖消息角色顺序和系统指令，不能仅凭 user content 哈希相同就说两次请求身份相同；如果完整 wire JSON 哈希也相同，则被哈希的字节序列相同，但仍需确认 wire JSON 是否包含全部影响输出的字段。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为 wire JSON 哈希相同就等于整个 LLM 请求语义相同；即使完整 wire JSON 哈希相同，也需要确认它是否包含全部影响输出的字段。</li>
+                <li>以为 user content 哈希相同就能排除角色顺序、系统指令长度和生成参数变化；哈希作用域决定证明范围，未覆盖字段仍可能变化。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>内容哈希与清单完整性校验</td><td>内容哈希提供身份锚点，但字段级哈希的归因能力取决于哈希对象是完整 wire JSON、部分字段还是规范化语义结构。</td></tr>
+                <tr><td>集合相等与基数断言作为一致性校验</td><td>完整 wire JSON 是否覆盖全部关键字段也可以转化为字段集合相等和基数断言，用于检查归因证据是否完整。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果完整 wire JSON 的 SHA-256 相同，但 JSON 字段顺序不同，哈希相同是否一定意味着语义相同，需要哪些规范化规则？</li>
+                <li>当 user content 哈希相同但系统指令长度变化时，应记录哪些审计字段才能判断输出差异不可归因？</li>
+                <li>如何设计字段级哈希清单，使每个影响 LLM 输出的变量都有明确哈希覆盖或显式豁免？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同回答一个可迁移问题：在恢复、回放和实验审计中，如何证明输入材料足够可信。内容哈希与清单完整性校验提供单个对象和整体清单的身份锚点；集合相等与基数断言提供结构是否恰好完整的数学检查；字段级哈希与整体请求身份的归因边界则提醒我们，哈希相同只证明被哈希字节相同，不能自动推出整体请求相同或输出差异可归因。它们形成从易到难的阶梯：先确认内容身份，再确认结构完整，最后确认证据范围能支撑到哪一层结论。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">先确认内容身份，再确认结构完整，最后确认证据范围能支撑到哪一层结论。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如果 manifest 本身被篡改，仅靠逐文件哈希能否发现，还需要哪些外部信任根或签名机制？</li>
+            <li>当 source 映射长度等于 79，但存在重复 source 或漏掉某个 passage 时，仅靠基数断言能否发现？</li>
+            <li>如果完整 wire JSON 的 SHA-256 相同，但 JSON 字段顺序不同，哈希相同是否一定意味着语义相同，需要哪些规范化规则？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>

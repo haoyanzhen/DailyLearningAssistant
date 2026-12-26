@@ -3,6 +3,96 @@
   "year_month": "2026-12",
   "threads": [
     {
+      "id": "2026-12-27-concept-db552794a2",
+      "question": "当 user content 哈希相同但系统指令长度变化时，应记录哪些审计字段才能判断输出差异不可归因？",
+      "source_date": "2026-12-27",
+      "source_concept": "字段级哈希与整体请求身份的归因边界",
+      "domain": "计算机科学 / 大语言模型 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-d839bfc4e0",
+      "question": "符号链接检查、路径前缀检查和文件集合相等分别防止哪类风险，哪些风险不能互相替代？",
+      "source_date": "2026-12-27",
+      "source_concept": "内容哈希与清单完整性校验",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-bdf2b968fa",
+      "question": "如何设计集合相等检查，使缺失、多余和重复三类结构错误都能被分别识别？",
+      "source_date": "2026-12-27",
+      "source_concept": "集合相等与基数断言作为一致性校验",
+      "domain": "数学 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-ba6b6ce80e",
+      "question": "当 source 映射长度等于 79，但存在重复 source 或漏掉某个 passage 时，仅靠基数断言能否发现？",
+      "source_date": "2026-12-27",
+      "source_concept": "集合相等与基数断言作为一致性校验",
+      "domain": "数学 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-7c51953b7c",
+      "question": "当 bytes 相同但 sha256 不同，或 sha256 算法升级时，如何建立旧身份映射和最小审计字段？",
+      "source_date": "2026-12-27",
+      "source_concept": "内容哈希与清单完整性校验",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-71e9fdf847",
+      "question": "如何设计字段级哈希清单，使每个影响 LLM 输出的变量都有明确哈希覆盖或显式豁免？",
+      "source_date": "2026-12-27",
+      "source_concept": "字段级哈希与整体请求身份的归因边界",
+      "domain": "计算机科学 / 大语言模型 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-6cea327f7e",
+      "question": "如果完整 wire JSON 的 SHA-256 相同，但 JSON 字段顺序不同，哈希相同是否一定意味着语义相同，需要哪些规范化规则？",
+      "source_date": "2026-12-27",
+      "source_concept": "字段级哈希与整体请求身份的归因边界",
+      "domain": "计算机科学 / 大语言模型 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-51980ca9ea",
+      "question": "如果 manifest 本身被篡改，仅靠逐文件哈希能否发现，还需要哪些外部信任根或签名机制？",
+      "source_date": "2026-12-27",
+      "source_concept": "内容哈希与清单完整性校验",
+      "domain": "计算机科学 / 软件工程",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
+      "id": "2026-12-27-concept-217ccc1da2",
+      "question": "在引用映射中，token 集合、evidence 集合和映射基数应满足哪些约束，才能判断映射完整且可降级？",
+      "source_date": "2026-12-27",
+      "source_concept": "集合相等与基数断言作为一致性校验",
+      "domain": "数学 / 计算机科学",
+      "status": "open",
+      "created_at": "2026-12-27T06:12:35.345760+08:00",
+      "updated_at": "2026-12-27T06:12:35.345760+08:00"
+    },
+    {
       "id": "2026-12-26-concept-f95dcc6ab9",
       "question": "如何设计一张离线回放审计表，记录 wire JSON 哈希、生成参数、evidence 一致性、source 映射数量以及 request 与 result 的一致性？",
       "source_date": "2026-12-26",
