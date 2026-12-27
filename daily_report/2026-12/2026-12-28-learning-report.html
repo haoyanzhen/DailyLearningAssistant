@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-28 学习笔记日报</title>
+    <meta name="description" content="今日复习引用映射覆盖冲突、部分结果修复边界与多信号异常分类，形成身份、边界和裁决判断框架。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261228-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-28</p>
+        <h1>引用、修复与异常裁决</h1>
+        <p>当日无新增工程变更，基于最近有效候选做复习深化，聚焦证据身份、半截结果与故障归因。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>证据身份、局部修复与多信号裁决</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>引用映射的覆盖完整性与冲突…</strong>
+                <small>引用不是数量正确即可，还要有稳定身…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>部分结果可修复性的最小边界</strong>
+                <small>只修能证明的部分，不猜模型意图。</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>多信号异常分类中的优先级与…</strong>
+                <small>多信号并存时，先定来源和强度，再定…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">这三个概念构成一条从证据到结果再到故障处理的链路。引用映射解决证据身份是否可查，部分结果可修复性解决半截输出能否继续，多信号异常分类解决失败事件如何稳定归类。它们共享同一个底层思想：外部可见状态必须来自可验证边界，而不是来自猜测或数量巧合。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["证据身份、局部修复与多信号裁决"])
+  concept1["引用映射的覆盖完整性与冲突裁决"]
+  hub --&gt; concept1
+  concept2["部分结果可修复性的最小边界"]
+  hub --&gt; concept2
+  concept3["多信号异常分类中的优先级与互斥性"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["证据身份、局部修复与多信号裁决"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="citation-mapping-coverage-conflict">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>引用映射的覆盖完整性与冲突裁决</h3>
+              <p>Citation Mapping Coverage and Conflict Resolution</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">引用不是数量正确即可，还要有稳定身份、唯一映射和可解释降级。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>每个出现过的引用 token 都要有合法映射，且被引用 evidence 可访问。</li>
+                <li>未知 token、映射冲突、重复 occurrence 和旧新格式混用需要明确降级或 citation_issue。</li>
+                <li>数量相等不能证明映射完整，必须检查覆盖、唯一和身份稳定。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="citation-mapping-coverage-conflict" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="partial-result-repair-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 计算机科学 / 软件工程</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>部分结果可修复性的最小边界</h3>
+              <p>Partial Result Repair Boundary</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">只修能证明的部分，不猜模型意图。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>局部修复成立需要缺失字段可由已验证上下文唯一推导。</li>
+                <li>修复不能改变已验证语义，也不能破坏 schema、引用身份和审计边界。</li>
+                <li>缺失字段若是模型语义生成内容，应拒绝或完整重生成，而不是自动补全。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="partial-result-repair-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="multi-signal-exception-priority">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>多信号异常分类中的优先级与互斥性</h3>
+              <p>Multi-signal Exception Priority and Mutual Exclusivity</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">多信号并存时，先定来源和强度，再定优先级、互斥关系和兜底类别。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>同一请求可能同时出现 parts 为空、finish_reason length、网络异常、SSE 中断、timeout、429 和 schema 失败。</li>
+                <li>不同信号来自不同层：可解析内容、模型侧完成原因、传输状态和结构合法性。</li>
+                <li>需要定义优先级、互斥关系和兜底类别，避免同一事件被解释成多个互相冲突的失败类别。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="multi-signal-exception-priority" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="citation-mapping-coverage-conflict">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>引用映射的覆盖完整性与冲突裁决</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>引用映射可以理解为一张对照表：正文里的引用 token 要指向证据 evidence，证据还要能回到具体 passage 或 occurrence。覆盖完整性要求每个出现过的 token 都有合法映射，每个被引用 evidence 都可访问，且 token 集合与 evidence 集合之间不能缺项；冲突裁决则处理未知 token、一个 token 指向多个 evidence、旧数字引用和新 paper-passage 引用混用、同一 evidence_id 在多个区间出现等情况。该概念来自历史问题延展，具体映射规则仍待确认，因此讲解聚焦可迁移原理：引用不是数量正确即可，还要有稳定身份、唯一映射和可解释降级。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>引用身份必须稳定：token、evidence、passage 或 occurrence 之间要有可回查的映射。</li>
+                <li>覆盖完整性要求 token 集合与 evidence 集合不缺失、不越界，且每个映射可解释。</li>
+                <li>冲突不能静默吞掉，应标记 citation_issue，并选择拒绝、降级或兼容。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>正文出现 [1] 和 [p2-1]，映射表只给出 [1] 到 evidence A，另一处旧数据又把 [1] 指向 evidence B，同时 [p2-1] 没有映射；系统应生成 citation_issue，记录 unknown_token 为 p2-1、conflict_token 为 1，并决定是否按旧格式兼容到 evidence A。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为引用数量对、编号不越界，映射就一定完整。</li>
+                <li>以为同一 evidence 的多个 occurrence 可以混用，而不区分正文区间。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>部分结果可修复性的最小边界</td><td>引用映射的覆盖完整性是部分结果可修复性的一个具体对象；只有缺失或冲突的引用字段可由已验证 token、evidence 和映射规则唯一推导时，局部修复才可能成立。</td></tr>
+                <tr><td>多信号异常分类中的优先级与互斥性</td><td>未知 token、映射冲突和重复 occurrence 可作为结构异常信号进入多信号异常分类，但不能单独覆盖网络、finish_reason 或 schema 等其他信号。</td></tr>
+                <tr><td>证据身份、局部修复与多信号裁决</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当新增 passage 导致编号顺序变化时，如何设计稳定引用 ID 才能既保留旧引用又可识别新证据？</li>
+                <li>当同一 evidence_id 在多个区间出现时，前端应展示哪些字段才能避免用户误以为它们是同一条引用？</li>
+                <li>当旧式数字引用和新式 paper-passage 引用混用时，系统应优先拒绝、降级显示还是生成 citation_issue？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="partial-result-repair-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 计算机科学 / 软件工程</p>
+                <h3>部分结果可修复性的最小边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>部分结果可修复性可以理解为半张拼图：模型已经给出大部分有效字段，但缺少一个字段或一处引用。局部修复成立需要三个条件：缺失字段可由已验证上下文唯一推导，修复不会改变已验证语义，修复后仍保持 schema、引用身份和审计边界。该概念来自历史问题延展，具体可修复字段和推导规则仍待确认，因此讲解聚焦最小边界：只修能证明的部分，不猜模型意图；当缺失字段是语义生成内容，或修复会改变已验证部分时，应拒绝或完整重生成。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>先确认哪些字段已被验证且未被改变，再判断缺失字段是否可由这些已验证字段唯一推导。</li>
+                <li>可推导字段必须来自确定性规则，而不是模型意图猜测。</li>
+                <li>修复后必须保留审计线索，并确认没有悄悄改变已验证部分。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>JSON 输出包含完整 summary、title、sections 和 source_refs，只缺 summary_length，而 schema 规定 summary_length 等于 summary 的字符长度，可以局部补；如果缺的是 title，而 title 是模型根据材料生成的语义字段，不能由其他字段唯一推导，系统应拒绝该 partial output 或完整重生成。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为输出大部分正确就可以自动补全。</li>
+                <li>以为把 JSON 括号补上、把引用编号改成不越界就是安全修复。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>引用映射的覆盖完整性与冲突裁决</td><td>引用 token 的局部修复只有在缺失映射可由已验证 token、evidence 和映射规则唯一推导时才成立。</td></tr>
+                <tr><td>多信号异常分类中的优先级与互斥性</td><td>部分结果是否可修复会向多信号异常分类提供信号，例如 parts 是否为空、finish_reason 是否为 length、schema 是否通过，共同决定拒绝、重试或局部修复。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>什么条件下缺失字段可以被称为可由已验证上下文唯一推导？</li>
+                <li>当 token budget 固定时，第二次重试应降低 max_tokens、提高提示压缩度还是保持完整输入以避免语义变化？</li>
+                <li>部分草稿保留后，哪些引用或 JSON schema 修复必须保留审计线索才能被允许？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="multi-signal-exception-priority">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>多信号异常分类中的优先级与互斥性</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>多信号异常分类像急诊分诊：同一请求可能同时出现 parts 为空、finish_reason 为 length、网络 IncompleteRead、SSE 中断、timeout、429 和 schema 校验失败。这些信号来自不同层：parts 反映可解析内容，finish_reason 反映模型侧完成原因，网络异常反映传输状态，schema 校验反映结构合法性。该概念来自历史问题延展，运行验证未展开，因此讲解只给出可迁移框架：先定义信号来源和强度，再设定优先级、互斥关系和兜底类别，避免同一事件被解释为多个互相冲突的失败类别。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>先识别信号来源：内容层、模型层、传输层、结构层，再判断证据强度。</li>
+                <li>优先级用于决定主类别，互斥关系用于避免同时宣布多个冲突主因。</li>
+                <li>无法确认时进入兜底类别，并保留最小审计字段支持后续归因。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>流式请求收到 parts 为空、finish_reason 为 length，同时网络层出现 IncompleteRead；不能直接定为普通长度截断，也不能直接定为普通网络失败，应归入截断与中断未决的兜底类别，保留 stage、finish_reason、transport_error、parts_count 等最小审计字段，并触发人工确认或受控重试策略。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为最先出现的异常就是主因。</li>
+                <li>以为多个错误码可以全部公开给调用方。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>部分结果可修复性的最小边界</td><td>parts 是否为空、finish_reason 是否为 length、schema 是否通过，共同决定部分结果可修复、可重试还是必须拒绝。</td></tr>
+                <tr><td>引用映射的覆盖完整性与冲突裁决</td><td>多信号异常分类会吸收引用映射的结构信号，例如未知 token、映射冲突和 citation_issue，但引用问题不能单独覆盖传输层或模型层信号。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 finish_reason 为 length 与网络 IncompleteRead 同时出现时，如何设计可验证规则区分模型截断与传输中断？</li>
+                <li>当 timeout、429 和 schema 校验失败同时出现时，哪些信号应优先决定可重试性和公开错误类别？</li>
+                <li>多信号异常分类应保留哪些最小审计字段，才能支持后续归因又不泄露内部细节？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">这三个概念构成一条从证据到结果再到故障处理的链路。引用映射解决证据身份是否可查，部分结果可修复性解决半截输出能否继续，多信号异常分类解决失败事件如何稳定归类。它们共享同一个底层思想：外部可见状态必须来自可验证边界，而不是来自猜测或数量巧合。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">外部可见状态必须来自可验证边界，而不是来自猜测或数量巧合。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>当新增 passage 导致编号顺序变化时，如何设计稳定引用 ID 才能既保留旧引用又可识别新证据？</li>
+            <li>什么条件下缺失字段可以被称为可由已验证上下文唯一推导？</li>
+            <li>当 finish_reason 为 length 与网络 IncompleteRead 同时出现时，如何设计可验证规则区分模型截断与传输中断？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
