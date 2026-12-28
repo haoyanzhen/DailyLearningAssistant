@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-29 学习笔记日报</title>
+    <meta name="description" content="今日围绕错误消息净化、跨进程限流与受控对照，梳理最小公开字段、退避审计和变量隔离的可验证边界。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261229-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-29</p>
+        <h1>从公开边界到并发协调与实验归因</h1>
+        <p>今天没有从新提交提炼知识，而是围绕历史开放问题复习三个机制：错误如何最小公开、多进程如何共享限流、多模型结果如何可比。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>最小可见、可协调、可归因</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>错误消息净化层与最小公开字段</strong>
+                <small>公开错误是最小投影，不是内部日志缩…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>跨进程限流中的时间槽协调与…</strong>
+                <small>限流协调不是等 429，而是互斥…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>受控对照中的可比性条件与变…</strong>
+                <small>可比性来自变量固定或记录，不来自输…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念共同围绕“系统对外可见什么、如何协调、如何归因”展开。错误消息净化决定哪些诊断信息可以公开、哪些必须留在内部审计；跨进程限流决定多个进程如何共享时间槽、如何退避以及如何记录限流行为；受控对照决定在比较不同模型输出时哪些变量必须固定或记录。三者都不是追求信息越多越好，而是追求最小可观察集合、清晰边界和可审计归因。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["最小可见、可协调、可归因"])
+  concept1["错误消息净化层与最小公开字段"]
+  hub --&gt; concept1
+  concept2["跨进程限流中的时间槽协调与退避审计"]
+  hub --&gt; concept2
+  concept3["受控对照中的可比性条件与变量隔离"]
+  hub --&gt; concept3
+  related1["操作契约的最小可观察行为与一致性裁决"]
+  concept1 --&gt; related1
+  concept1 --&gt; concept2
+  related2["可见性判定"]
+  concept1 --&gt; related2
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  related3["操作契约"]
+  concept2 --&gt; related3
+  concept3 --&gt; concept2
+  concept3 --&gt; related1
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1,related2,related3 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="error-message-sanitization-minimal-public-fields">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>错误消息净化层与最小公开字段</h3>
+              <p>Error Message Sanitization and Minimal Public Fields</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">公开错误是最小投影，不是内部日志缩写。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>内部可调试性与外部可操作性分开：内部审计保留原始异常、堆栈和 provider 细节，外部只保留稳定错误类别、可操作说明和可重试性等最小字段。</li>
+                <li>多异常转换层不能假设每一层都会自觉过滤，最终公开边界需要在异常离开系统或进入调用方可见区域前做兜底裁决。</li>
+                <li>净化不是简单字符串替换，而是先定义公开字段集合，再禁止密钥、隐私、堆栈和 provider 内部细节外泄，同时保留可审计线索。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="error-message-sanitization-minimal-public-fields" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="cross-process-rate-limit-time-slot-backoff-audit">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">计算机科学 / 软件工程 / 大语言模型</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>跨进程限流中的时间槽协调与退避审计</h3>
+              <p>Cross-Process Rate Limiting with Time-Slot Coordination and Backoff Audit</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">限流协调不是等 429，而是互斥、预约、退避和审计归因。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>多进程共享外部 API 配额时，需要互斥、预约和归因：先查看下一次允许发送时间或时间槽容量，再决定立即发送还是等待。</li>
+                <li>收到 429 后要在同一协调机制下把 next_request 向后推，并保留最大尝试次数、attempt、429 次数和最终状态。</li>
+                <li>审计要区分请求真正耗时和退避等待时间，避免把等配额误算成请求慢。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="cross-process-rate-limit-time-slot-backoff-audit" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="controlled-comparison-comparability-variable-isolation">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">大语言模型 / 软件工程 / 数学</span>
+                <span class="tag warm">★★★★★</span>
+              </div>
+              <h3>受控对照中的可比性条件与变量隔离</h3>
+              <p>Controlled Comparison with Comparability Conditions and Variable Isolation</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">可比性来自变量固定或记录，不来自输出长度和意见数量。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>处理变量是想比较的模型组合或提示策略，混淆变量包括输入摘要、证据结构、证据顺序、source 映射、阶段条件、token budget、截断状态、耗时、重试和 429 退避。</li>
+                <li>能固定的变量要尽量固定，不能固定的至少要记录并说明比较边界；记录变量不等于自动得到因果结论。</li>
+                <li>如果证据顺序或 source 映射不同，输出差异就不能稳定归因于模型本身，只能降级比较或判定不可直接比较。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="controlled-comparison-comparability-variable-isolation" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="error-message-sanitization-minimal-public-fields">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>错误消息净化层与最小公开字段</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>错误消息净化层要解决的问题是：系统内部为了调试，可能保留完整堆栈、密钥片段、用户隐私、provider 返回细节和内部错误码；但这些内容不能原样暴露给调用方。公开错误应当是一个最小、稳定、可操作、可审计的投影，而不是内部日志的复制。历史问题提出了异常文本同时包含密钥、隐私和诊断堆栈时该保留哪些字段，以及多个异常转换层都可能暴露敏感信息时应在哪一层做最终净化；具体字段命名和净化层位置尚未展开。理解它的关键是把内部可调试性和外部可操作性分开。内部审计可以保留原始异常、堆栈、provider 细节和内部码；外部公开只保留稳定错误类别、可操作说明、是否可重试、必要时附审计标识或 Retry-After 等最小信息。多转换层场景下，不能假设每一层都会自觉过滤，最终公开边界需要在异常离开系统或进入调用方可见区域前做一次兜底裁决；这不是简单字符串替换，而是先定义公开字段集合，再决定哪些内部字段禁止外泄。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>内部异常承载调试信息，外部错误承载操作契约，两者目标不同，需要投影而不是复制。</li>
+                <li>敏感信息边界来自字段集合：稳定错误类别、可操作说明、可重试性和审计标识可公开；密钥、隐私、堆栈和 provider 细节禁止外泄。</li>
+                <li>多转换层下最终净化要形成兜底裁决，确保异常离开系统前完成最小公开字段检查。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>具体例子：假设调用 LLM provider 失败，内部异常包含 API key 片段、用户问题原文和完整堆栈。对外可以返回“模型服务暂时不可用，可稍后重试”，并附一个审计标识和可重试标记；完整异常、provider 细节和堆栈只进入内部日志。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把堆栈删掉就以为完成净化，仍可能泄露用户输入回显、密钥片段、provider 内部细节和内部权限判断。</li>
+                <li>认为公开错误越详细越负责，忽略外部错误应满足操作契约而不是承担内部调试日志职责。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>操作契约的最小可观察行为与一致性裁决</td><td>公开错误字段本身也是操作契约的一部分，需要稳定、可观察、可测试，避免文档、测试和实现之间漂移。</td></tr>
+                <tr><td>跨进程限流中的时间槽协调与退避审计</td><td>限流失败需要公开可重试性、Retry-After 或审计标识，但隐藏内部锁、时间槽和进程细节。</td></tr>
+                <tr><td>可见性判定</td><td>可见性不满足时，系统也需要公开 stale、不可见或拒绝等最小状态，而不泄露内部 epoch 和依赖结构。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>最小公开错误字段应如何稳定分类，才能既支持调用方处理又不暴露内部实现？</li>
+                <li>最终净化放在 API 网关、领域服务、provider 适配器或统一异常出口，各自的可验证边界是什么？</li>
+                <li>如何设计测试证明错误消息既不泄露敏感信息，又保留足够的可审计线索？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="cross-process-rate-limit-time-slot-backoff-audit">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 计算机科学 / 软件工程 / 大语言模型</p>
+                <h3>跨进程限流中的时间槽协调与退避审计</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>跨进程限流解决的问题是：多个进程同时访问同一个外部 API 时，如何共享请求配额，避免每个进程都以为自己是唯一调用者。历史问题提出了进程内锁如何扩展到文件锁或数据库行锁、如何记录 next_request、attempt、429 次数和最终状态，以及收到 Retry-After 时如何升级退避策略；具体锁机制和时间槽参数尚未展开。它的底层逻辑是互斥、预约和归因。多进程进入临界区后，先查看下一次允许发送时间或时间槽容量，再决定立即发送还是等待；发出请求后如果收到 429，就在同一协调机制下把下一次允许时间向后推，同时保留最大尝试次数。审计时要区分请求真正耗时和退避等待时间，否则耗时统计会把等配额误算成请求慢。跨进程锁只能防止多个进程同时抢同一时间槽，不能保证外部 API 永不返回 429，所以并发协调和退避策略必须一起设计。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>跨进程锁提供临界区，使 next_request 和时间槽容量不会被多个进程同时改写。</li>
+                <li>时间槽预约把请求节奏从进程内状态提升为共享状态，进程根据共享的允许发送时间排队。</li>
+                <li>429 退避和审计字段共同解释限流行为：等待时间、重试次数和最终状态必须可归因。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>具体例子：两个进程同时调用同一个 LLM API。进程 A 在锁内预约 10:00:00 发送，进程 B 看到 next_request 后预约 10:00:02。A 收到 429，响应头 Retry-After 为 5 秒，于是锁内把 next_request 推到 10:00:07。审计记录 attempt 为 1、429 次数为 1、退避等待为 5 秒、请求耗时为 0.8 秒、最终状态为待重试。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把退避等待算进请求耗时，导致限流等待被误读为模型或网络慢。</li>
+                <li>以为加了文件锁就不会再收到 429，忽略外部 API 配额和状态仍可能变化。</li>
+                <li>只记录最终失败，不记录重试次数、429 次数和每次等待，导致限流行为无法归因。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>错误消息净化层与最小公开字段</td><td>限流失败需要公开可重试性、Retry-After 或审计标识，同时隐藏内部锁和时间槽细节。</td></tr>
+                <tr><td>受控对照中的可比性条件与变量隔离</td><td>退避等待、429 次数和重试次数会影响耗时与结果，因此受控对照必须记录这些变量。</td></tr>
+                <tr><td>操作契约</td><td>限流的外部行为，例如是否可重试、最大尝试次数和等待提示，也需要被操作契约明确，否则调用方无法稳定解释响应。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>跨进程时间槽应采用文件锁、数据库行锁还是其他机制，各自如何处理崩溃后的锁释放？</li>
+                <li>如何把退避等待从请求耗时中分离，并在审计中保留可比较的时序字段？</li>
+                <li>当 Retry-After 缺失、非法或超过最大等待时间时，退避策略应如何降级并保留最大尝试次数？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="controlled-comparison-comparability-variable-isolation">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 大语言模型 / 软件工程 / 数学</p>
+                <h3>受控对照中的可比性条件与变量隔离</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>受控对照中的可比性条件与变量隔离，讨论的是：比较多模型同稿审核结果时，为什么不能只看输出长度、意见数量或耗时。历史问题提出了同稿审核对照表应记录输入摘要、证据结构、耗时、输出长度、截断状态和意见数量，并追问截断状态应归因于模型质量、参数预算还是阶段与输入条件，以及证据顺序或 source 映射不同时还能否直接比较；具体对照字段和变量隔离规则尚未展开。它的核心是实验设计中的变量隔离。处理变量是我们想比较的模型组合或提示策略；混淆变量是那些也会影响结果、却不是我们想比较的因素，例如输入摘要、证据结构、证据顺序、source 映射、阶段条件、token budget、截断状态、耗时、重试和 429 退避。能固定的变量要尽量固定，不能固定的至少要记录，并说明比较的边界。记录变量不等于自动得到因果结论；如果两个模型看到的证据顺序不同或 source 映射不同，输出差异就不能稳定归因于模型本身。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>可比性要求处理变量与混淆变量分离：只让想比较的模型或策略变化，其他影响结果的因素尽量固定。</li>
+                <li>截断状态、耗时和意见数量可能由输入、预算、阶段、限流重试共同造成，不能直接归因于模型质量。</li>
+                <li>对照记录必须契约化，输入摘要、证据结构、source 映射、token budget 和重试字段的语义要稳定。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>具体例子：模型 A 输出 800 字、提出 5 条意见，模型 B 输出 300 字、提出 2 条意见。看起来 A 更充分，但 A 的证据顺序不同、token budget 更大且没有截断，B 的证据被截断并且经历过 429 重试等待。此时不能直接说 A 的审核能力更强，只能记录差异并说明当前结果不可直接比较。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>把输出更长、意见更多直接当成模型更好，忽略输入、预算、截断和重试差异。</li>
+                <li>认为把变量都记下来就一定能做因果归因，忽略记录变量和证明变量受控之间的边界。</li>
+                <li>把截断状态简单归为模型质量问题，忽略阶段、输入条件和参数预算的共同影响。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>跨进程限流中的时间槽协调与退避审计</td><td>限流退避、429 次数和重试次数会影响耗时与结果，受控对照必须记录这些变量才能与限流审计衔接。</td></tr>
+                <tr><td>操作契约的最小可观察行为与一致性裁决</td><td>对照记录字段需要契约化，否则输入摘要、截断状态、耗时和意见数量的语义会漂移。</td></tr>
+                <tr><td>错误消息净化层与最小公开字段</td><td>错误净化决定公开哪些审计标识和可重试信息，受控对照决定这些信息如何进入比较记录，共同服务可归因但不泄露的审计边界。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>同稿审核对照中哪些变量必须固定，哪些变量只需记录，哪些变量一旦不同就应判定为不可直接比较？</li>
+                <li>截断状态应如何结合阶段、输入条件、token budget 和模型输出分层归因，而不是简单归为模型质量问题？</li>
+                <li>如果证据集合相同但证据顺序不同，或者 source 映射不同，输出长度和审核意见应如何降级比较？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念共同围绕“系统对外可见什么、如何协调、如何归因”展开。错误消息净化决定哪些诊断信息可以公开、哪些必须留在内部审计；跨进程限流决定多个进程如何共享时间槽、如何退避以及如何记录限流行为；受控对照决定在比较不同模型输出时哪些变量必须固定或记录。三者都不是追求信息越多越好，而是追求最小可观察集合、清晰边界和可审计归因。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">公开错误不是内部异常日志的缩写，而是内部状态到外部可见字段的一次最小投影；最终净化边界和审计字段必须分开设计。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>最小公开错误字段应如何稳定分类，才能既支持调用方处理又不暴露内部实现？</li>
+            <li>跨进程时间槽应采用文件锁、数据库行锁还是其他机制，各自如何处理崩溃后的锁释放？</li>
+            <li>同稿审核对照中哪些变量必须固定，哪些变量只需记录，哪些变量一旦不同就应判定为不可直接比较？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
