@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-12-30 学习笔记日报</title>
+    <meta name="description" content="今日从结构完整性、可见性约束到操作契约，建立是否完整、是否可见、是否承诺的三层稳定外部答案。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20261230-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2026-12-30</p>
+        <h1>从结构完整到可见性约束，再到操作契约</h1>
+        <p>在无可确认新增事实时，讲解从历史 open 问题延展三层原理：先判断结构是否恰好完整，再判断多约束下是否可见，最后把状态纳入可审计契约。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>稳定外部答案的三层校验：结构、可见…</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>集合相等、基数断言与结构一…</strong>
+                <small>数量对不等于结构对，要分别找缺失…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>可见性判定中的权限、版本与…</strong>
+                <small>能看不是只看权限，还要看版本、依赖…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>操作契约的最小可观察行为与…</strong>
+                <small>文档是意图，契约是承诺，测试是当前…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念层层包裹：集合相等与基数断言提供结构完整性判断；可见性判定把权限、版本、依赖和组件状态组合成最小可见状态；操作契约把这些状态变成可检查、可审计、可裁决的外部承诺。没有结构检查，系统不知道依赖或证据是否恰好完整；没有可见性谓词，系统不知道完整结构是否允许给某用户看；没有契约，stale、空对象、拒绝或重新验证就可能随实现悄悄变化。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["稳定外部答案的三层校验：结构、可见性、契约"])
+  concept1["集合相等、基数断言与结构一致性校验"]
+  hub --&gt; concept1
+  concept2["可见性判定中的权限、版本与依赖约束"]
+  hub --&gt; concept2
+  concept3["操作契约的最小可观察行为与一致性裁决"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["稳定外部答案的三层校验：结构、可见性、契约"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept2
+  concept3 --&gt; concept1
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="set-equality-cardinality-structure-check">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">数学 / 计算机科学 / 软件工程</span>
+                <span class="tag warm">★★</span>
+              </div>
+              <h3>集合相等、基数断言与结构一致性校验</h3>
+              <p>Set Equality, Cardinality Assertions &amp; Structural Consistency Checks</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">数量对不等于结构对，要分别找缺失、多余和重复。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>长度相等只是弱断言，不能证明集合恰好完整。</li>
+                <li>需要分别识别缺失、多余和重复，并输出最小诊断。</li>
+                <li>对引用映射要联合 token、evidence 和映射基数做完整性约束。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="set-equality-cardinality-structure-check" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="visibility-permission-version-dependency-constraints">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★</span>
+              </div>
+              <h3>可见性判定中的权限、版本与依赖约束</h3>
+              <p>Visibility Decisions under Permission, Version, and Dependency Constraints</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">能看不是只看权限，还要看版本、依赖和组件状态是否共同允许。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>可见性不是单一权限布尔值，而是多约束共同裁决。</li>
+                <li>owner 匹配但 epoch 落后或依赖变化，不应直接返回旧预览。</li>
+                <li>不同失败应映射为 stale、空对象、拒绝或重新验证等最小外部状态。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="visibility-permission-version-dependency-constraints" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="operation-contract-observable-behavior-consistency">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★★</span>
+              </div>
+              <h3>操作契约的最小可观察行为与一致性裁决</h3>
+              <p>Operation Contract, Minimal Observable Behavior &amp; Consistency Arbitration</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">文档是意图，契约是承诺，测试是当前可验证行为，不一致必须裁决。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>契约只固定调用方可依赖的最小外部观察项，不描述全部内部实现。</li>
+                <li>契约覆盖要求关键外部行为都有可检查断言，防止字段、状态或入口漂移。</li>
+                <li>契约文件、设计文档、测试不一致时必须显式裁决并留下审计字段。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="operation-contract-observable-behavior-consistency" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="set-equality-cardinality-structure-check">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 数学 / 计算机科学 / 软件工程</p>
+                <h3>集合相等、基数断言与结构一致性校验</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>集合是一组不重复的对象，基数是集合大小，集合相等要求两边元素完全一样，不多不少。历史问题中 source 映射长度等于 79，但可能重复一个 source 或漏掉某个 passage，这说明长度相等只是弱断言，不能证明结构完整。要分别识别三类错误：缺失是应有却没有，多余是不该有却出现，重复是同一元素出现多次。可以用差集思想理解：expected 减去 actual 得到缺失，actual 减去 expected 得到多余，再通过计数或唯一化比较发现重复。对引用映射来说，token 集合、evidence 集合和映射基数需要共同约束，例如 token 应能回查到 evidence，evidence 不应指向不存在 token，映射数量不应超过 token 或 evidence 的合理边界。若错误只影响非关键 evidence，可降级并记录诊断；若关键 passage 缺失或重复导致证据不可信，应拒绝。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>集合相等要求两边元素完全一样，长度相等只能作为快速弱断言。</li>
+                <li>用差集思想识别 missing 和 extra，用计数或唯一化识别 duplicate。</li>
+                <li>对引用映射，token、evidence 和映射基数要共同约束，关键缺失或重复应拒绝，非关键可降级并记录诊断。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>精读例子：应有 passage 集合为 p1、p2、p3、p4，实际映射得到 p1、p1、p2、p3，两边长度都是 4，但缺失集合包含 p4，重复集合包含 p1，此时不能只说长度通过，而应输出 missing p4 和 duplicate p1，并判断是否可降级。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为长度相等、数量相等或哈希相同就能证明结构完整。</li>
+                <li>只检查总数而不区分缺失、多余和重复，导致重复和缺失互相掩盖。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>可见性判定中的权限、版本与依赖约束</td><td>依赖项或组件项的缺失、多余、重复会改变可见性结论，因此可见性判定需要结构完整性检查。</td></tr>
+                <tr><td>操作契约的最小可观察行为与一致性裁决</td><td>契约中的 citation、evidence 和 source 映射需要可检查的完整性约束，集合相等和基数断言提供校验工具。</td></tr>
+                <tr><td>稳定外部答案的三层校验：结构、可见性、契约</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如果 source 映射长度等于 79，但存在重复 source 和漏掉 passage，如何用缺失集合、多余集合和重复集合分别输出最小诊断字段？</li>
+                <li>在引用映射中，token 集合、evidence 集合和映射基数应满足哪些约束，才能判断映射完整且可降级？</li>
+                <li>当集合元素本身带有版本或状态时，集合相等是否需要升级为带版本的元素身份比较？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="visibility-permission-version-dependency-constraints">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>可见性判定中的权限、版本与依赖约束</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>可见性不是单一权限布尔值，而是多个约束共同作用后的裁决。历史问题中 owner 匹配但 authority_epoch 落后、组件内部未展开、dependency_allowed 所依赖的依赖项变化，说明权限满足并不等于可以显示旧预览。可以把可见性抽象为谓词：权限约束、版本 epoch 约束、依赖状态约束和组件展开状态约束共同决定结果。不同失败应产生不同最小外部状态：stale 表示旧预览可看但已过期，空对象表示保守不显示，拒绝表示明确错误，重新验证表示依赖变化后需要重算。最小可见状态的关键是调用方能稳定解释响应，而不是把内部完整结构暴露出来。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>可见性由权限、版本 epoch、依赖状态和组件展开状态共同决定，而不是单一布尔值。</li>
+                <li>不同失败原因应映射到不同最小外部状态，避免把所有不满足都压成空对象。</li>
+                <li>最小可见状态要让调用方能稳定解释响应，同时避免泄露内部结构。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>精读例子：请求 chapter_preview 时，owner 匹配，authority_epoch 落后 1，dependency_allowed 依赖的 brief 已更新，组件内部未展开。最小可见状态可以返回 visible false、reason stale_preview、revalidation_required true，而不是直接返回旧章节正文。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>只要 owner 匹配就返回旧预览，可能泄露过期状态。</li>
+                <li>把所有不满足都返回空对象，调用方无法区分权限不足、版本过期还是依赖失效。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>集合相等、基数断言与结构一致性校验</td><td>可见性判定需要集合相等检查来确认依赖项和组件项是否恰好完整，避免漏掉一个依赖就误判可见。</td></tr>
+                <tr><td>操作契约的最小可观察行为与一致性裁决</td><td>stale、空对象、拒绝或重新验证状态需要被操作契约明确为最小可观察行为，否则调用方无法稳定解释。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当 owner 匹配但 authority_epoch 落后时，什么条件下可返回 stale 旧预览，什么条件下必须返回空对象或拒绝？</li>
+                <li>dependency_allowed 所依赖的依赖项变化时，系统应记录哪些最小审计字段，才能触发重新验证而不是静默失效？</li>
+                <li>组件内部未展开时，UnverifiedDraft 与 ChapterFragmentNotice 的最小可见状态应暴露哪些字段，又不泄露内部结构？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="operation-contract-observable-behavior-consistency">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>操作契约的最小可观察行为与一致性裁决</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>操作契约是系统对外承诺的最小行为集合，它不描述全部内部实现，只固定调用方可以依赖的外部观察项。历史问题中 P0 操作契约需要明确哪些字段、状态、入口和诊断信息必须稳定，例如 citation 字段、任务状态、取消入口等。契约覆盖不是实现能跑就行，而是关键外部行为都有可检查断言，防止字段、状态或入口悄悄漂移。当契约文件、设计文档和测试三者不一致时，系统不能静默选择一方，而应显式裁决并留下审计字段。可确认的原则是：契约文件表达稳定承诺，设计文档表达意图，测试表达当前可验证行为；冲突时应生成契约冲突类错误码或审计字段，阻断发布或标记降级，直到裁决完成。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>契约只固定最小可观察行为，不要求暴露全部内部实现。</li>
+                <li>契约覆盖要求关键字段、状态、入口和诊断信息都有可检查断言。</li>
+                <li>契约文件、设计文档和测试分别代表承诺、意图和当前可验证行为，冲突时必须显式裁决并留审计。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>精读例子：任务对象契约要求 status 只能是 running、paused、cancelled，cancel 入口必须存在，citation 字段缺失时返回 citation_issue。若契约文件写 status 可 completed，设计文档写 paused 不存在，测试断言 completed，则系统应记录 contract_conflict，生成契约冲突错误码，并阻止把 completed 当稳定行为，直到裁决完成。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为有测试就是契约，忽略契约文件对稳定承诺的约束。</li>
+                <li>认为文档写了就是承诺，忽略测试和契约不一致时可能产生行为漂移。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>可见性判定中的权限、版本与依赖约束</td><td>操作契约把可见性判定中的 stale、空对象、拒绝和重新验证状态纳入最小可观察行为，使调用方能够稳定解释响应。</td></tr>
+                <tr><td>集合相等、基数断言与结构一致性校验</td><td>操作契约依赖集合相等和基数断言来检查 citation、evidence、source 映射等结构字段是否恰好完整，从而验证契约覆盖。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>P0 操作契约的最小外部行为集合应包含哪些字段、状态、入口和诊断信息，才能防止 citation 字段、任务状态和取消入口漂移？</li>
+                <li>当契约文件、设计文档和测试三者不一致时，系统应使用什么裁决顺序，并生成哪些错误码或审计字段？</li>
+                <li>在契约条目未采样时，如何用最小测试断言集合验证契约覆盖是否足够，而不是只验证实现能跑？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念层层包裹：集合相等与基数断言提供结构完整性判断；可见性判定把权限、版本、依赖和组件状态组合成最小可见状态；操作契约把这些状态变成可检查、可审计、可裁决的外部承诺。没有结构检查，系统不知道依赖或证据是否恰好完整；没有可见性谓词，系统不知道完整结构是否允许给某用户看；没有契约，stale、空对象、拒绝或重新验证就可能随实现悄悄变化。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">结构检查不能只看数量，可见性不能只看权限，外部行为不能只看实现能跑；要分别判断是否完整、是否可见、是否承诺。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>当 source 映射长度等于 79 但存在重复 source 和漏掉 passage，如何用缺失集合、多余集合和重复集合分别输出最小诊断字段？</li>
+            <li>当 owner 匹配但 authority_epoch 落后且 dependency_allowed 所依赖的依赖项变化时，如何决定返回 stale、空对象、拒绝还是重新验证？</li>
+            <li>当契约文件、设计文档和测试三者不一致时，如何生成契约冲突错误码和审计字段，并阻断发布或标记降级？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
