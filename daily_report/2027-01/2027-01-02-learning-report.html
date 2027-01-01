@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2027-01-02 学习笔记日报</title>
+    <meta name="description" content="今日围绕版本化可见性，讲解多条件联合谓词、陈旧预览返回边界与依赖变化最小审计闭环，帮助理解可见性如何被权限、版本和依赖共同决定。" />
+    <link rel="stylesheet" href="../../style/main.css?v=20270102-map3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="学习日报导航">
+        <a class="brand" href="../../index.html" aria-label="返回最新学习日报">
+          <span class="brand-mark" aria-hidden="true">日</span>
+          <span>
+            <strong>每日拾光学习簿</strong>
+            <small>把今天学到的东西，留成明天能继续走的路</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="快速入口">
+          <a href="../../index.html">最新日报</a>
+          <a href="../../index.html?archive=1">学习归档</a>
+          <a href="../../index.html?knowledge=1">教学记录</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Learning Report · 2027-01-02</p>
+        <h1>版本化可见性：从联合谓词到审计闭环</h1>
+        <p>当天 14 个 work summary 均无新增变化，因此本页不讨论新提交或 diff。基于历史 open 问题线索，复习版本化可见性中的判定、返回边界和审计触发。</p>
+      </section>
+
+      <section class="section lesson-section" data-read-mode="brief" id="lesson-section">
+        <div class="lesson-overview-panel panel">
+          <div class="lesson-toolbar">
+            <div>
+              <p class="eyebrow">Read Mode</p>
+              <h2 class="section-title">今日三节小课</h2>
+            </div>
+            <div class="read-mode-toggle" role="group" aria-label="阅读模式">
+              <button class="is-active" type="button" data-mode="brief">简读</button>
+              <button type="button" data-mode="deep">精读</button>
+            </div>
+          </div>
+
+          <div class="relationship-map" aria-label="三节小课关系图">
+            <div class="relationship-map-visual">
+              <div class="relationship-orbit" role="img" aria-label="今日主题连接三节小课，三节小课彼此形成学习闭环。">
+                <div class="relationship-orbit-line relationship-orbit-line-a"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-b"></div>
+                <div class="relationship-orbit-line relationship-orbit-line-c"></div>
+                <div class="relationship-hub">
+                  <span>今日主题</span>
+                  <strong>版本化可见性判定与可审计状态</strong>
+                </div>
+              <article class="relationship-node relationship-node-1">
+                <span class="relationship-node-index">01</span>
+                <strong>可见性判定中的多条件联合谓词</strong>
+                <small>有权限不等于当前可见，多个条件一起…</small>
+              </article>
+              <article class="relationship-node relationship-node-2">
+                <span class="relationship-node-index">02</span>
+                <strong>版本落后时的陈旧预览返回边界</strong>
+                <small>旧版本不是完全不可见，而是按风险返…</small>
+              </article>
+              <article class="relationship-node relationship-node-3">
+                <span class="relationship-node-index">03</span>
+                <strong>依赖变化时的最小审计触发闭环</strong>
+                <small>依赖变化不能静默失效，最小审计字段…</small>
+              </article>
+              </div>
+              <p class="relationship-map-summary">三个概念构成一个递进闭环：多条件联合谓词负责判断是否允许完整可见，版本落后时的陈旧预览返回边界负责决定可见到什么程度，依赖变化时的最小审计触发闭环负责在依赖失效后留下可审计线索并触发重新验证。整体目标是帮助读者理解：在版本化系统中，可见性不是单一布尔权限，而是由权限、新鲜度、依赖和组件状态共同决定的可审计状态。</p>
+              <pre class="mermaid mermaid-source" aria-hidden="true">
+flowchart LR
+  hub(["版本化可见性判定与可审计状态"])
+  concept1["可见性判定中的多条件联合谓词"]
+  hub --&gt; concept1
+  concept2["版本落后时的陈旧预览返回边界"]
+  hub --&gt; concept2
+  concept3["依赖变化时的最小审计触发闭环"]
+  hub --&gt; concept3
+  concept1 --&gt; concept2
+  concept1 --&gt; concept3
+  related1["版本化可见性判定与可审计状态"]
+  concept1 --&gt; related1
+  concept2 --&gt; concept1
+  concept2 --&gt; concept3
+  concept3 --&gt; concept1
+  concept3 --&gt; concept2
+  classDef hub fill:#fbefcb,stroke:#c89b3c,color:#243027,stroke-width:1px
+  classDef primary fill:#e6f0e4,stroke:#3f7f58,color:#243027,stroke-width:2px
+  classDef related fill:#e4edf0,stroke:#496a7b,color:#243027,stroke-width:1px
+  class hub hub
+  class concept1,concept2,concept3 primary
+  class related1 related
+              </pre>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+          <article class="lesson-card" id="multi-condition-visibility-predicate">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★☆☆☆</span>
+              </div>
+              <h3>可见性判定中的多条件联合谓词</h3>
+              <p>Multi-Condition Visibility Predicate</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">有权限不等于当前可见，多个条件一起成立才允许完整返回。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>owner 匹配只说明负责人关系，不等于当前可完整返回。</li>
+                <li>权限、authority_epoch、dependency_allowed、组件展开状态需同时满足才允许完整可见。</li>
+                <li>任一关键条件不满足时，应进入降级可见状态，而不是直接返回完整内容。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="multi-condition-visibility-predicate" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="stale-preview-boundary">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★☆☆</span>
+              </div>
+              <h3>版本落后时的陈旧预览返回边界</h3>
+              <p>Stale Preview Boundary</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">旧版本不是完全不可见，而是按风险返回可标注的陈旧预览。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>authority_epoch 落后表示请求者看到的不是最新权威状态。</li>
+                <li>低风险信息如标题、状态标签、版本差可以标注 stale 返回。</li>
+                <li>未验证正文、章节片段或可能误导结论应隐藏，返回空对象或拒绝。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="stale-preview-boundary" aria-expanded="false">阅读精读</button>
+          </article>
+          <article class="lesson-card" id="minimal-audit-trigger-loop">
+            <header class="lesson-card-header">
+              <div class="tag-row">
+                <span class="tag">软件工程 / 计算机科学 / 大语言模型</span>
+                <span class="tag warm">★★★★☆</span>
+              </div>
+              <h3>依赖变化时的最小审计触发闭环</h3>
+              <p>Minimal Audit Trigger Loop</p>
+            </header>
+
+            <div class="lesson-brief">
+              <div class="highlight lesson-memory">依赖变化不能静默失效，最小审计字段要能触发重新验证。</div>
+
+              <h4>核心要点</h4>
+              <ul>
+                <li>dependency_allowed 表示内容是否因依赖项而被允许展示。</li>
+                <li>依赖变化后必须记录必要字段：变化依赖、变化类型、受影响对象、当前状态、建议动作。</li>
+                <li>审计字段要最小化，避免暴露内部依赖图或校验逻辑。</li>
+              </ul>
+            </div>
+
+            <button class="lesson-expand" type="button" data-lesson="minimal-audit-trigger-loop" aria-expanded="false">阅读精读</button>
+          </article>
+          </div>
+        </div>
+
+        <div class="lesson-detail-panel" id="lesson-detail-panel" aria-live="polite">
+          <div class="lesson-detail-shell">
+            <article class="lesson-detail" data-lesson-detail="multi-condition-visibility-predicate">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>可见性判定中的多条件联合谓词</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>想象一个文件柜：owner 匹配像“你是这个文件的负责人”，但负责人也可能拿着过期钥匙。可见性判定不能只看 owner_match 是否为 true，而要看一组条件是否同时成立：权限是否匹配、版本 epoch 是否足够新、依赖是否仍被允许、组件是否展开到可以返回的粒度。这里基于当日材料可确认的是：14 个仓库无新增变化，相关线索来自 concept_relevance.md 中列出的三个 open 问题，它们共同要求把 owner、authority_epoch、dependency_allowed、组件展开状态作为联合谓词。联合谓词的意思是：只有当多个条件一起满足时，才允许完整可见；任何一个关键条件不满足，就要进入降级状态。这样可以把“有权限”和“当前可见”分开，避免把内部状态误当成对外承诺。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>把 owner_match、权限、版本 epoch、依赖允许、组件展开状态视为一组联合条件。</li>
+                <li>只有全部关键条件满足时，才输出完整可见；任一条件不满足时，输出降级状态。</li>
+                <li>判定结果必须落到调用方可观察的状态字段，避免把内部布尔值当作对外承诺。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>某用户请求一个章节草稿，owner 匹配，但 authority_epoch 落后，dependency_allowed 因来源变化而失效，组件也未展开到可返回粒度；系统不返回完整草稿，而返回“不可完整展示，需要重新验证”的可见性状态。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>以为 owner 匹配或权限字段为 true 就可返回完整内容。</li>
+                <li>把“有权限”和“内容当前可见”混为一谈。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>版本落后时的陈旧预览返回边界</td><td>联合谓词提供哪些条件不满足，为后续决定返回完整、陈旧、空或拒绝提供输入。</td></tr>
+                <tr><td>依赖变化时的最小审计触发闭环</td><td>联合谓词中的依赖条件如果失效，需要由最小审计触发重新验证，避免状态静默失效。</td></tr>
+                <tr><td>版本化可见性判定与可审计状态</td><td>今日主题作为三张知识卡之外的统摄概念，用来说明这些概念如何共同指向同一条学习主线。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>当权限、版本、依赖、组件展开状态分别不满足时，如何设计一个统一的可见性状态码，既能让调用方处理，又不泄露内部结构？</li>
+                <li>如果组件展开状态不确定，是应该返回空对象还是返回需要展开的提示？</li>
+                <li>在多租户系统中，如何避免把 owner 匹配误读为跨租户可见？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="stale-preview-boundary">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>版本落后时的陈旧预览返回边界</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>authority_epoch 可以理解为权威版本号。如果请求者的版本落后，说明他看到的不是最新权威状态。这时系统面临一个选择：直接拒绝，还是给旧预览？如果旧预览只是标题、状态标签、版本差等低风险信息，并且明确标注 stale，那么返回 stale 旧预览可能比空对象更有用；如果旧预览包含未验证正文、章节片段、可能误导的结论，则应返回空对象或拒绝。这里基于当日材料可确认的是：open 问题 2026-12-30-concept-7e768c6f6f 讨论 owner 匹配但 authority_epoch 落后时的边界，open 问题 2026-12-30-concept-aa8648af6e 讨论 UnverifiedDraft 与 ChapterFragmentNotice 的最小可见状态；由于无当日 diff，这里只讲边界原理，不声称项目已实现。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>先判断版本落后是否只是新鲜度问题，而不是权限或依赖完全失效。</li>
+                <li>按内容风险划分可返回字段：低风险元数据可返回，高风险正文必须隐藏。</li>
+                <li>返回 stale 预览时必须包含版本差和原因，为重新验证提供输入。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>某请求者持有第 3 版章节预览，当前权威版本是第 5 版，且第 4 版依赖项变化；系统返回 stale_preview: true、version_gap: 2、reason: dependency_changed，但不返回未验证正文。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为只要 owner 匹配，旧版本也一定可以返回。</li>
+                <li>认为只要版本落后就必须完全拒绝，忽略 stale 预览在可控情况下的价值。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>可见性判定中的多条件联合谓词</td><td>承接联合谓词，把版本落后这一条件转化为可返回的分级状态，而不是简单布尔拒绝。</td></tr>
+                <tr><td>依赖变化时的最小审计触发闭环</td><td>stale 预览中需要记录版本差和原因，才能触发依赖变化后的重新验证。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何定义 stale 预览的安全边界，使得旧内容可以被看见但不会被误当作最新结论？</li>
+                <li>当 version_gap 很大时，是否应自动从 stale 预览降级为空对象或拒绝？</li>
+                <li>对 LLM 草稿和章节片段，哪些字段适合出现在 stale 预览中，哪些必须隐藏？</li>
+              </ol>
+            </article>
+            <article class="lesson-detail" data-lesson-detail="minimal-audit-trigger-loop">
+              <header class="lesson-detail-header">
+                <p class="eyebrow">精读文章 · 软件工程 / 计算机科学 / 大语言模型</p>
+                <h3>依赖变化时的最小审计触发闭环</h3>
+                <button class="lesson-close" type="button">收起精读</button>
+              </header>
+
+              <h4>完整讲解</h4>
+              <p>dependency_allowed 表示某项内容是否因为依赖项而被允许展示。依赖项可能变化，比如证据、来源、令牌或章节依赖发生变化。若依赖变化后系统什么都不记录，调用方可能看到一个看似正常但实际已失效的状态，这就是静默失效。最小审计触发闭环要求系统只记录必要字段：哪个依赖变化、变化类型、受影响对象、当前状态、建议动作。这里基于当日材料可确认的是：open 问题 2026-12-30-concept-79f98ecd39 讨论 dependency_allowed 依赖项变化时的最小审计字段；由于无当日提交，这里把它作为一般原理复习，不把它当作当天新增实现。</p>
+
+              <h4>原理逻辑</h4>
+              <ol>
+                <li>依赖集合变化可能改变可见性，因此必须留下可审计线索。</li>
+                <li>审计字段只覆盖调用方判断重新验证所需的信息，不暴露内部实现。</li>
+                <li>重新验证触发应可合并、可追踪，避免一次变化产生大量重复触发。</li>
+              </ol>
+
+              <h4>具体例子</h4>
+              <p>dependency_allowed 依赖的 evidence 集合从 A、B 变为 A、C；系统记录 dependency_change: evidence_missing:B, evidence_added:C、affected_state: chapter_fragment_notice、action: revalidate，但不暴露内部校验器细节。</p>
+
+              <h4>常见误区</h4>
+              <ul>
+                <li>认为依赖项变化只影响权限，不需要记录。</li>
+                <li>认为审计字段越多越好，结果把内部实现细节泄露给调用方。</li>
+              </ul>
+
+              <h4>概念关联</h4>
+              <table class="mini-table">
+                <tr><th>关联概念</th><th>关系说明</th></tr>
+                <tr><td>可见性判定中的多条件联合谓词</td><td>闭合版本化可见性判定：联合谓词负责判定，最小审计负责在依赖失效后触发重新验证。</td></tr>
+                <tr><td>版本落后时的陈旧预览返回边界</td><td>依赖变化后的审计状态可决定保持 stale 预览、降级为空对象或转为拒绝。</td></tr>
+              </table>
+
+              <h4>继续深入问题</h4>
+              <ol>
+                <li>如何设计最小审计字段，使调用方知道需要重新验证，却不会看到内部依赖图或校验逻辑？</li>
+                <li>当多个依赖同时变化时，如何合并审计记录，避免一次变化产生大量重复触发？</li>
+                <li>重新验证失败后，应该保持 stale 预览、降级为空对象，还是转为拒绝？</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">概念之间的关联</h2>
+        <p class="lead">三个概念构成一个递进闭环：多条件联合谓词负责判断是否允许完整可见，版本落后时的陈旧预览返回边界负责决定可见到什么程度，依赖变化时的最小审计触发闭环负责在依赖失效后留下可审计线索并触发重新验证。整体目标是帮助读者理解：在版本化系统中，可见性不是单一布尔权限，而是由权限、新鲜度、依赖和组件状态共同决定的可审计状态。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">今日最值得记住的一句话</h2>
+        <p class="lead">在版本化系统中，可见性不是单一布尔权限，而是由权限、新鲜度、依赖和组件状态共同决定的可审计状态。</p>
+      </section>
+
+      <section class="section panel">
+        <h2 class="section-title">可继续探索的问题</h2>
+        <ol>
+            <li>如何设计统一可见性状态码，让调用方处理完整可见、陈旧预览、空对象和拒绝，又不泄露内部结构？</li>
+            <li>如何定义 stale 预览字段白名单，使旧内容可被看见但不会被误当作最新结论？</li>
+            <li>如何设计依赖变化最小审计字段，使调用方知道需要重新验证，却不暴露内部依赖图或校验逻辑？</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <script>
+      const lessonSection = document.querySelector("#lesson-section");
+      const modeButtons = document.querySelectorAll("[data-mode]");
+      const expandButtons = document.querySelectorAll("[data-lesson]");
+      const detailPanel = document.querySelector("#lesson-detail-panel");
+      const details = document.querySelectorAll("[data-lesson-detail]");
+      const closeButtons = document.querySelectorAll(".lesson-close");
+
+      function setMode(mode) {
+        lessonSection.dataset.readMode = mode;
+        modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
+        if (mode === "brief") {
+          detailPanel.classList.remove("is-open");
+          expandButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function openLesson(id) {
+        setMode("deep");
+        detailPanel.classList.add("is-open");
+        details.forEach((detail) => detail.classList.toggle("is-active", detail.dataset.lessonDetail === id));
+        expandButtons.forEach((button) => button.setAttribute("aria-expanded", String(button.dataset.lesson === id)));
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      expandButtons.forEach((button) => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+      closeButtons.forEach((button) => button.addEventListener("click", () => setMode("brief")));
+    </script>
+  </body>
+</html>
